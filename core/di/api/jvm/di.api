@@ -1,0 +1,83 @@
+public abstract interface annotation class com/ineedmypills/zenith/di/AppScope : java/lang/annotation/Annotation {
+}
+
+public abstract interface class com/ineedmypills/zenith/di/DataComponent {
+	public abstract fun getAnimeRepository ()Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;
+	public abstract fun getAnimeSkipManager ()Lcom/ineedmypills/zenith/domain/repository/AnimeSkipManager;
+	public abstract fun getAntiBotChallengeCoordinator ()Lcom/ineedmypills/zenith/domain/repository/AntiBotChallengeCoordinator;
+	public abstract fun getAppDispatchers ()Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;
+	public abstract fun getAuthRepository ()Lcom/ineedmypills/zenith/domain/repository/AuthRepository;
+	public abstract fun getBookmarkImportManager ()Lcom/ineedmypills/zenith/domain/repository/BookmarkImportManager;
+	public abstract fun getBookmarkRepository ()Lcom/ineedmypills/zenith/domain/repository/BookmarkRepository;
+	public abstract fun getCharacterRepository ()Lcom/ineedmypills/zenith/domain/repository/CharacterRepository;
+	public abstract fun getCheckAnimeUpdatesUseCase ()Lcom/ineedmypills/zenith/domain/usecase/anime/CheckAnimeUpdatesUseCase;
+	public abstract fun getCoverColorRepository ()Lcom/ineedmypills/zenith/domain/repository/CoverColorRepository;
+	public abstract fun getDownloadRepository ()Lcom/ineedmypills/zenith/domain/repository/DownloadRepository;
+	public abstract fun getDriveSyncRepository ()Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public abstract fun getExtensionRepoRepository ()Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;
+	public abstract fun getMangaRepository ()Lcom/ineedmypills/zenith/domain/repository/MangaRepository;
+	public abstract fun getMirrorRepository ()Lcom/ineedmypills/zenith/domain/repository/MirrorRepository;
+	public abstract fun getNetworkDiagnosticsRepository ()Lcom/ineedmypills/zenith/domain/repository/NetworkDiagnosticsRepository;
+	public abstract fun getNotificationSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;
+	public abstract fun getPersonRepository ()Lcom/ineedmypills/zenith/domain/repository/PersonRepository;
+	public abstract fun getPlayerSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public abstract fun getProviderCatalogRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;
+	public abstract fun getProviderLoader ()Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;
+	public abstract fun getProviderRegistry ()Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;
+	public abstract fun getProviderSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;
+	public abstract fun getReportExportRepository ()Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;
+	public abstract fun getResolveEpisodeUrlUseCase ()Lcom/ineedmypills/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public abstract fun getStorageManager ()Lcom/ineedmypills/zenith/domain/repository/StorageManager;
+	public abstract fun getSubtitleRepository ()Lcom/ineedmypills/zenith/domain/repository/SubtitleRepository;
+	public abstract fun getThemeSettingsDelegate ()Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;
+	public abstract fun getTorrentClient ()Lcom/ineedmypills/zenith/domain/repository/TorrentClient;
+}
+
+public abstract interface class com/ineedmypills/zenith/di/DatabaseComponent {
+}
+
+public final class com/ineedmypills/zenith/di/ImageCacheDir {
+	public fun <init> (Lokio/Path;)V
+	public final fun component1 ()Lokio/Path;
+	public final fun copy (Lokio/Path;)Lcom/ineedmypills/zenith/di/ImageCacheDir;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/di/ImageCacheDir;Lokio/Path;ILjava/lang/Object;)Lcom/ineedmypills/zenith/di/ImageCacheDir;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPath ()Lokio/Path;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ineedmypills/zenith/di/NetworkComponent {
+	public fun provideApplicationScope (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineScope;
+	public fun provideBootstrapHttpClient (Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public fun provideDefaultHttpClient (Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public fun provideImageHttpClient (Lio/ktor/client/engine/HttpClientEngine;)Lio/ktor/client/HttpClient;
+	public fun provideImageLoader (Lcoil3/PlatformContext;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/di/ImageCacheDir;)Lcoil3/ImageLoader;
+	public fun provideIoDispatcher (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineDispatcher;
+	public fun provideJson ()Lkotlinx/serialization/json/Json;
+}
+
+public final class com/ineedmypills/zenith/di/NetworkComponent$DefaultImpls {
+	public static fun provideApplicationScope (Lcom/ineedmypills/zenith/di/NetworkComponent;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineScope;
+	public static fun provideBootstrapHttpClient (Lcom/ineedmypills/zenith/di/NetworkComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideDefaultHttpClient (Lcom/ineedmypills/zenith/di/NetworkComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideImageHttpClient (Lcom/ineedmypills/zenith/di/NetworkComponent;Lio/ktor/client/engine/HttpClientEngine;)Lio/ktor/client/HttpClient;
+	public static fun provideImageLoader (Lcom/ineedmypills/zenith/di/NetworkComponent;Lcoil3/PlatformContext;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/di/ImageCacheDir;)Lcoil3/ImageLoader;
+	public static fun provideIoDispatcher (Lcom/ineedmypills/zenith/di/NetworkComponent;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineDispatcher;
+	public static fun provideJson (Lcom/ineedmypills/zenith/di/NetworkComponent;)Lkotlinx/serialization/json/Json;
+}
+
+public abstract interface class com/ineedmypills/zenith/di/SharedComponent : com/ineedmypills/zenith/di/DataComponent, com/ineedmypills/zenith/di/DatabaseComponent, com/ineedmypills/zenith/di/NetworkComponent {
+	public abstract fun getImageLoader ()Lcoil3/ImageLoader;
+}
+
+public final class com/ineedmypills/zenith/di/SharedComponent$DefaultImpls {
+	public static fun provideApplicationScope (Lcom/ineedmypills/zenith/di/SharedComponent;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineScope;
+	public static fun provideBootstrapHttpClient (Lcom/ineedmypills/zenith/di/SharedComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideDefaultHttpClient (Lcom/ineedmypills/zenith/di/SharedComponent;Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public static fun provideImageHttpClient (Lcom/ineedmypills/zenith/di/SharedComponent;Lio/ktor/client/engine/HttpClientEngine;)Lio/ktor/client/HttpClient;
+	public static fun provideImageLoader (Lcom/ineedmypills/zenith/di/SharedComponent;Lcoil3/PlatformContext;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/di/ImageCacheDir;)Lcoil3/ImageLoader;
+	public static fun provideIoDispatcher (Lcom/ineedmypills/zenith/di/SharedComponent;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineDispatcher;
+	public static fun provideJson (Lcom/ineedmypills/zenith/di/SharedComponent;)Lkotlinx/serialization/json/Json;
+}
+

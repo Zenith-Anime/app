@@ -1,0 +1,191 @@
+package com.ineedmypills.zenith.feature.settings.ui.categories
+
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.dp
+import com.ineedmypills.zenith.domain.model.PlaybackMode
+import com.ineedmypills.zenith.feature.settings.component.SettingsComponent
+import com.ineedmypills.zenith.feature.settings.ui.SettingsHeader
+import com.ineedmypills.zenith.feature.settings.ui.sections.PlayerSubtitlesSettingsCard
+import com.ineedmypills.zenith.feature.settings.ui.sections.PlayerVideoProcessingSettings
+import com.ineedmypills.zenith.ui.components.ZenithScaffold
+import com.ineedmypills.zenith.ui.components.zenithPointerHand
+import com.ineedmypills.zenith.ui.layout.LocalZenithWidthSizeClass
+import com.ineedmypills.zenith.ui.layout.horizontalMargin
+import com.ineedmypills.zenith.ui.theme.zenithMotion
+import org.jetbrains.compose.resources.stringResource
+import zenith.core.ui.generated.resources.Res
+import zenith.core.ui.generated.resources.playback_mode_desc
+import zenith.core.ui.generated.resources.playback_mode_streaming
+import zenith.core.ui.generated.resources.playback_mode_title
+import zenith.core.ui.generated.resources.playback_mode_torrents
+import zenith.core.ui.generated.resources.settings_section_player_title
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+public fun PlayerCategory(
+    component: SettingsComponent,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val widthSizeClass = LocalZenithWidthSizeClass.current
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    val bottomSpacerHeight by animateDpAsState(
+        targetValue = com.ineedmypills.zenith.ui.layout
+            .zenithBottomContentPadding(),
+        animationSpec = MaterialTheme.zenithMotion.defaultSpatial(),
+        label = "player_bottom_spacer",
+    )
+
+    ZenithScaffold(
+        modifier = modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            SettingsHeader(
+                title = stringResource(Res.string.settings_section_player_title),
+                onBack = onBack,
+                scrollBehavior = scrollBehavior,
+            )
+        },
+    ) { padding ->
+        PlayerCategoryBody(
+            component = component,
+            horizontalMargin = widthSizeClass.horizontalMargin,
+            topPadding = padding.calculateTopPadding() + 8.dp,
+            bottomPadding = bottomSpacerHeight + padding.calculateBottomPadding(),
+        )
+    }
+}
+
+@Composable
+private fun PlayerCategoryBody(
+    component: SettingsComponent,
+    horizontalMargin: androidx.compose.ui.unit.Dp,
+    topPadding: androidx.compose.ui.unit.Dp,
+    bottomPadding: androidx.compose.ui.unit.Dp,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 840.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = horizontalMargin),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Spacer(modifier = Modifier.height(topPadding))
+
+            PlaybackModeCard(component = component)
+
+            PlayerVideoProcessingSettings(
+                component = component,
+            )
+
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateContentSize(animationSpec = MaterialTheme.zenithMotion.defaultSpatial()),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+            ) {
+                PlayerSubtitlesSettingsCard(
+                    component = component,
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
+
+            Spacer(modifier = Modifier.height(bottomPadding))
+        }
+    }
+}
+
+@Composable
+private fun PlaybackModeCard(
+    component: SettingsComponent,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.playback_mode_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(Res.string.playback_mode_desc),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val playbackMode by component.playerSettingsManager.playbackMode.collectAsState()
+            PlaybackModeSegmentedRow(
+                playbackMode = playbackMode,
+                onModeSelect = { component.playerSettingsManager.setPlaybackMode(it) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlaybackModeSegmentedRow(
+    playbackMode: PlaybackMode,
+    onModeSelect: (PlaybackMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val modes = listOf(
+        PlaybackMode.STREAMING to stringResource(Res.string.playback_mode_streaming),
+        PlaybackMode.TORRENTS to stringResource(Res.string.playback_mode_torrents),
+    )
+    SingleChoiceSegmentedButtonRow(
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        modes.forEachIndexed { index, (mode, label) ->
+            SegmentedButton(
+                selected = playbackMode == mode,
+                onClick = { onModeSelect(mode) },
+                modifier = Modifier.minimumInteractiveComponentSize().zenithPointerHand(),
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = modes.size),
+            ) {
+                Text(
+                    text = label,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}

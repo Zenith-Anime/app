@@ -1,0 +1,30 @@
+{
+  "id": "sample-catalog",
+  "name": "Sample Catalog",
+  "version": "1.0.0",
+  "sdkVersion": "0.1.0",
+  "packageFormat": "zpk",
+  "moduleApiVersion": "1.0.0",
+  "entrypoint": "index.js",
+  "description": "Sample QuickJS catalog and tracker provider",
+  "capabilities": [
+    "CATALOG",
+    "TRACKER"
+  ],
+  "hosts": [
+    "api.example.com"
+  ],
+  "entry": {
+    "js": "index.js"
+  },
+  "i18n": {
+    "ru": {
+      "name": "Тестовый каталог",
+      "description": "Тестовый провайдер каталога и трекера"
+    },
+    "en": {
+      "name": "Sample Catalog",
+      "description": "Sample QuickJS catalog and tracker provider"
+    }
+  }
+}
