@@ -1,5 +1,6 @@
 package com.ineedmypills.zenith.data
 
+import co.touchlab.kermit.Logger
 import com.ineedmypills.zenith.di.AppScope
 import com.ineedmypills.zenith.domain.repository.AppDispatchers
 import io.ktor.client.HttpClient
@@ -26,10 +27,17 @@ public class AndroidGoogleDriveAuthSession
         override val redirectUri: String get() = REDIRECT_URI
 
         override fun getAuthorizationRequestUrl(): String? {
+            val effectiveClientId = clientId.trim()
+            if (effectiveClientId.isEmpty()) {
+                Logger.withTag("GoogleDriveAuth").e {
+                    "Google Drive Android client_id is missing. Set GOOGLE_DRIVE_ANDROID_CLIENT_ID at build time."
+                }
+                return null
+            }
             val encodedScopes = SCOPES.encodeURLParameter()
             val encodedRedirect = redirectUri.encodeURLParameter()
             return "https://accounts.google.com/o/oauth2/v2/auth?" +
-                "client_id=$clientId" +
+                "client_id=${effectiveClientId.encodeURLParameter()}" +
                 "&response_type=code" +
                 "&scope=$encodedScopes" +
                 "&redirect_uri=$encodedRedirect" +

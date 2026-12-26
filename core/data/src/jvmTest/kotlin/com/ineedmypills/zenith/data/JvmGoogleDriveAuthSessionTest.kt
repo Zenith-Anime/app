@@ -19,6 +19,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -57,6 +58,7 @@ class JvmGoogleDriveAuthSessionTest {
 
     @Test
     fun getAuthorizationRequestIntent_containsMandatoryOAuthParameters() {
+        System.setProperty("zenith.google.client_id", "test-desktop-client-id.apps.googleusercontent.com")
         val httpClient =
             HttpClient(MockEngine { respond("", HttpStatusCode.OK) }) {
                 install(ContentNegotiation) { json(json) }
@@ -67,6 +69,7 @@ class JvmGoogleDriveAuthSessionTest {
             assertNotNull(rawUrl)
             val url = requireNotNull(rawUrl)
             assertTrue(url.startsWith("https://accounts.google.com/o/oauth2/v2/auth?"))
+            assertTrue(url.contains("client_id=test-desktop-client-id.apps.googleusercontent.com"))
             assertTrue(url.contains("response_type=code"))
             assertTrue(url.contains("redirect_uri=http%3A%2F%2F127.0.0.1%3A8989%2Foauth2redirect"))
             assertTrue(url.contains("access_type=offline"))
@@ -117,6 +120,26 @@ class JvmGoogleDriveAuthSessionTest {
             assertNotNull(rawUrl)
             val url = requireNotNull(rawUrl)
             assertTrue(url.contains("client_id=custom-desktop-client-id.apps.googleusercontent.com"))
+        } finally {
+            session.stopServer()
+        }
+    }
+
+    @Test
+    fun getAuthorizationRequestUrl_returnsNull_whenClientIdIsBlank() {
+        val hasEnvClientId =
+            !System.getenv("GOOGLE_DRIVE_DESKTOP_CLIENT_ID").isNullOrBlank() ||
+                !System.getenv("GOOGLE_DRIVE_CLIENT_ID").isNullOrBlank()
+        if (Secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID.isNotBlank() || hasEnvClientId) {
+            return
+        }
+        val httpClient =
+            HttpClient(MockEngine { respond("", HttpStatusCode.OK) }) {
+                install(ContentNegotiation) { json(json) }
+            }
+        val session = JvmGoogleDriveAuthSession(platformContext, httpClient, authManager, testAppDispatchers)
+        try {
+            assertNull(session.getAuthorizationRequestUrl())
         } finally {
             session.stopServer()
         }

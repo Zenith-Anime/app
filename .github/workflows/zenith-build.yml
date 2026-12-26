@@ -61,6 +61,11 @@ jobs:
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --no-daemon
+        env:
+          GOOGLE_DRIVE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DRIVE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_WEB_CLIENT_ID }}
+          GOOGLE_DRIVE_ANDROID_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_ANDROID_CLIENT_ID }}
+          GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
 
       - name: Build Release APK
         run: ./gradlew assembleRelease --no-daemon
@@ -69,6 +74,10 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          GOOGLE_DRIVE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DRIVE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_WEB_CLIENT_ID }}
+          GOOGLE_DRIVE_ANDROID_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_ANDROID_CLIENT_ID }}
+          GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
 
       - name: Build Release AAB
         if: startsWith(github.ref, 'refs/tags/v')
@@ -78,6 +87,10 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          GOOGLE_DRIVE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DRIVE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_WEB_CLIENT_ID }}
+          GOOGLE_DRIVE_ANDROID_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_ANDROID_CLIENT_ID }}
+          GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET }}
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
