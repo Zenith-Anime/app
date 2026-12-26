@@ -1,0 +1,436 @@
+public final class com/ineedmypills/zenith/feature/onboarding/component/DefaultOnboardingComponent : com/arkivanov/decompose/ComponentContext, com/ineedmypills/zenith/feature/onboarding/component/OnboardingComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStoreFactory;Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)V
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getGoogleAuthUrl ()Ljava/lang/String;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLabels ()Lkotlinx/coroutines/flow/Flow;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun onIntent (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent;)V
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/onboarding/component/OnboardingComponent {
+	public abstract fun getGoogleAuthUrl ()Ljava/lang/String;
+	public abstract fun getLabels ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun onIntent (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent;)V
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$FinishOnboarding : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$FinishOnboarding;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$HandleGoogleAuth : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$HandleGoogleAuth;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$HandleGoogleAuth;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$HandleGoogleAuth;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponseUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$NextStep : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$NextStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$PreviousStep : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$PreviousStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAmoledMode : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAmoledMode;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAmoledMode;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAmoledMode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAnime4kType : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAnime4kType;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAnime4kType;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAnime4kType;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAutoSkipOpening : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAutoSkipOpening;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAutoSkipOpening;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetAutoSkipOpening;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetCasSharpenEnabled : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetCasSharpenEnabled;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetCasSharpenEnabled;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetCasSharpenEnabled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDarkModeConfig : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/model/DarkModeConfig;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/domain/model/DarkModeConfig;
+	public final fun copy (Lcom/ineedmypills/zenith/domain/model/DarkModeConfig;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDarkModeConfig;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDarkModeConfig;Lcom/ineedmypills/zenith/domain/model/DarkModeConfig;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDarkModeConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfig ()Lcom/ineedmypills/zenith/domain/model/DarkModeConfig;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDebandingEnabled : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDebandingEnabled;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDebandingEnabled;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDebandingEnabled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDecoderType : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDecoderType;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDecoderType;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetDecoderType;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetImmersiveMode : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetImmersiveMode;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetImmersiveMode;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetImmersiveMode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetLegalAccepted : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetLegalAccepted;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetLegalAccepted;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetLegalAccepted;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccepted ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetRepoUrl : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetRepoUrl;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetRepoUrl;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetRepoUrl;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSeekStep : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSeekStep;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSeekStep;IILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSeekStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStep ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSkipStep : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSkipStep;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSkipStep;IILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetSkipStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStep ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetStep : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetStep;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetStep;IILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetStep;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStep ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetThemeMode : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/model/ThemeMode;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/domain/model/ThemeMode;
+	public final fun copy (Lcom/ineedmypills/zenith/domain/model/ThemeMode;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetThemeMode;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetThemeMode;Lcom/ineedmypills/zenith/domain/model/ThemeMode;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetThemeMode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMode ()Lcom/ineedmypills/zenith/domain/model/ThemeMode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseGpuNext : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseGpuNext;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseGpuNext;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseGpuNext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseVulkan : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseVulkan;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseVulkan;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetUseVulkan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetVolumeNormalization : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent {
+	public static final field $stable I
+	public fun <init> (Z)V
+	public final fun component1 ()Z
+	public final fun copy (Z)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetVolumeNormalization;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetVolumeNormalization;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Intent$SetVolumeNormalization;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label {
+	public static final field $stable I
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label$NavigateToHome : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label$NavigateToHome;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label$ShowMessage : com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label$ShowMessage;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label$ShowMessage;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$Label$ShowMessage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (IIZLcom/ineedmypills/zenith/domain/model/ThemeMode;ZLcom/ineedmypills/zenith/domain/model/DarkModeConfig;ZLjava/lang/String;ZZLjava/lang/String;ZZZZIILjava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (IIZLcom/ineedmypills/zenith/domain/model/ThemeMode;ZLcom/ineedmypills/zenith/domain/model/DarkModeConfig;ZLjava/lang/String;ZZLjava/lang/String;ZZZZIILjava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component10 ()Z
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Z
+	public final fun component13 ()Z
+	public final fun component14 ()Z
+	public final fun component15 ()Z
+	public final fun component16 ()I
+	public final fun component17 ()I
+	public final fun component18 ()Ljava/lang/String;
+	public final fun component19 ()Z
+	public final fun component2 ()I
+	public final fun component20 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Lcom/ineedmypills/zenith/domain/model/ThemeMode;
+	public final fun component5 ()Z
+	public final fun component6 ()Lcom/ineedmypills/zenith/domain/model/DarkModeConfig;
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy (IIZLcom/ineedmypills/zenith/domain/model/ThemeMode;ZLcom/ineedmypills/zenith/domain/model/DarkModeConfig;ZLjava/lang/String;ZZLjava/lang/String;ZZZZIILjava/lang/String;ZLjava/lang/String;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$State;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$State;IIZLcom/ineedmypills/zenith/domain/model/ThemeMode;ZLcom/ineedmypills/zenith/domain/model/DarkModeConfig;ZLjava/lang/String;ZZLjava/lang/String;ZZZZIILjava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnime4kType ()Ljava/lang/String;
+	public final fun getCasSharpenEnabled ()Z
+	public final fun getDarkModeConfig ()Lcom/ineedmypills/zenith/domain/model/DarkModeConfig;
+	public final fun getDebandingEnabled ()Z
+	public final fun getDecoderType ()Ljava/lang/String;
+	public final fun getLoadingText ()Ljava/lang/String;
+	public final fun getRepoUrl ()Ljava/lang/String;
+	public final fun getSeekStep ()I
+	public final fun getSkipStep ()I
+	public final fun getStep ()I
+	public final fun getThemeMode ()Lcom/ineedmypills/zenith/domain/model/ThemeMode;
+	public final fun getTotalSteps ()I
+	public final fun getUseGpuNext ()Z
+	public final fun getUseVulkan ()Z
+	public final fun getVolumeNormalization ()Z
+	public fun hashCode ()I
+	public final fun isAmoledMode ()Z
+	public final fun isAutoSkipOpening ()Z
+	public final fun isImmersiveMode ()Z
+	public final fun isLegalAccepted ()Z
+	public final fun isLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/store/OnboardingStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;Lcom/ineedmypills/zenith/domain/repository/AuthRepository;Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)V
+	public final fun create ()Lcom/ineedmypills/zenith/feature/onboarding/store/OnboardingStore;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/AppearanceStepKt {
+	public static final fun AppearanceStep (Lcom/ineedmypills/zenith/domain/model/ThemeMode;ZLcom/ineedmypills/zenith/domain/model/DarkModeConfig;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$AppearanceStepKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$AppearanceStepKt;
+	public fun <init> ()V
+	public final fun getLambda$-966045232$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1805325491$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$OnboardingContentKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$OnboardingContentKt;
+	public fun <init> ()V
+	public final fun getLambda$-379698900$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$-864188031$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$158917667$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$PlayerStepEnhancerSectionKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$PlayerStepEnhancerSectionKt;
+	public fun <init> ()V
+	public final fun getLambda$-883077009$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$PlayerStepKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$PlayerStepKt;
+	public fun <init> ()V
+	public final fun getLambda$-232206685$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-376139170$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-714864084$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-726572944$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$-821299957$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1067738787$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$1467126613$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1605165494$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$350733823$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$386457324$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$682762645$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$ProviderStepKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$ProviderStepKt;
+	public fun <init> ()V
+	public final fun getLambda$-1446909074$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-2141523904$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-933133484$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$158477913$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1718890527$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$358594221$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$WelcomeStepKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/onboarding/ui/ComposableSingletons$WelcomeStepKt;
+	public fun <init> ()V
+	public final fun getLambda$-1154034363$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-2022139713$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-528897561$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$251040383$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$488379485$Zenith_feature_onboarding ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/OnboardingContentKt {
+	public static final fun OnboardingContent (Lcom/ineedmypills/zenith/feature/onboarding/component/OnboardingComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/PlayerStepEnhancerSectionKt {
+	public static final fun PlayerStepEnhancerSection (Lcom/ineedmypills/zenith/domain/model/EnhancerEngine;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/PlayerStepKt {
+	public static final fun PlayerStep (Ljava/lang/String;Ljava/lang/String;ZZZZIILkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;ZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;IIII)V
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ProviderStepKt {
+	public static final fun ProviderStep (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/ThemeOptionKt {
+	public static final fun ThemeOption (Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/onboarding/ui/WelcomeStepKt {
+	public static final fun WelcomeStep (ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+

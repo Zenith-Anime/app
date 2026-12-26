@@ -1,0 +1,12 @@
+# Lefthook Git hook configurations
+# Learn more at: https://github.com/evilmartians/lefthook
+
+pre-commit:
+  parallel: false
+  commands:
+    detekt-format:
+      glob: "*.{kt,kts}"
+      run: ./gradlew detektFormat
+    detekt-verify:
+      glob: "*.{kt,kts}"
+      run: ./gradlew detektFull verifyNoNewSuppressions

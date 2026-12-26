@@ -1,0 +1,611 @@
+package com.ineedmypills.zenith.feature.settings.ui.sections
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.ineedmypills.zenith.domain.model.InterpolationAvailabilityValidator
+import com.ineedmypills.zenith.domain.model.InterpolationConflictResolution
+import com.ineedmypills.zenith.domain.model.InterpolationEngine
+import com.ineedmypills.zenith.domain.model.InterpolationTargetFps
+import com.ineedmypills.zenith.domain.model.MpvTemporalConfig
+import com.ineedmypills.zenith.domain.model.MpvTemporalTscale
+import com.ineedmypills.zenith.domain.model.MvToolsConfig
+import com.ineedmypills.zenith.domain.model.MvToolsPreset
+import com.ineedmypills.zenith.domain.model.RifeConfig
+import com.ineedmypills.zenith.domain.model.RifeModel
+import com.ineedmypills.zenith.feature.settings.component.SettingsComponent
+import com.ineedmypills.zenith.ui.components.EffectConflictBanner
+import com.ineedmypills.zenith.ui.components.rememberIsMobile
+import com.ineedmypills.zenith.ui.components.rememberVulkanSupported
+import com.ineedmypills.zenith.ui.components.zenithPointerHand
+import com.ineedmypills.zenith.ui.format.localizedMessage
+import com.ineedmypills.zenith.ui.format.localizedSolution
+import com.ineedmypills.zenith.ui.theme.LocalEmphasizedTypography
+import com.ineedmypills.zenith.ui.theme.SegmentedListGap
+import com.ineedmypills.zenith.ui.theme.animateSegmentedItemShape
+import com.ineedmypills.zenith.ui.theme.zenithExpressivePress
+import com.ineedmypills.zenith.ui.theme.zenithMotion
+import org.jetbrains.compose.resources.stringResource
+import zenith.core.ui.generated.resources.Res
+import zenith.core.ui.generated.resources.interpolation_action_disable
+import zenith.core.ui.generated.resources.interpolation_action_switch_to_auto_copy
+import zenith.core.ui.generated.resources.interpolation_engine_mpv
+import zenith.core.ui.generated.resources.interpolation_engine_mpv_desc
+import zenith.core.ui.generated.resources.interpolation_engine_mvtools
+import zenith.core.ui.generated.resources.interpolation_engine_mvtools_desc
+import zenith.core.ui.generated.resources.interpolation_engine_off
+import zenith.core.ui.generated.resources.interpolation_engine_off_desc
+import zenith.core.ui.generated.resources.interpolation_engine_rife
+import zenith.core.ui.generated.resources.interpolation_engine_rife_desc
+import zenith.core.ui.generated.resources.interpolation_mvtools_preset_anime
+import zenith.core.ui.generated.resources.interpolation_mvtools_preset_balanced
+import zenith.core.ui.generated.resources.interpolation_mvtools_preset_max
+import zenith.core.ui.generated.resources.interpolation_mvtools_preset_title
+import zenith.core.ui.generated.resources.interpolation_rife_model_anime
+import zenith.core.ui.generated.resources.interpolation_rife_model_lite
+import zenith.core.ui.generated.resources.interpolation_rife_model_title
+import zenith.core.ui.generated.resources.interpolation_rife_model_v4
+import zenith.core.ui.generated.resources.interpolation_rife_scdetect_desc
+import zenith.core.ui.generated.resources.interpolation_rife_scdetect_title
+import zenith.core.ui.generated.resources.interpolation_switch_to_hw_plus
+import zenith.core.ui.generated.resources.interpolation_target_fps_2x
+import zenith.core.ui.generated.resources.interpolation_target_fps_60
+import zenith.core.ui.generated.resources.interpolation_target_fps_title
+import zenith.core.ui.generated.resources.interpolation_tscale_clamp_desc
+import zenith.core.ui.generated.resources.interpolation_tscale_clamp_title
+import zenith.core.ui.generated.resources.interpolation_tscale_title
+import zenith.core.ui.generated.resources.settings_mpv_interpolation_mode_linear
+import zenith.core.ui.generated.resources.settings_mpv_interpolation_mode_mitchell
+import zenith.core.ui.generated.resources.settings_mpv_interpolation_mode_oversample
+import zenith.core.ui.generated.resources.settings_mpv_interpolation_mode_sphinx
+import zenith.core.ui.generated.resources.settings_mpv_interpolation_title
+
+private data class SettingsEngineItem(val engine: InterpolationEngine, val title: String, val description: String,)
+
+@Composable
+internal fun InterpolationSettingsSection(
+    component: SettingsComponent,
+    modifier: Modifier = Modifier,
+) {
+    val settings = component.playerSettingsManager
+    val activeEngine by settings.activeInterpolationEngine.collectAsState()
+    val mpvConfig by settings.mpvTemporalConfig.collectAsState()
+    val mvToolsConfig by settings.mvToolsConfig.collectAsState()
+    val rifeConfig by settings.rifeConfig.collectAsState()
+    val decoderType by settings.decoderType.collectAsState()
+    val vsStatus by settings.vapourSynthStatus.collectAsState()
+    val isMobile = rememberIsMobile()
+    val isVulkanSupported = rememberVulkanSupported()
+    val deviceCapabilities = com.ineedmypills.zenith.ui.compatibility.LocalDeviceCapabilities.current
+    val isDesktopPlatform = deviceCapabilities.platform == com.ineedmypills.zenith.domain.model.AppPlatform.Desktop
+
+    val activeAvailability =
+        InterpolationAvailabilityValidator.checkEngine(
+            engine = activeEngine,
+            decoderType = decoderType,
+            isMobile = isMobile,
+            vsStatus = vsStatus,
+            isVulkanHardwareSupported = isVulkanSupported,
+            rifeModel = rifeConfig.model,
+            rifeCustomVpyPath = rifeConfig.customVpyPath,
+        )
+    val isActiveEngineAvailable = activeAvailability.isAvailable
+
+    val engines = buildList {
+        add(
+            SettingsEngineItem(
+                InterpolationEngine.OFF,
+                stringResource(Res.string.interpolation_engine_off),
+                stringResource(Res.string.interpolation_engine_off_desc),
+            ),
+        )
+        add(
+            SettingsEngineItem(
+                InterpolationEngine.MPV_TEMPORAL,
+                stringResource(Res.string.interpolation_engine_mpv),
+                stringResource(Res.string.interpolation_engine_mpv_desc),
+            ),
+        )
+        if (isDesktopPlatform) {
+            add(
+                SettingsEngineItem(
+                    InterpolationEngine.MOTION_OPTICAL_FLOW,
+                    stringResource(Res.string.interpolation_engine_mvtools),
+                    stringResource(Res.string.interpolation_engine_mvtools_desc),
+                ),
+            )
+            add(
+                SettingsEngineItem(
+                    InterpolationEngine.AI_RIFE,
+                    stringResource(Res.string.interpolation_engine_rife),
+                    stringResource(Res.string.interpolation_engine_rife_desc),
+                ),
+            )
+        }
+    }
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        Text(
+            text = stringResource(Res.string.settings_mpv_interpolation_title),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Column(
+            modifier = Modifier.fillMaxWidth().selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(SegmentedListGap),
+        ) {
+            engines.forEachIndexed { index, item ->
+                val availability = InterpolationAvailabilityValidator.checkEngine(
+                    engine = item.engine,
+                    decoderType = decoderType,
+                    isMobile = isMobile,
+                    vsStatus = vsStatus,
+                    isVulkanHardwareSupported = isVulkanSupported,
+                    rifeModel = rifeConfig.model,
+                    rifeCustomVpyPath = rifeConfig.customVpyPath,
+                )
+                val isSelected = activeEngine == item.engine
+                val isEnabled = availability.isAvailable
+                val itemShape = animateSegmentedItemShape(index, engines.size, selected = isSelected)
+                val itemInteraction = remember {
+                    androidx.compose.foundation.interaction
+                        .MutableInteractionSource()
+                }
+                val itemContainerColor by androidx.compose.animation.animateColorAsState(
+                    targetValue =
+                        if (isSelected) {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainer
+                        },
+                    animationSpec = MaterialTheme.zenithMotion.fastEffects(),
+                    label = "interpolation_engine_bg_$index",
+                )
+
+                InterpolationEngineOptionCard(
+                    title = item.title,
+                    description = item.description,
+                    isSelected = isSelected,
+                    isEnabled = isEnabled,
+                    itemShape = itemShape,
+                    itemContainerColor = itemContainerColor,
+                    itemInteraction = itemInteraction,
+                    disabledReason = availability.reason?.localizedMessage(),
+                    disabledSolution = availability.resolution?.localizedSolution(),
+                    onSelect = { settings.setInterpolationEngine(item.engine) },
+                )
+            }
+        }
+
+        val activeConflictReason = activeAvailability.reason?.localizedMessage()
+        if (!isActiveEngineAvailable && activeConflictReason != null) {
+            val resolution = activeAvailability.resolution
+            val primaryAction: Pair<String, () -> Unit>? =
+                when (resolution) {
+                    InterpolationConflictResolution.SWITCH_TO_HW_COPY -> {
+                        val targetDecoder = if (isMobile) "mediacodec-copy" else "auto-copy"
+                        val label =
+                            if (isMobile) {
+                                stringResource(Res.string.interpolation_switch_to_hw_plus)
+                            } else {
+                                stringResource(Res.string.interpolation_action_switch_to_auto_copy)
+                            }
+                        label to { settings.setDecoderType(targetDecoder) }
+                    }
+
+                    InterpolationConflictResolution.USE_MPV_TEMPORAL ->
+                        stringResource(Res.string.interpolation_engine_mpv) to {
+                            settings.setInterpolationEngine(InterpolationEngine.MPV_TEMPORAL)
+                        }
+
+                    InterpolationConflictResolution.USE_VAPOURSYNTH_OR_DISABLE,
+                    InterpolationConflictResolution.INSTALL_VAPOURSYNTH,
+                    InterpolationConflictResolution.INSTALL_MVTOOLS,
+                    InterpolationConflictResolution.INSTALL_RIFE,
+                    InterpolationConflictResolution.CHECK_GPU_DRIVERS,
+                    InterpolationConflictResolution.DISABLE_INTERPOLATION,
+                    null,
+                    -> null
+                }
+            Spacer(modifier = Modifier.height(12.dp))
+            EffectConflictBanner(
+                reason = activeConflictReason,
+                solution = resolution?.localizedSolution(),
+                primaryActionLabel = primaryAction?.first,
+                onPrimaryAction = primaryAction?.second,
+                secondaryActionLabel =
+                    if (activeEngine != InterpolationEngine.OFF) {
+                        stringResource(Res.string.interpolation_action_disable)
+                    } else {
+                        null
+                    },
+                onSecondaryAction =
+                    if (activeEngine != InterpolationEngine.OFF) {
+                        { settings.setInterpolationEngine(InterpolationEngine.OFF) }
+                    } else {
+                        null
+                    },
+            )
+        }
+
+        AnimatedVisibility(
+            visible = activeEngine == InterpolationEngine.MPV_TEMPORAL && isActiveEngineAvailable,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            SettingsMpvTemporalCard(
+                config = mpvConfig,
+                onConfigChange = { settings.setMpvTemporalConfig(it) },
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
+
+        AnimatedVisibility(
+            visible = activeEngine == InterpolationEngine.MOTION_OPTICAL_FLOW && isActiveEngineAvailable,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            SettingsMvToolsCard(
+                config = mvToolsConfig,
+                onConfigChange = { settings.setMvToolsConfig(it) },
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
+
+        AnimatedVisibility(
+            visible = activeEngine == InterpolationEngine.AI_RIFE && isActiveEngineAvailable,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            SettingsRifeCard(
+                config = rifeConfig,
+                onConfigChange = { settings.setRifeConfig(it) },
+                modifier = Modifier.padding(top = 12.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsMpvTemporalCard(
+    config: MpvTemporalConfig,
+    onConfigChange: (MpvTemporalConfig) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = stringResource(Res.string.interpolation_tscale_title),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            InterpolationSegmentedRow(
+                options = kotlinx.collections.immutable.persistentListOf(
+                    MpvTemporalTscale.OVERSAMPLE to Res.string.settings_mpv_interpolation_mode_oversample,
+                    MpvTemporalTscale.SPHINX to Res.string.settings_mpv_interpolation_mode_sphinx,
+                    MpvTemporalTscale.MITCHELL to Res.string.settings_mpv_interpolation_mode_mitchell,
+                    MpvTemporalTscale.LINEAR to Res.string.settings_mpv_interpolation_mode_linear,
+                ),
+                selectedOption = config.tscale,
+                onOptionSelect = { onConfigChange(config.copy(tscale = it)) },
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            InterpolationToggleRow(
+                title = stringResource(Res.string.interpolation_tscale_clamp_title),
+                description = stringResource(Res.string.interpolation_tscale_clamp_desc),
+                checked = config.tscaleClamp,
+                onCheckedChange = { onConfigChange(config.copy(tscaleClamp = it)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsMvToolsCard(
+    config: MvToolsConfig,
+    onConfigChange: (MvToolsConfig) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = stringResource(Res.string.interpolation_target_fps_title),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            InterpolationSegmentedRow(
+                options = kotlinx.collections.immutable.persistentListOf(
+                    InterpolationTargetFps.FPS_2X to Res.string.interpolation_target_fps_2x,
+                    InterpolationTargetFps.FPS_60 to Res.string.interpolation_target_fps_60,
+                ),
+                selectedOption = config.targetFps,
+                onOptionSelect = { onConfigChange(config.copy(targetFps = it)) },
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = stringResource(Res.string.interpolation_mvtools_preset_title),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            InterpolationSegmentedRow(
+                options = kotlinx.collections.immutable.persistentListOf(
+                    MvToolsPreset.BALANCED to Res.string.interpolation_mvtools_preset_balanced,
+                    MvToolsPreset.ANIME_SMOOTH to Res.string.interpolation_mvtools_preset_anime,
+                    MvToolsPreset.MAX_SMOOTH to Res.string.interpolation_mvtools_preset_max,
+                ),
+                selectedOption = config.preset,
+                onOptionSelect = { onConfigChange(config.copy(preset = it)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsRifeCard(
+    config: RifeConfig,
+    onConfigChange: (RifeConfig) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.large,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = stringResource(Res.string.interpolation_target_fps_title),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            InterpolationSegmentedRow(
+                options = kotlinx.collections.immutable.persistentListOf(
+                    InterpolationTargetFps.FPS_2X to Res.string.interpolation_target_fps_2x,
+                    InterpolationTargetFps.FPS_60 to Res.string.interpolation_target_fps_60,
+                ),
+                selectedOption = config.targetFps,
+                onOptionSelect = { onConfigChange(config.copy(targetFps = it)) },
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = stringResource(Res.string.interpolation_rife_model_title),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            InterpolationSegmentedRow(
+                options = kotlinx.collections.immutable.persistentListOf(
+                    RifeModel.RIFE_ANIME to Res.string.interpolation_rife_model_anime,
+                    RifeModel.RIFE_V4_6 to Res.string.interpolation_rife_model_v4,
+                    RifeModel.RIFE_LITE to Res.string.interpolation_rife_model_lite,
+                ),
+                selectedOption = config.model,
+                onOptionSelect = { onConfigChange(config.copy(model = it)) },
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            InterpolationToggleRow(
+                title = stringResource(Res.string.interpolation_rife_scdetect_title),
+                description = stringResource(Res.string.interpolation_rife_scdetect_desc),
+                checked = config.sceneDetect,
+                onCheckedChange = { onConfigChange(config.copy(sceneDetect = it)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun InterpolationToggleRow(
+    title: String,
+    description: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.small)
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = onCheckedChange,
+            ).padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Spacer(modifier = Modifier.width(16.dp))
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+@Composable
+private fun <T> InterpolationSegmentedRow(
+    options: kotlinx.collections.immutable.ImmutableList<Pair<T, org.jetbrains.compose.resources.StringResource>>,
+    selectedOption: T,
+    onOptionSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
+        options.forEachIndexed { index, (option, labelRes) ->
+            SegmentedButton(
+                modifier = Modifier.zenithPointerHand(),
+                selected = selectedOption == option,
+                onClick = { onOptionSelect(option) },
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
+            ) {
+                Text(text = stringResource(labelRes), maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun InterpolationEngineOptionCard(
+    title: String,
+    description: String,
+    isSelected: Boolean,
+    isEnabled: Boolean,
+    itemShape: androidx.compose.ui.graphics.Shape,
+    itemContainerColor: androidx.compose.ui.graphics.Color,
+    itemInteraction: androidx.compose.foundation.interaction.MutableInteractionSource,
+    disabledReason: String?,
+    disabledSolution: String?,
+    onSelect: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .alpha(if (isEnabled) 1f else 0.38f)
+            .zenithExpressivePress(itemInteraction, enabled = isEnabled),
+        shape = itemShape,
+        color = itemContainerColor,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(itemShape)
+                .zenithPointerHand(enabled = isEnabled)
+                .selectable(
+                    selected = isSelected,
+                    enabled = isEnabled,
+                    role = Role.RadioButton,
+                    interactionSource = itemInteraction,
+                    indication = androidx.compose.foundation.LocalIndication.current,
+                    onClick = onSelect,
+                ).padding(vertical = 10.dp, horizontal = 12.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                InterpolationEngineRadioRow(
+                    title = title,
+                    description = description,
+                    isSelected = isSelected,
+                    isEnabled = isEnabled,
+                )
+            }
+            if (!isEnabled && disabledReason != null) {
+                Text(
+                    text =
+                        if (disabledSolution != null) {
+                            "$disabledReason $disabledSolution"
+                        } else {
+                            disabledReason
+                        },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(start = 36.dp, top = 2.dp, bottom = 2.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun InterpolationEngineRadioRow(
+    title: String,
+    description: String,
+    isSelected: Boolean,
+    isEnabled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        RadioButton(selected = isSelected, onClick = null, enabled = isEnabled)
+        Spacer(modifier = Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = if (isSelected) {
+                    LocalEmphasizedTypography.current.bodyMedium
+                } else {
+                    MaterialTheme.typography.bodyMedium
+                },
+                color = if (isSelected) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurface
+                },
+            )
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = if (isSelected) {
+                    MaterialTheme.colorScheme.onSecondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+        }
+    }
+}

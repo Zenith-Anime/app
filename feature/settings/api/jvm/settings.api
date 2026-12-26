@@ -1,0 +1,1400 @@
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/BookmarkImportComponent {
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun onBack ()V
+	public abstract fun onIntent (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent;)V
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/BookmarkImportComponent$Output {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/BookmarkImportComponent$Output$NavigateBack : com/ineedmypills/zenith/feature/settings/component/BookmarkImportComponent$Output {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/component/BookmarkImportComponent$Output$NavigateBack;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/DefaultBookmarkImportComponent : com/arkivanov/decompose/ComponentContext, com/ineedmypills/zenith/feature/settings/component/BookmarkImportComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Lkotlin/jvm/functions/Function1;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStoreFactory;)V
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun onBack ()V
+	public fun onIntent (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent;)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/DefaultMemoryManagementComponent : com/arkivanov/decompose/ComponentContext, com/ineedmypills/zenith/feature/settings/component/MemoryManagementComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Lkotlin/jvm/functions/Function1;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStoreFactory;)V
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun onBack ()V
+	public fun onIntent (Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent;)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/DefaultProviderSettingsComponent : com/arkivanov/decompose/ComponentContext, com/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Ljava/lang/String;Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;Lcom/ineedmypills/zenith/domain/repository/MirrorRepository;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;)V
+	public fun completeOAuthCallback (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun executeAction (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getManualMirror ()Lkotlinx/coroutines/flow/Flow;
+	public fun getMirrors ()Ljava/util/List;
+	public fun getProvider ()Lcom/ineedmypills/zenith/provider/ZenithProvider;
+	public fun getProviderId ()Ljava/lang/String;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun isAutoMirror ()Lkotlinx/coroutines/flow/Flow;
+	public fun isDebug ()Z
+	public fun observeMirrorEvaluations ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun observeSetting (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun probeMirrors (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun setAutoMirror (Z)V
+	public fun setManualMirror (Ljava/lang/String;)V
+	public fun setSetting (Ljava/lang/String;Ljava/lang/String;)V
+	public fun testProvider (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/DefaultSettingsComponent : com/arkivanov/decompose/ComponentContext, com/ineedmypills/zenith/feature/settings/component/SettingsComponent {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Lcom/ineedmypills/zenith/feature/settings/store/SettingsStoreFactory;Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponentDepsFactory;)V
+	public fun buildSessionDiagnosticReport ()Ljava/lang/String;
+	public fun copyToClipboard (Ljava/lang/String;Ljava/lang/String;)V
+	public fun exportSessionDiagnosticReport (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAnimeRepository ()Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;
+	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
+	public fun getChildStack ()Lcom/arkivanov/decompose/value/Value;
+	public fun getClipboardService ()Lcom/ineedmypills/zenith/domain/service/ClipboardService;
+	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
+	public fun getDiagnosticSuiteRunner ()Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;
+	public fun getExtensionRepoRepository ()Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;
+	public fun getGoogleDriveManager ()Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
+	public fun getLabels ()Lkotlinx/coroutines/flow/Flow;
+	public fun getLifecycle ()Lcom/arkivanov/essenty/lifecycle/Lifecycle;
+	public fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public fun getNotificationPermissionManager ()Lcom/ineedmypills/zenith/ui/permission/NotificationPermissionManager;
+	public fun getNotificationSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;
+	public fun getPlayerSettingsManager ()Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public fun getProviderCatalogRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;
+	public fun getProviderLoader ()Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;
+	public fun getProviderMode (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public fun getProviderRegistry ()Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;
+	public fun getProviderSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;
+	public fun getReportExportRepository ()Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;
+	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
+	public fun getSystemStatusManager ()Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;
+	public fun getThemeManager ()Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;
+	public fun observeProviderMode (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public fun onBack ()V
+	public fun onIntent (Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent;)V
+	public fun onSelectSection (Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;)V
+	public fun setProviderMode (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/MemoryManagementComponent {
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun onBack ()V
+	public abstract fun onIntent (Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent;)V
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/MemoryManagementComponent$Output {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/MemoryManagementComponent$Output$NavigateBack : com/ineedmypills/zenith/feature/settings/component/MemoryManagementComponent$Output {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/component/MemoryManagementComponent$Output$NavigateBack;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent {
+	public fun completeOAuthCallback (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun executeAction (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getManualMirror ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getMirrors ()Ljava/util/List;
+	public abstract fun getProvider ()Lcom/ineedmypills/zenith/provider/ZenithProvider;
+	public abstract fun getProviderId ()Ljava/lang/String;
+	public abstract fun isAutoMirror ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun isDebug ()Z
+	public abstract fun observeMirrorEvaluations ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun observeSetting (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun observeSetting$default (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun probeMirrors (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setAutoMirror (Z)V
+	public abstract fun setManualMirror (Ljava/lang/String;)V
+	public abstract fun setSetting (Ljava/lang/String;Ljava/lang/String;)V
+	public abstract fun testProvider (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent$DefaultImpls {
+	public static fun completeOAuthCallback (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun observeSetting$default (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/SettingsComponent : com/arkivanov/essenty/backhandler/BackHandlerOwner {
+	public abstract fun buildSessionDiagnosticReport ()Ljava/lang/String;
+	public abstract fun copyToClipboard (Ljava/lang/String;Ljava/lang/String;)V
+	public static synthetic fun copyToClipboard$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public abstract fun exportSessionDiagnosticReport (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getAnimeRepository ()Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;
+	public abstract fun getChildStack ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun getClipboardService ()Lcom/ineedmypills/zenith/domain/service/ClipboardService;
+	public abstract fun getDiagnosticSuiteRunner ()Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;
+	public abstract fun getExtensionRepoRepository ()Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;
+	public abstract fun getGoogleDriveManager ()Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public abstract fun getLabels ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getModels ()Lcom/arkivanov/decompose/value/Value;
+	public abstract fun getNotificationPermissionManager ()Lcom/ineedmypills/zenith/ui/permission/NotificationPermissionManager;
+	public abstract fun getNotificationSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;
+	public abstract fun getPlayerSettingsManager ()Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public abstract fun getProviderCatalogRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;
+	public abstract fun getProviderLoader ()Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;
+	public abstract fun getProviderMode (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun getProviderMode$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public abstract fun getProviderRegistry ()Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;
+	public abstract fun getProviderSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;
+	public abstract fun getReportExportRepository ()Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;
+	public abstract fun getSystemStatusManager ()Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;
+	public abstract fun getThemeManager ()Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;
+	public abstract fun observeProviderMode (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun observeProviderMode$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun onBack ()V
+	public abstract fun onIntent (Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent;)V
+	public abstract fun onSelectSection (Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;)V
+	public fun setProviderMode (Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child$Main : com/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child$Main;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child$Section : com/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public final fun copy (Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;)Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child$Section;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child$Section;Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$Child$Section;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSection ()Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig {
+	public static final field Companion Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Companion;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Main : com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Main;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section : com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig {
+	public static final field $stable I
+	public static final field Companion Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section$Companion;
+	public fun <init> (Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public final fun copy (Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;)Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section;Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSection ()Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$ChildConfig$Section$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponent$DefaultImpls {
+	public static synthetic fun copyToClipboard$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)V
+	public static synthetic fun getProviderMode$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun observeProviderMode$default (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static fun setProviderMode (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Ljava/lang/String;Ljava/lang/String;)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsComponentDepsFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/feature/settings/component/SettingsCoreDeps;Lcom/ineedmypills/zenith/feature/settings/component/SettingsDiagnosticDeps;Lcom/ineedmypills/zenith/feature/settings/component/SettingsNotificationDeps;Lcom/ineedmypills/zenith/feature/settings/component/SettingsProviderDeps;)V
+	public final fun getAnimeRepository ()Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;
+	public final fun getAppDispatchers ()Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;
+	public final fun getClipboardService ()Lcom/ineedmypills/zenith/domain/service/ClipboardService;
+	public final fun getCore ()Lcom/ineedmypills/zenith/feature/settings/component/SettingsCoreDeps;
+	public final fun getDiagnosticSuiteRunner ()Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;
+	public final fun getDiagnostics ()Lcom/ineedmypills/zenith/feature/settings/component/SettingsDiagnosticDeps;
+	public final fun getExtensionRepoRepository ()Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;
+	public final fun getGoogleDriveManager ()Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public final fun getNotificationPermissionManager ()Lcom/ineedmypills/zenith/ui/permission/NotificationPermissionManager;
+	public final fun getNotificationSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;
+	public final fun getNotifications ()Lcom/ineedmypills/zenith/feature/settings/component/SettingsNotificationDeps;
+	public final fun getPlayerSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public final fun getProviderCatalogRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;
+	public final fun getProviderLoader ()Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;
+	public final fun getProviderRegistry ()Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;
+	public final fun getProviderSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;
+	public final fun getProviders ()Lcom/ineedmypills/zenith/feature/settings/component/SettingsProviderDeps;
+	public final fun getReportExportRepository ()Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;
+	public final fun getSystemStatusManager ()Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;
+	public final fun getThemeManager ()Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsCoreDeps {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)V
+	public final fun getAppDispatchers ()Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;
+	public final fun getGoogleDriveManager ()Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public final fun getPlayerSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public final fun getSystemStatusManager ()Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;
+	public final fun getThemeManager ()Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsDiagnosticDeps {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;Lcom/ineedmypills/zenith/domain/service/ClipboardService;)V
+	public final fun getAnimeRepository ()Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;
+	public final fun getClipboardService ()Lcom/ineedmypills/zenith/domain/service/ClipboardService;
+	public final fun getDiagnosticSuiteRunner ()Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;
+	public final fun getReportExportRepository ()Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsNotificationDeps {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;Lcom/ineedmypills/zenith/ui/permission/NotificationPermissionManager;)V
+	public final fun getNotificationPermissionManager ()Lcom/ineedmypills/zenith/ui/permission/NotificationPermissionManager;
+	public final fun getNotificationSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/component/SettingsProviderDeps {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;)V
+	public final fun getExtensionRepoRepository ()Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;
+	public final fun getProviderCatalogRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;
+	public final fun getProviderLoader ()Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;
+	public final fun getProviderRegistry ()Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;
+	public final fun getProviderSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$CloseManualMatch : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$CloseManualMatch;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$ResetState : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$ResetState;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$ResolveMatch : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;Lcom/ineedmypills/zenith/domain/model/Anime;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;
+	public final fun component2 ()Lcom/ineedmypills/zenith/domain/model/Anime;
+	public final fun copy (Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;Lcom/ineedmypills/zenith/domain/model/Anime;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$ResolveMatch;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$ResolveMatch;Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;Lcom/ineedmypills/zenith/domain/model/Anime;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$ResolveMatch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMatchedAnime ()Lcom/ineedmypills/zenith/domain/model/Anime;
+	public final fun getRecord ()Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SearchCatalog : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SearchCatalog;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SearchCatalog;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SearchCatalog;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQuery ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectFile : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public fun <init> ([BLjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()[B
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy ([BLjava/lang/String;Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectFile;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectFile;[BLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectFile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExtension ()Ljava/lang/String;
+	public final fun getFileBytes ()[B
+	public final fun getFileName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectProvider : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-NZ-uJ_k ()Ljava/lang/String;
+	public final fun copy-MN6CSjI (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectProvider;
+	public static synthetic fun copy-MN6CSjI$default (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectProvider;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SelectProvider;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProviderId-NZ-uJ_k ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SetFilter : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public final fun copy (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SetFilter;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SetFilter;Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SetFilter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFilter ()Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SkipMatch : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;
+	public final fun copy (Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SkipMatch;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SkipMatch;Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$SkipMatch;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRecord ()Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$StartImport : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$StartImport;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$StartManualMatch : com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Intent$StartManualMatch;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$Label {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter : java/lang/Enum {
+	public static final field DUPLICATE Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public static final field ERROR Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public static final field SUCCESS Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public static final field UNMATCHED Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public static fun values ()[Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public synthetic fun <init> ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZFLjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;IIIIILcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ZLcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;IILjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZFLjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;IIIIILcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ZLcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;IILjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()[B
+	public final fun component10 ()I
+	public final fun component11 ()I
+	public final fun component12 ()I
+	public final fun component13 ()I
+	public final fun component14 ()Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component16-z9hVXJA ()Ljava/lang/String;
+	public final fun component17 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component18 ()Z
+	public final fun component19 ()Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()I
+	public final fun component21 ()I
+	public final fun component22 ()Ljava/lang/String;
+	public final fun component23 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component24 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()F
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component9 ()I
+	public final fun copy-Jci8HUs ([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZFLjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;IIIIILcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ZLcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;IILjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Z)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$State;
+	public static synthetic fun copy-Jci8HUs$default (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$State;[BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ZFLjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;IIIIILcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ZLcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;IILjava/lang/String;Lkotlinx/collections/immutable/ImmutableList;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveFilter ()Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$ResultFilter;
+	public final fun getAvailableProviders ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun getCurrentMatchIndex ()I
+	public final fun getCurrentMatchRecord ()Lcom/ineedmypills/zenith/domain/model/BookmarkImportRecord;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getErrorCount ()I
+	public final fun getExistsCount ()I
+	public final fun getFileBytes ()[B
+	public final fun getFileExtension ()Ljava/lang/String;
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getProgress ()F
+	public final fun getProgressText ()Ljava/lang/String;
+	public final fun getRecords ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun getSearchQuery ()Ljava/lang/String;
+	public final fun getSearchResults ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun getSelectedProvider ()Lcom/ineedmypills/zenith/provider/ImportProvider;
+	public final fun getSelectedProviderId-z9hVXJA ()Ljava/lang/String;
+	public final fun getSourceName ()Ljava/lang/String;
+	public final fun getSuccessCount ()I
+	public final fun getTotalCount ()I
+	public final fun getTotalUnmatchedCount ()I
+	public final fun getUnmatchedCount ()I
+	public fun hashCode ()I
+	public final fun isImporting ()Z
+	public final fun isManualMatching ()Z
+	public final fun isSearching ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/BookmarkImportStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/ineedmypills/zenith/domain/repository/BookmarkImportManager;Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;Lcom/ineedmypills/zenith/domain/repository/BookmarkRepository;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)V
+	public final fun create ()Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$ClearCoilCache : com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$ClearCoilCache;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$ClearMetadataCache : com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$ClearMetadataCache;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteAnime : com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent {
+	public static final field $stable I
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteAnime;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteAnime;IILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteAnime;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeId ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteVoiceover : com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent {
+	public static final field $stable I
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteVoiceover;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteVoiceover;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$DeleteVoiceover;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnimeId ()I
+	public final fun getQuality ()Ljava/lang/String;
+	public final fun getVoiceoverName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$LoadStats : com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Intent$LoadStats;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Label {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Label$ShowMessage : com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Label {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Label$ShowMessage;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Label$ShowMessage;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$Label$ShowMessage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/ineedmypills/zenith/domain/model/StorageStats;Lkotlinx/collections/immutable/ImmutableList;ZLjava/lang/String;)V
+	public synthetic fun <init> (Lcom/ineedmypills/zenith/domain/model/StorageStats;Lkotlinx/collections/immutable/ImmutableList;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/domain/model/StorageStats;
+	public final fun component2 ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun component3 ()Z
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Lcom/ineedmypills/zenith/domain/model/StorageStats;Lkotlinx/collections/immutable/ImmutableList;ZLjava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$State;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$State;Lcom/ineedmypills/zenith/domain/model/StorageStats;Lkotlinx/collections/immutable/ImmutableList;ZLjava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDownloadedAnimes ()Lkotlinx/collections/immutable/ImmutableList;
+	public final fun getError ()Ljava/lang/String;
+	public final fun getStats ()Lcom/ineedmypills/zenith/domain/model/StorageStats;
+	public fun hashCode ()I
+	public final fun isLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/MemoryManagementStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/ineedmypills/zenith/domain/repository/StorageManager;Lcom/ineedmypills/zenith/domain/repository/DownloadRepository;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)V
+	public final fun create ()Lcom/ineedmypills/zenith/feature/settings/store/MemoryManagementStore;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/SettingsStore : com/arkivanov/mvikotlin/core/store/Store {
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$CheckProviderStatus : com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$CheckProviderStatus;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$CheckProviderStatus;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$CheckProviderStatus;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProviderId ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$HandleGoogleAuth : com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$HandleGoogleAuth;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$HandleGoogleAuth;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$HandleGoogleAuth;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResponseUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$LoadProfiles : com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$LoadProfiles;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$LogoutGoogle : com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$LogoutGoogle;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$RestoreSettingsFromDrive : com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$RestoreSettingsFromDrive;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$SyncNow : com/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Intent$SyncNow;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Label {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$Label$ShowMessage : com/ineedmypills/zenith/feature/settings/store/SettingsStore$Label {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Label$ShowMessage;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Label$ShowMessage;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$Label$ShowMessage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStore$State {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;JLkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;Ljava/lang/String;JLkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()J
+	public final fun component5 ()Lkotlinx/collections/immutable/ImmutableMap;
+	public final fun component6 ()Z
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;Ljava/lang/String;JLkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$State;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$State;ZLjava/lang/String;Ljava/lang/String;JLkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$State;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public final fun getGoogleAvatar ()Ljava/lang/String;
+	public final fun getGoogleName ()Ljava/lang/String;
+	public final fun getLastSyncTime ()J
+	public final fun getProviderStatuses ()Lkotlinx/collections/immutable/ImmutableMap;
+	public fun hashCode ()I
+	public final fun isGoogleLoggedIn ()Z
+	public final fun isLoading ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStoreFactory {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/feature/settings/store/SettingsStoreFactoryDependencies;)V
+	public final fun create ()Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/store/SettingsStoreFactoryDependencies {
+	public static final field $stable I
+	public fun <init> (Lcom/arkivanov/mvikotlin/core/store/StoreFactory;Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;Lcom/ineedmypills/zenith/domain/repository/AuthRepository;Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;Lcom/ineedmypills/zenith/domain/repository/NetworkDiagnosticsRepository;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)V
+	public final fun getAppDispatchers ()Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;
+	public final fun getAuthManager ()Lcom/ineedmypills/zenith/domain/repository/AuthRepository;
+	public final fun getGoogleDriveManager ()Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public final fun getNetworkDiagnosticsManager ()Lcom/ineedmypills/zenith/domain/repository/NetworkDiagnosticsRepository;
+	public final fun getPlayerSettingsManager ()Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public final fun getStoreFactory ()Lcom/arkivanov/mvikotlin/core/store/StoreFactory;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/BookmarkImportScreenKt {
+	public static final fun BookmarkImportScreen (Lcom/ineedmypills/zenith/feature/settings/component/BookmarkImportComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/BookmarkManualMatchWizardKt {
+	public static final fun BookmarkManualMatchWizard (Lcom/ineedmypills/zenith/feature/settings/store/BookmarkImportStore$State;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkImportProcessorKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkImportProcessorKt;
+	public fun <init> ()V
+	public final fun getLambda$-1747505607$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-976356589$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkImportScreenKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkImportScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$-2092544624$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-271100977$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-603826540$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkManualMatchWizardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkManualMatchWizardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1394290138$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-619416863$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-726098348$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1105191459$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1122951047$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1688455275$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$242887298$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkMatchCandidateCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$BookmarkMatchCandidateCardKt;
+	public fun <init> ()V
+	public final fun getLambda$1045483087$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$MemoryManagementScreenKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$MemoryManagementScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$745492265$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$MemoryStatusCardsKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$MemoryStatusCardsKt;
+	public fun <init> ()V
+	public final fun getLambda$-1222284489$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1678463393$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1705389852$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-434549874$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$414136502$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$SettingsHeaderKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$SettingsHeaderKt;
+	public fun <init> ()V
+	public final fun getLambda$-603081411$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$SettingsMainScreenKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/ComposableSingletons$SettingsMainScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$-180997903$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1314663334$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/MemoryManagementScreenKt {
+	public static final fun MemoryManagementScreen (Lcom/ineedmypills/zenith/feature/settings/component/MemoryManagementComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/SettingsHeaderKt {
+	public static final fun SettingsHeader (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/material3/TopAppBarScrollBehavior;ZLdev/chrisbanes/haze/HazeState;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/SettingsMainScreenKt {
+	public static final fun SettingsMainScreen (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/SettingsSection : java/lang/Enum {
+	public static final field ABOUT Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static final field ACCOUNT_STORAGE Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static final field APPEARANCE Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static final field Companion Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection$Companion;
+	public static final field DEBUG_DIAGNOSTICS Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static final field GESTURES Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static final field NOTIFICATIONS Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static final field PLAYER Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static final field PROVIDERS_FILTRATION Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getSubtitleRes ()Lorg/jetbrains/compose/resources/StringResource;
+	public final fun getTitleRes ()Lorg/jetbrains/compose/resources/StringResource;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+	public static fun values ()[Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/SettingsSection$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/SettingsSectionCardKt {
+	public static final fun SettingsSectionCard-EVJuX4I (Lcom/ineedmypills/zenith/feature/settings/ui/SettingsSection;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/ui/graphics/Shape;ZJJZLandroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/AboutFeedbackCategoryKt {
+	public static final fun AboutFeedbackCategory (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/AccountCategoryKt {
+	public static final fun AccountCategory (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$State;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/AppearanceCategoryKt {
+	public static final fun AppearanceCategory (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$AboutFeedbackCategoryKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$AboutFeedbackCategoryKt;
+	public fun <init> ()V
+	public final fun getLambda$-1149318707$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1339817518$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1720066847$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-377289473$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1289878106$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1908186446$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2070614661$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$720104979$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$895227281$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$AccountCategoryKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$AccountCategoryKt;
+	public fun <init> ()V
+	public final fun getLambda$-1259068412$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1315791528$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1369671869$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1705799819$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1946867582$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1977507042$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-215280443$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1192896525$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$120401472$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1304311745$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1543465815$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1558231392$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1881507458$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1935387799$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2044725002$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$275891147$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$79910142$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$NotificationsCategoryKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$NotificationsCategoryKt;
+	public fun <init> ()V
+	public final fun getLambda$1334850127$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1419864580$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1848446766$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$333743729$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$PlayerGesturesCategoryKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$PlayerGesturesCategoryKt;
+	public fun <init> ()V
+	public final fun getLambda$-1151333890$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-398823967$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1530167336$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$606424134$Zenith_feature_settings ()Lkotlin/jvm/functions/Function4;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$ProvidersCategoryKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/ComposableSingletons$ProvidersCategoryKt;
+	public fun <init> ()V
+	public final fun getLambda$-908728143$Zenith_feature_settings ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$1844198511$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/DebugDiagnosticsCategoryKt {
+	public static final fun DebugDiagnosticsCategory (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/NotificationsCategoryKt {
+	public static final fun NotificationsCategory (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/PlayerCategoryKt {
+	public static final fun PlayerCategory (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/PlayerGesturesCategoryKt {
+	public static final fun PlayerGesturesCategory (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/ProviderSectionSubViewsKt {
+	public static final fun FallbackBanner (Lkotlinx/collections/immutable/ImmutableList;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/ProvidersCategoryKt {
+	public static final fun ProvidersCategory (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/ineedmypills/zenith/feature/settings/store/SettingsStore$State;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/AddRepoDialogKt {
+	public static final fun AddRepoDialog (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/AlphabeticalProvidersTabContentKt {
+	public static final fun AlphabeticalProvidersTabContent (Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableSet;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLkotlinx/collections/immutable/ImmutableMap;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/CatalogProvidersTabContentKt {
+	public static final fun CatalogProvidersTabContent (Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlinx/collections/immutable/ImmutableMap;ZLjava/lang/String;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/CatalogContentPolicy;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$AddRepoDialogKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$AddRepoDialogKt;
+	public fun <init> ()V
+	public final fun getLambda$-2134684038$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-281929985$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-554931824$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1324594799$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$756414072$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$AlphabeticalProvidersTabContentKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$AlphabeticalProvidersTabContentKt;
+	public fun <init> ()V
+	public final fun getLambda$-1091312246$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-657302999$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1562969771$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$BlockedProviderPackagesSectionKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$BlockedProviderPackagesSectionKt;
+	public fun <init> ()V
+	public final fun getLambda$-1517112743$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$CatalogProvidersTabContentKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$CatalogProvidersTabContentKt;
+	public fun <init> ()V
+	public final fun getLambda$-1257851623$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-661549167$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1035966901$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1511800755$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$515610259$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$855626636$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ConnectedRepositoryCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ConnectedRepositoryCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1532576812$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$412105559$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$DirectZpkInstallDialogKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$DirectZpkInstallDialogKt;
+	public fun <init> ()V
+	public final fun getLambda$-1195784982$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-341530622$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1202068337$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1785352428$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$71375585$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$FallbackProvidersTabContentKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$FallbackProvidersTabContentKt;
+	public fun <init> ()V
+	public final fun getLambda$-606234883$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1067574655$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$328683230$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ImportProviderSelectionCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ImportProviderSelectionCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-36268780$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-607852518$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1645631362$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ImportTimelineCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ImportTimelineCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1458329262$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$InstalledProviderCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$InstalledProviderCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-690456482$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-727451685$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1843265749$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$650614034$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderStoreDetailModalKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderStoreDetailModalKt;
+	public fun <init> ()V
+	public final fun getLambda$-1347365612$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-443055112$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1805023805$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderStoreFilterBarKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderStoreFilterBarKt;
+	public fun <init> ()V
+	public final fun getLambda$-239866880$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$327045153$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$893957186$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderStoreViewKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderStoreViewKt;
+	public fun <init> ()V
+	public final fun getLambda$-206527650$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$125153694$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1455433621$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1458787641$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$967054439$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderUninstallDialogKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$ProviderUninstallDialogKt;
+	public fun <init> ()V
+	public final fun getLambda$-1549849668$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-181389058$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1290685975$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$606455670$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$StorePluginCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ComposableSingletons$StorePluginCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1195329956$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1321935612$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ConnectedRepositoryCardKt {
+	public static final fun ConnectedRepositoryCard (Ljava/lang/String;Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun deriveRepoDisplayName (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/DirectZpkInstallDialogKt {
+	public static final fun DirectZpkInstallDialog (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ZLjava/lang/String;Landroidx/compose/ui/Modifier;ZLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/FallbackProvidersTabContentKt {
+	public static final fun FallbackProvidersTabContent (Ljava/lang/String;Ljava/lang/String;Lkotlinx/collections/immutable/ImmutableList;Lkotlinx/collections/immutable/ImmutableSet;Lkotlinx/collections/immutable/ImmutableList;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlinx/collections/immutable/ImmutableMap;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ImportProviderSelectionCardKt {
+	public static final fun ImportProviderSelectionSection-7x2UFbQ (Lkotlinx/collections/immutable/ImmutableList;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ImportTimelineCardKt {
+	public static final fun ImportTimelineCard (Lkotlinx/collections/immutable/ImmutableList;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/InstalledProviderCardKt {
+	public static final fun InstalledProviderCard (Lcom/ineedmypills/zenith/provider/ZenithProvider;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZZZLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ZZLandroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/InstalledProvidersViewKt {
+	public static final fun InstalledProvidersView (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderSecurityWarningCardKt {
+	public static final fun ProviderSecurityWarningCard (ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderStoreDetailModalKt {
+	public static final fun ProviderStoreDetailModal (Lcom/ineedmypills/zenith/domain/model/ProviderCatalogEntry;ZZZZLjava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderStoreFilterBarKt {
+	public static final fun ProviderStoreFilterBar (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderStoreViewKt {
+	public static final fun ProviderStoreView (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab : java/lang/Enum {
+	public static final field BALANCER Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static final field CATALOG Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static final field POSTERS Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static final field STREAMING Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static final field SUBTITLES Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static final field SYNC Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static final field TIMECODES Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static final field TORRENTS Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getSelectedIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getTitleRes ()Lorg/jetbrains/compose/resources/StringResource;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+	public static fun values ()[Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/ProviderTypeTab;
+}
+
+public abstract interface class com/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus {
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Error : com/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Error;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Error;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Loading : com/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Loading;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Ready : com/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus {
+	public static final field $stable I
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Ready;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Ready;ILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/RepoStatus$Ready;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getIconUrl ()Ljava/lang/String;
+	public final fun getPluginCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter : java/lang/Enum {
+	public static final field ALL Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static final field CATALOG Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static final field IMPORT Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static final field MEDIA Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static final field POSTERS Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static final field SUBTITLES Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static final field TIMECODES Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static final field TORRENTS Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getLabelRes ()Lorg/jetbrains/compose/resources/StringResource;
+	public final fun matches (Ljava/util/Set;)Z
+	public static fun valueOf (Ljava/lang/String;)Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+	public static fun values ()[Lcom/ineedmypills/zenith/feature/settings/ui/categories/providers/StoreFilter;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/categories/providers/StorePluginCardKt {
+	public static final fun StorePluginCard (Lcom/ineedmypills/zenith/domain/model/ProviderCatalogEntry;ZZZZZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticGroupSelectorKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticGroupSelectorKt;
+	public fun <init> ()V
+	public final fun getLambda$-1847720231$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticPlayerTestCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticPlayerTestCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1591343732$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$995018662$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticPosterPreviewCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticPosterPreviewCardKt;
+	public fun <init> ()V
+	public final fun getLambda$204541170$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticResultTableKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticResultTableKt;
+	public fun <init> ()V
+	public final fun getLambda$-1015719455$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1689922919$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-551861271$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-609843544$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-667825817$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-725808090$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-783790363$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-841772636$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-899754909$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-957737182$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$525380486$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticShaderTestCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/debug/ComposableSingletons$DiagnosticShaderTestCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1859680986$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticCustomProbeCardKt {
+	public static final fun DiagnosticCustomProbeCard (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;ZZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;III)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticDashboardHeroKt {
+	public static final fun DiagnosticDashboardHero (Lkotlinx/collections/immutable/ImmutableList;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticGroupSelectorKt {
+	public static final fun DiagnosticGroupSelector (Lcom/ineedmypills/zenith/domain/model/DiagnosticGroup;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticLiveLogBoxKt {
+	public static final fun DiagnosticLiveLogBox (ZLjava/lang/String;FLkotlinx/collections/immutable/ImmutableList;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticPlayerTestCardKt {
+	public static final fun DiagnosticPlayerTestCard (ZLkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticPosterPreviewCardKt {
+	public static final fun DiagnosticPosterPreviewCard (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Landroidx/compose/ui/Modifier;ILjava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticResultTableKt {
+	public static final fun DiagnosticResultTable (Lkotlinx/collections/immutable/ImmutableList;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/DiagnosticShaderTestCardKt {
+	public static final fun DiagnosticShaderTestCard (ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/debug/PosterProbeState {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;ZLjava/lang/String;JLjava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;ZLjava/lang/String;JLjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/lang/String;ZLjava/lang/String;JLjava/lang/String;Z)Lcom/ineedmypills/zenith/feature/settings/ui/debug/PosterProbeState;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/feature/settings/ui/debug/PosterProbeState;Ljava/lang/String;ZLjava/lang/String;JLjava/lang/String;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/feature/settings/ui/debug/PosterProbeState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public final fun getLatencyMs ()J
+	public final fun getProvider ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isFallbackOnly ()Z
+	public final fun isRunning ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$DynamicProviderSettingsViewKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$DynamicProviderSettingsViewKt;
+	public fun <init> ()V
+	public final fun getLambda$-1292326301$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-38280219$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-770098659$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-946752007$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1974964914$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$59397639$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$625712230$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$ProviderSettingsScreenKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$ProviderSettingsScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$644008070$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$UnifiedMirrorSettingsCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$UnifiedMirrorSettingsCardKt;
+	public fun <init> ()V
+	public final fun getLambda$1273519119$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2142154681$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$666865085$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/DynamicProviderSettingsViewKt {
+	public static final fun DynamicProviderSettingsView (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Landroidx/compose/ui/Modifier;Lkotlinx/collections/immutable/ImmutableList;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/ProviderSelfTestCardKt {
+	public static final fun ProviderSelfTestCard (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/ProviderSettingsScreenKt {
+	public static final fun ProviderSettingsScreen (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/UnifiedMirrorSettingsCardKt {
+	public static final fun UnifiedMirrorSettingsCard (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$Anime4kSettingsSectionKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$Anime4kSettingsSectionKt;
+	public fun <init> ()V
+	public final fun getLambda$-1208256399$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1424193960$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1647785114$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-53214228$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$486149671$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$Anime4kSettingsSubViewsKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$Anime4kSettingsSubViewsKt;
+	public fun <init> ()V
+	public final fun getLambda$-1196574008$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1544742560$Zenith_feature_settings ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$-2084611545$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-954324641$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1236381065$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$ColorCorrectionSettingsSectionKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$ColorCorrectionSettingsSectionKt;
+	public fun <init> ()V
+	public final fun getLambda$-1490525983$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$MpvDeepSettingsSectionKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$MpvDeepSettingsSectionKt;
+	public fun <init> ()V
+	public final fun getLambda$-1147717524$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1338764794$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1662785676$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$377889429$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$423456479$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$591506515$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$701910311$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$PlayerSubtitlesSettingsCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$PlayerSubtitlesSettingsCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1759832292$Zenith_feature_settings ()Lkotlin/jvm/functions/Function4;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$PlayerVideoProcessingSettingsKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/sections/ComposableSingletons$PlayerVideoProcessingSettingsKt;
+	public fun <init> ()V
+	public final fun getLambda$-1046956469$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1338088034$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1029842873$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1793298077$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2044129808$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$2084429642$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$580541605$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$629716892$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/IconSelectorItemKt {
+	public static final fun IconSelectorItem (Ljava/lang/String;IZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/sections/PlayerSubtitlesSettingsCardKt {
+	public static final fun PlayerSubtitlesSettingsCard (Lcom/ineedmypills/zenith/feature/settings/component/SettingsComponent;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+

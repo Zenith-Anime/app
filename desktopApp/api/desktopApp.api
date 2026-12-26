@@ -1,0 +1,447 @@
+public final class com/ineedmypills/zenith/desktop/MainKt {
+	public static final fun main ()V
+	public static final fun main ([Ljava/lang/String;)V
+	public static final fun parseControlPort ([Ljava/lang/String;)Ljava/lang/Integer;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ComposeSemanticsDumper {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/control/ComposeSemanticsDumper;
+	public final fun dumpJson (Landroidx/compose/ui/semantics/SemanticsNode;I)Ljava/lang/String;
+	public static synthetic fun dumpJson$default (Lcom/ineedmypills/zenith/desktop/control/ComposeSemanticsDumper;Landroidx/compose/ui/semantics/SemanticsNode;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun dumpTree (Landroidx/compose/ui/semantics/SemanticsNode;I)Ljava/lang/String;
+	public static synthetic fun dumpTree$default (Lcom/ineedmypills/zenith/desktop/control/ComposeSemanticsDumper;Landroidx/compose/ui/semantics/SemanticsNode;IILjava/lang/Object;)Ljava/lang/String;
+	public final fun extractNodeInfo (Landroidx/compose/ui/semantics/SemanticsNode;)Lcom/ineedmypills/zenith/desktop/control/NodeSemanticsInfo;
+	public final fun findNodeByTag (Landroidx/compose/ui/semantics/SemanticsNode;Ljava/lang/String;)Landroidx/compose/ui/semantics/SemanticsNode;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlInputDispatcher {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/control/ControlInputDispatcher;
+	public final fun dispatchClick (Landroidx/compose/ui/awt/ComposeWindow;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun dispatchKeyPress (Landroidx/compose/ui/awt/ComposeWindow;Ljava/lang/String;ZZZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun dispatchKeyPress$default (Lcom/ineedmypills/zenith/desktop/control/ControlInputDispatcher;Landroidx/compose/ui/awt/ComposeWindow;Ljava/lang/String;ZZZZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun dispatchTypeText (Landroidx/compose/ui/awt/ComposeWindow;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlLogBuffer : co/touchlab/kermit/LogWriter {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public fun log (Lco/touchlab/kermit/Severity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public final fun query (Ljava/lang/String;Ljava/lang/String;IJ)Lkotlinx/serialization/json/JsonArray;
+	public static synthetic fun query$default (Lcom/ineedmypills/zenith/desktop/control/ControlLogBuffer;Ljava/lang/String;Ljava/lang/String;IJILjava/lang/Object;)Lkotlinx/serialization/json/JsonArray;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlLogEntry {
+	public static final field $stable I
+	public fun <init> (JLco/touchlab/kermit/Severity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()J
+	public final fun component2 ()Lco/touchlab/kermit/Severity;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (JLco/touchlab/kermit/Severity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/ineedmypills/zenith/desktop/control/ControlLogEntry;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/desktop/control/ControlLogEntry;JLco/touchlab/kermit/Severity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/control/ControlLogEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getSeverity ()Lco/touchlab/kermit/Severity;
+	public final fun getTag ()Ljava/lang/String;
+	public final fun getThrowable ()Ljava/lang/String;
+	public final fun getTimestampMs ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlMethodHandler {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/desktop/di/DesktopApplicationComponent;Lcom/ineedmypills/zenith/desktop/control/ControlLogBuffer;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lcom/ineedmypills/zenith/desktop/di/DesktopApplicationComponent;Lcom/ineedmypills/zenith/desktop/control/ControlLogBuffer;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun handle (Lcom/ineedmypills/zenith/desktop/control/ControlRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlPlayerInspector {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/control/ControlPlayerInspector;
+	public final fun inspect (Lcom/ineedmypills/zenith/feature/player/player/ZenithPlayer;)Lkotlinx/serialization/json/JsonObject;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlProtocolJson {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/control/ControlProtocolJson;
+	public final fun formatResponse (Lcom/ineedmypills/zenith/desktop/control/ControlResponse;)Ljava/lang/String;
+	public final fun parseElement (Ljava/lang/String;)Lkotlinx/serialization/json/JsonElement;
+	public final fun parseRequest (Ljava/lang/String;)Lcom/ineedmypills/zenith/desktop/control/ControlRequest;
+	public final fun parseResponse (Ljava/lang/String;)Lcom/ineedmypills/zenith/desktop/control/ControlResponse;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlRequest {
+	public static final field $stable I
+	public static final field Companion Lcom/ineedmypills/zenith/desktop/control/ControlRequest$Companion;
+	public fun <init> (JLjava/lang/String;Lkotlinx/serialization/json/JsonObject;)V
+	public synthetic fun <init> (JLjava/lang/String;Lkotlinx/serialization/json/JsonObject;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lkotlinx/serialization/json/JsonObject;
+	public final fun copy (JLjava/lang/String;Lkotlinx/serialization/json/JsonObject;)Lcom/ineedmypills/zenith/desktop/control/ControlRequest;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/desktop/control/ControlRequest;JLjava/lang/String;Lkotlinx/serialization/json/JsonObject;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/control/ControlRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()J
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getParams ()Lkotlinx/serialization/json/JsonObject;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/desktop/control/ControlRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/control/ControlRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/desktop/control/ControlRequest;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/desktop/control/ControlRequest;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlResponse {
+	public static final field $stable I
+	public static final field Companion Lcom/ineedmypills/zenith/desktop/control/ControlResponse$Companion;
+	public fun <init> ()V
+	public fun <init> (JLkotlinx/serialization/json/JsonElement;Ljava/lang/String;)V
+	public synthetic fun <init> (JLkotlinx/serialization/json/JsonElement;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (JLkotlinx/serialization/json/JsonElement;Ljava/lang/String;)Lcom/ineedmypills/zenith/desktop/control/ControlResponse;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/desktop/control/ControlResponse;JLkotlinx/serialization/json/JsonElement;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/control/ControlResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getError ()Ljava/lang/String;
+	public final fun getId ()J
+	public final fun getResult ()Lkotlinx/serialization/json/JsonElement;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/desktop/control/ControlResponse$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/control/ControlResponse$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/desktop/control/ControlResponse;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/desktop/control/ControlResponse;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlResponse$Companion {
+	public final fun error (JLjava/lang/String;)Lcom/ineedmypills/zenith/desktop/control/ControlResponse;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public final fun success (JLkotlinx/serialization/json/JsonElement;)Lcom/ineedmypills/zenith/desktop/control/ControlResponse;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ControlWindowCapture {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/control/ControlWindowCapture;
+	public final fun capture (Landroidx/compose/ui/awt/ComposeWindow;)Ljava/awt/image/BufferedImage;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/NodeSemanticsInfo {
+	public static final field $stable I
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ZZLjava/lang/Boolean;Ljava/lang/Boolean;Landroidx/compose/ui/geometry/Rect;)V
+	public final fun component1 ()I
+	public final fun component10 ()Landroidx/compose/ui/geometry/Rect;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/Boolean;
+	public final fun component9 ()Ljava/lang/Boolean;
+	public final fun copy (ILjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ZZLjava/lang/Boolean;Ljava/lang/Boolean;Landroidx/compose/ui/geometry/Rect;)Lcom/ineedmypills/zenith/desktop/control/NodeSemanticsInfo;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/desktop/control/NodeSemanticsInfo;ILjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ZZLjava/lang/Boolean;Ljava/lang/Boolean;Landroidx/compose/ui/geometry/Rect;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/control/NodeSemanticsInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBounds ()Landroidx/compose/ui/geometry/Rect;
+	public final fun getContentDescription ()Ljava/lang/String;
+	public final fun getEnabled ()Z
+	public final fun getId ()I
+	public final fun getRole ()Ljava/lang/String;
+	public final fun getTestTag ()Ljava/lang/String;
+	public final fun getTexts ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isClickable ()Z
+	public final fun isFocused ()Ljava/lang/Boolean;
+	public final fun isSelected ()Ljava/lang/Boolean;
+	public fun toString ()Ljava/lang/String;
+	public final fun toSummaryString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/desktop/control/ZenithControlServer {
+	public static final field $stable I
+	public fun <init> (ILcom/ineedmypills/zenith/desktop/di/DesktopApplicationComponent;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)V
+	public final fun attach (Lcom/ineedmypills/zenith/navigation/RootComponent;Landroidx/compose/ui/awt/ComposeWindow;)V
+	public static synthetic fun attach$default (Lcom/ineedmypills/zenith/desktop/control/ZenithControlServer;Lcom/ineedmypills/zenith/navigation/RootComponent;Landroidx/compose/ui/awt/ComposeWindow;ILjava/lang/Object;)V
+	public final fun detach ()V
+	public final fun getActualPort ()I
+	public final fun getLogBuffer ()Lcom/ineedmypills/zenith/desktop/control/ControlLogBuffer;
+	public final fun getRequestedPort ()I
+	public final fun start ()I
+	public final fun stop ()V
+}
+
+public abstract class com/ineedmypills/zenith/desktop/di/DesktopApplicationComponent : com/ineedmypills/zenith/di/SharedComponent, com/ineedmypills/zenith/di/SharedDataComponent, com/ineedmypills/zenith/navigation/di/NavigationComponent, com/ineedmypills/zenith/ui/di/UiComponent {
+	public static final field $stable I
+	public static final field Companion Lcom/ineedmypills/zenith/desktop/di/DesktopApplicationComponent$Companion;
+	public fun <init> ()V
+	public abstract fun getAppUpdater ()Lcom/ineedmypills/zenith/ui/updater/AppUpdater;
+	public abstract fun getDiagnosticSuiteRunner ()Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;
+	public fun provideAnimeSkipManager (Lcom/ineedmypills/zenith/data/AnimeSkipManager;)Lcom/ineedmypills/zenith/domain/repository/AnimeSkipManager;
+	public fun provideAntiBotChallengeCoordinator (Lcom/ineedmypills/zenith/data/network/DefaultAntiBotChallengeCoordinator;)Lcom/ineedmypills/zenith/domain/repository/AntiBotChallengeCoordinator;
+	public fun provideAppDispatchers (Lcom/ineedmypills/zenith/data/DefaultAppDispatchers;)Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;
+	public final fun provideAppNotificationManager ()Lcom/ineedmypills/zenith/data/notification/AppNotificationManager;
+	public final fun provideAppUpdater (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/ui/updater/AppUpdater;
+	public fun provideAppearanceSettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/AppearanceSettingsRepository;
+	public fun provideApplicationScope (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineScope;
+	public fun provideAudioSettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/AudioSettingsRepository;
+	public fun provideAuthManager (Lcom/ineedmypills/zenith/data/local/dao/ZenithSettingsDao;)Lcom/ineedmypills/zenith/data/AuthManager;
+	public fun provideAuthRepository (Lcom/ineedmypills/zenith/data/AuthManager;)Lcom/ineedmypills/zenith/domain/repository/AuthRepository;
+	public fun provideBookmarkImportManager (Lcom/ineedmypills/zenith/data/repository/BookmarkImportManagerImpl;)Lcom/ineedmypills/zenith/domain/repository/BookmarkImportManager;
+	public fun provideBookmarkRepository (Lcom/ineedmypills/zenith/data/repository/BookmarkRepositoryImpl;)Lcom/ineedmypills/zenith/domain/repository/BookmarkRepository;
+	public fun provideBootstrapHttpClient (Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public fun provideCharacterRepository (Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/data/PlayerSettingsManager;)Lcom/ineedmypills/zenith/domain/repository/CharacterRepository;
+	public fun provideCheckAnimeUpdatesUseCase (Lcom/ineedmypills/zenith/data/usecase/anime/DefaultCheckAnimeUpdatesUseCase;)Lcom/ineedmypills/zenith/domain/usecase/anime/CheckAnimeUpdatesUseCase;
+	public final fun provideClipboardService ()Lcom/ineedmypills/zenith/domain/service/ClipboardService;
+	public final fun provideCoilPlatformContext ()Lcoil3/PlatformContext;
+	public final fun provideCoverColorCalculator (Lcoil3/PlatformContext;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/ui/theme/CoverColorCalculator;
+	public fun provideCoverColorRepository (Lcom/ineedmypills/zenith/data/repository/CoverColorRepositoryImpl;)Lcom/ineedmypills/zenith/domain/repository/CoverColorRepository;
+	public fun provideDatabase (Landroidx/room/RoomDatabase$Builder;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/data/local/ZenithDatabase;
+	public fun provideDefaultHttpClient (Lio/ktor/client/engine/HttpClientEngine;Lkotlinx/serialization/json/Json;)Lio/ktor/client/HttpClient;
+	public final fun provideDiagnosticSuiteRunner (Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/data/PlayerSettingsManager;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;
+	public fun provideDomainAnimeRepository (Lcom/ineedmypills/zenith/data/repository/AnimeRepository;)Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;
+	public fun provideDomainStorageManager (Lcom/ineedmypills/zenith/data/StorageManager;)Lcom/ineedmypills/zenith/domain/repository/StorageManager;
+	public final fun provideDownloadNetworkObserverFactory ()Lcom/ineedmypills/zenith/data/repository/DownloadNetworkObserverFactory;
+	public fun provideDownloadRepository (Lcom/ineedmypills/zenith/data/repository/DownloadRepositoryImpl;)Lcom/ineedmypills/zenith/domain/repository/DownloadRepository;
+	public fun provideDriveSyncRepository (Lcom/ineedmypills/zenith/data/GoogleDriveManager;)Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public fun provideExtensionRepoRepository (Lcom/ineedmypills/zenith/data/repository/DefaultExtensionRepoRepository;)Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;
+	public final fun provideExternalUrlLauncher ()Lcom/ineedmypills/zenith/domain/service/ExternalUrlLauncher;
+	public fun provideFeedbackSettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/FeedbackSettingsRepository;
+	public final fun provideGoogleDriveAuthSession (Lcom/ineedmypills/zenith/data/PlatformContext;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/data/AuthManager;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/data/GoogleDriveAuthSession;
+	public fun provideGoogleDriveManager (Lcom/ineedmypills/zenith/di/GoogleDriveSyncDependencies;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Lcom/ineedmypills/zenith/data/GoogleDriveManager;
+	public fun provideGroupSourcesUseCase (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Lcom/ineedmypills/zenith/domain/usecase/player/GroupSourcesUseCase;
+	public final fun provideHapticFeedbackManager ()Lcom/ineedmypills/zenith/ui/haptic/HapticFeedbackManager;
+	public final fun provideHttpClientEngine ()Lio/ktor/client/engine/HttpClientEngine;
+	public final fun provideImageCacheDir ()Lcom/ineedmypills/zenith/di/ImageCacheDir;
+	public fun provideImageHttpClient (Lio/ktor/client/engine/HttpClientEngine;)Lio/ktor/client/HttpClient;
+	public fun provideImageLoader (Lcoil3/PlatformContext;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/di/ImageCacheDir;)Lcoil3/ImageLoader;
+	public fun provideIoDispatcher (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lkotlinx/coroutines/CoroutineDispatcher;
+	public fun provideJLibtorrentClient (Lcom/ineedmypills/zenith/data/PlatformContext;Lcom/ineedmypills/zenith/data/torrent/TorrentCacheManager;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/data/local/dao/ZenithDownloadDao;Lcom/ineedmypills/zenith/data/torrent/proxy/StreamProxy;)Lcom/ineedmypills/zenith/data/torrent/engine/impl/JLibtorrentClient;
+	public fun provideJson ()Lkotlinx/serialization/json/Json;
+	public final fun provideLauncherIconManager ()Lcom/ineedmypills/zenith/domain/service/LauncherIconManager;
+	public fun provideMangaRepository (Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/data/PlayerSettingsManager;)Lcom/ineedmypills/zenith/domain/repository/MangaRepository;
+	public fun provideMirrorRepository (Lcom/ineedmypills/zenith/data/repository/MirrorRepositoryImpl;)Lcom/ineedmypills/zenith/domain/repository/MirrorRepository;
+	public fun provideNetworkDiagnosticsRepository (Lcom/ineedmypills/zenith/data/network/NetworkDiagnosticsManager;)Lcom/ineedmypills/zenith/domain/repository/NetworkDiagnosticsRepository;
+	public fun provideNetworkSettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/NetworkSettingsRepository;
+	public final fun provideNotificationPermissionManager ()Lcom/ineedmypills/zenith/ui/permission/NotificationPermissionManager;
+	public fun provideNotificationSettingsRepository (Lcom/ineedmypills/zenith/data/repository/NotificationSettingsRepositoryImpl;)Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;
+	public fun providePaletteCache (Lcom/ineedmypills/zenith/ui/theme/CoverColorCalculator;Lcom/ineedmypills/zenith/domain/repository/CoverColorRepository;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/ui/theme/PaletteCache;
+	public fun providePersonRepository (Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/data/PlayerSettingsManager;)Lcom/ineedmypills/zenith/domain/repository/PersonRepository;
+	public final fun providePlatformContext ()Lcom/ineedmypills/zenith/data/PlatformContext;
+	public fun providePlatformInfoProvider ()Lcom/ineedmypills/zenith/domain/model/PlatformInfoProvider;
+	public final fun providePlatformMediaSession ()Lcom/ineedmypills/zenith/feature/player/session/PlatformMediaSession;
+	public fun providePlaybackSettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/PlaybackSettingsRepository;
+	public fun providePlayerSettingsManager (Landroidx/datastore/core/DataStore;Lcom/ineedmypills/zenith/data/local/dao/ZenithWatchHistoryDao;Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;Lkotlin/jvm/functions/Function0;Lcom/ineedmypills/zenith/di/PlayerSettingsRuntimeDeps;)Lcom/ineedmypills/zenith/data/PlayerSettingsManager;
+	public fun providePlayerSettingsRepository (Lcom/ineedmypills/zenith/data/PlayerSettingsManager;)Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public fun providePreferencesDataStore (Lcom/ineedmypills/zenith/data/PlatformContext;Lkotlinx/coroutines/CoroutineScope;)Landroidx/datastore/core/DataStore;
+	public fun provideProviderCatalogRepository (Lcom/ineedmypills/zenith/data/repository/DefaultProviderCatalogRepository;)Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;
+	public fun provideProviderLoader (Lcom/ineedmypills/zenith/data/PlatformContext;Lcom/ineedmypills/zenith/data/quickjs/QuickJsRuntimePool;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/di/ProviderLoaderSettings;Lcom/ineedmypills/zenith/di/ProviderLoaderRegistries;Lcom/ineedmypills/zenith/domain/repository/AntiBotChallengeCoordinator;)Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;
+	public fun provideProviderRegistry (Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;
+	public fun provideProviderSettingsRepository (Lcom/ineedmypills/zenith/data/repository/DefaultProviderSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;
+	public fun provideQuickJsRuntimePool (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lkotlinx/coroutines/CoroutineScope;)Lcom/ineedmypills/zenith/data/quickjs/QuickJsRuntimePool;
+	public fun provideReportExportRepository (Lcom/ineedmypills/zenith/data/repository/DefaultReportExportRepositoryImpl;)Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;
+	public fun provideResolveEpisodeUrlUseCase (Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;Lcom/ineedmypills/zenith/domain/repository/TorrentClient;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/di/ResolveEpisodeUrlRegistries;)Lcom/ineedmypills/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public final fun provideRoomDatabaseBuilder (Lcom/ineedmypills/zenith/data/PlatformContext;)Landroidx/room/RoomDatabase$Builder;
+	public fun provideSourceSettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/SourceSettingsRepository;
+	public fun provideStoreFactory ()Lcom/arkivanov/mvikotlin/core/store/StoreFactory;
+	public fun provideStreamExtractorRegistry ()Lcom/ineedmypills/zenith/provider/StreamExtractorRegistry;
+	public fun provideStreamProxy (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/data/torrent/proxy/StreamProxy;
+	public fun provideSubtitleRepository (Lcom/ineedmypills/zenith/data/subtitles/CompositeSubtitleRepository;)Lcom/ineedmypills/zenith/domain/repository/SubtitleRepository;
+	public fun provideSubtitleSettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/SubtitleSettingsRepository;
+	public final fun provideSystemStatusManager ()Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;
+	public fun provideThemeManager (Lcom/ineedmypills/zenith/domain/service/LauncherIconManager;Lcom/ineedmypills/zenith/data/local/dao/ZenithSettingsDao;Lkotlin/jvm/functions/Function0;Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/data/ThemeManager;
+	public fun provideThemeSettingsDelegate (Lcom/ineedmypills/zenith/data/ThemeManager;)Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;
+	public fun provideTorrentCacheManager (Lcom/ineedmypills/zenith/data/PlatformContext;)Lcom/ineedmypills/zenith/data/torrent/TorrentCacheManager;
+	public fun provideTorrentClient (Lcom/ineedmypills/zenith/data/torrent/engine/impl/JLibtorrentClient;)Lcom/ineedmypills/zenith/domain/repository/TorrentClient;
+	public fun provideTorrentSearcher (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Lcom/ineedmypills/zenith/data/torrent/TorrentSearcher;
+	public final fun provideVapourSynthEnvironmentProber (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;)Lcom/ineedmypills/zenith/domain/model/VapourSynthEnvironmentProber;
+	public fun provideVideoQualitySettingsRepository (Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/domain/repository/VideoQualitySettingsRepository;
+	public fun provideZenithAnimeCacheDao (Lcom/ineedmypills/zenith/data/local/ZenithDatabase;)Lcom/ineedmypills/zenith/data/local/dao/ZenithAnimeCacheDao;
+	public fun provideZenithAnimeFtsDao (Lcom/ineedmypills/zenith/data/local/ZenithDatabase;)Lcom/ineedmypills/zenith/data/local/dao/ZenithAnimeFtsDao;
+	public fun provideZenithBookmarkDao (Lcom/ineedmypills/zenith/data/local/ZenithDatabase;)Lcom/ineedmypills/zenith/data/local/dao/ZenithBookmarkDao;
+	public fun provideZenithDownloadDao (Lcom/ineedmypills/zenith/data/local/ZenithDatabase;)Lcom/ineedmypills/zenith/data/local/dao/ZenithDownloadDao;
+	public final fun provideZenithPlayer (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;)Lcom/ineedmypills/zenith/feature/player/player/ZenithPlayer;
+	public fun provideZenithSettingsDao (Lcom/ineedmypills/zenith/data/local/ZenithDatabase;)Lcom/ineedmypills/zenith/data/local/dao/ZenithSettingsDao;
+	public fun provideZenithWatchHistoryDao (Lcom/ineedmypills/zenith/data/local/ZenithDatabase;)Lcom/ineedmypills/zenith/data/local/dao/ZenithWatchHistoryDao;
+}
+
+public final class com/ineedmypills/zenith/desktop/di/DesktopApplicationComponent$Companion {
+}
+
+public final class com/ineedmypills/zenith/desktop/di/DesktopApplicationComponentKt {
+	public static final fun createDesktopZenithDatabase (Lcom/ineedmypills/zenith/data/PlatformContext;Ljava/io/File;)Lcom/ineedmypills/zenith/data/local/ZenithDatabase;
+	public static synthetic fun createDesktopZenithDatabase$default (Lcom/ineedmypills/zenith/data/PlatformContext;Ljava/io/File;ILjava/lang/Object;)Lcom/ineedmypills/zenith/data/local/ZenithDatabase;
+}
+
+public final class com/ineedmypills/zenith/desktop/di/InjectDesktopApplicationComponent : com/ineedmypills/zenith/desktop/di/DesktopApplicationComponent, me/tatarka/inject/internal/ScopedComponent {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun getAnimeRepository ()Lcom/ineedmypills/zenith/domain/repository/AnimeRepository;
+	public fun getAnimeSkipManager ()Lcom/ineedmypills/zenith/domain/repository/AnimeSkipManager;
+	public fun getAntiBotChallengeCoordinator ()Lcom/ineedmypills/zenith/domain/repository/AntiBotChallengeCoordinator;
+	public fun getAppDispatchers ()Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;
+	public fun getAppUpdater ()Lcom/ineedmypills/zenith/ui/updater/AppUpdater;
+	public fun getAuthRepository ()Lcom/ineedmypills/zenith/domain/repository/AuthRepository;
+	public fun getBookmarkImportManager ()Lcom/ineedmypills/zenith/domain/repository/BookmarkImportManager;
+	public fun getBookmarkRepository ()Lcom/ineedmypills/zenith/domain/repository/BookmarkRepository;
+	public fun getCharacterRepository ()Lcom/ineedmypills/zenith/domain/repository/CharacterRepository;
+	public fun getCheckAnimeUpdatesUseCase ()Lcom/ineedmypills/zenith/domain/usecase/anime/CheckAnimeUpdatesUseCase;
+	public fun getCoverColorRepository ()Lcom/ineedmypills/zenith/domain/repository/CoverColorRepository;
+	public fun getDiagnosticSuiteRunner ()Lcom/ineedmypills/zenith/domain/repository/DiagnosticSuiteRunner;
+	public fun getDownloadRepository ()Lcom/ineedmypills/zenith/domain/repository/DownloadRepository;
+	public fun getDriveSyncRepository ()Lcom/ineedmypills/zenith/domain/repository/DriveSyncRepository;
+	public fun getExtensionRepoRepository ()Lcom/ineedmypills/zenith/domain/repository/ExtensionRepoRepository;
+	public fun getGoogleDriveManager ()Lcom/ineedmypills/zenith/data/GoogleDriveManager;
+	public fun getHapticFeedbackManager ()Lcom/ineedmypills/zenith/ui/haptic/HapticFeedbackManager;
+	public fun getImageLoader ()Lcoil3/ImageLoader;
+	public fun getMangaRepository ()Lcom/ineedmypills/zenith/domain/repository/MangaRepository;
+	public fun getMirrorRepository ()Lcom/ineedmypills/zenith/domain/repository/MirrorRepository;
+	public fun getNetworkDiagnosticsRepository ()Lcom/ineedmypills/zenith/domain/repository/NetworkDiagnosticsRepository;
+	public fun getNotificationPermissionManager ()Lcom/ineedmypills/zenith/ui/permission/NotificationPermissionManager;
+	public fun getNotificationSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/NotificationSettingsRepository;
+	public fun getPaletteCache ()Lcom/ineedmypills/zenith/ui/theme/PaletteCache;
+	public fun getPersonRepository ()Lcom/ineedmypills/zenith/domain/repository/PersonRepository;
+	public fun getPlatformInfoProvider ()Lcom/ineedmypills/zenith/domain/model/PlatformInfoProvider;
+	public fun getPlayerSettingsManager ()Lcom/ineedmypills/zenith/data/PlayerSettingsManager;
+	public fun getPlayerSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/PlayerSettingsRepository;
+	public fun getProviderCatalogRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderCatalogRepository;
+	public fun getProviderLoader ()Lcom/ineedmypills/zenith/domain/repository/ProviderLoader;
+	public fun getProviderRegistry ()Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;
+	public fun getProviderSettingsRepository ()Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;
+	public fun getReportExportRepository ()Lcom/ineedmypills/zenith/domain/repository/ReportExportRepository;
+	public fun getResolveEpisodeUrlUseCase ()Lcom/ineedmypills/zenith/domain/usecase/player/ResolveEpisodeUrlUseCase;
+	public fun getRootComponentFactory ()Lkotlin/jvm/functions/Function2;
+	public fun getStorageManager ()Lcom/ineedmypills/zenith/domain/repository/StorageManager;
+	public fun getSubtitleRepository ()Lcom/ineedmypills/zenith/domain/repository/SubtitleRepository;
+	public fun getSystemStatusManager ()Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;
+	public fun getThemeManager ()Lcom/ineedmypills/zenith/data/ThemeManager;
+	public fun getThemeSettingsDelegate ()Lcom/ineedmypills/zenith/domain/model/ThemeSettingsDelegate;
+	public fun getTorrentClient ()Lcom/ineedmypills/zenith/domain/repository/TorrentClient;
+	public fun get_scoped ()Lme/tatarka/inject/internal/LazyMap;
+}
+
+public final class com/ineedmypills/zenith/desktop/di/InjectDesktopApplicationComponentKt {
+	public static final fun create (Lkotlin/reflect/KClass;)Lcom/ineedmypills/zenith/desktop/di/DesktopApplicationComponent;
+}
+
+public final class com/ineedmypills/zenith/desktop/updater/NucleusAppUpdater : com/ineedmypills/zenith/ui/updater/AppUpdater {
+	public static final field $stable I
+	public fun <init> (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Ldev/nucleusframework/updater/NucleusUpdater;)V
+	public synthetic fun <init> (Lcom/ineedmypills/zenith/domain/repository/AppDispatchers;Ldev/nucleusframework/updater/NucleusUpdater;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun checkForUpdates ()V
+	public fun downloadAndInstall ()V
+	public fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun installAndRestart ()V
+	public fun isSupported ()Z
+}
+
+public final class com/ineedmypills/zenith/desktop/visual/PerceptualImageDiff {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/ineedmypills/zenith/desktop/visual/PerceptualImageDiff;
+	public final fun compare (Ljava/awt/image/BufferedImage;Ljava/awt/image/BufferedImage;Lcom/ineedmypills/zenith/desktop/visual/VisualDiffOptions;)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffResult;
+	public static synthetic fun compare$default (Lcom/ineedmypills/zenith/desktop/visual/PerceptualImageDiff;Ljava/awt/image/BufferedImage;Ljava/awt/image/BufferedImage;Lcom/ineedmypills/zenith/desktop/visual/VisualDiffOptions;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffResult;
+	public final fun compareFiles (Ljava/io/File;Ljava/io/File;Ljava/io/File;Lcom/ineedmypills/zenith/desktop/visual/VisualDiffOptions;)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffResult;
+	public static synthetic fun compareFiles$default (Lcom/ineedmypills/zenith/desktop/visual/PerceptualImageDiff;Ljava/io/File;Ljava/io/File;Ljava/io/File;Lcom/ineedmypills/zenith/desktop/visual/VisualDiffOptions;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffResult;
+}
+
+public final class com/ineedmypills/zenith/desktop/visual/VisualDiffOptions {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (DDI)V
+	public synthetic fun <init> (DDIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()D
+	public final fun component2 ()D
+	public final fun component3 ()I
+	public final fun copy (DDI)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffOptions;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/desktop/visual/VisualDiffOptions;DDIILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHighlightColorRgb ()I
+	public final fun getMaxMismatchRatio ()D
+	public final fun getPixelTolerance ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/desktop/visual/VisualDiffResult {
+	public static final field $stable I
+	public fun <init> (ZDIIIILjava/awt/image/BufferedImage;Ljava/lang/String;)V
+	public synthetic fun <init> (ZDIIIILjava/awt/image/BufferedImage;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()D
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun component7 ()Ljava/awt/image/BufferedImage;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (ZDIIIILjava/awt/image/BufferedImage;Ljava/lang/String;)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffResult;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/desktop/visual/VisualDiffResult;ZDIIIILjava/awt/image/BufferedImage;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/visual/VisualDiffResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetails ()Ljava/lang/String;
+	public final fun getDiffImage ()Ljava/awt/image/BufferedImage;
+	public final fun getHeight ()I
+	public final fun getMismatchRatio ()D
+	public final fun getMismatchedPixels ()I
+	public final fun getPassed ()Z
+	public final fun getTotalPixels ()I
+	public final fun getWidth ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ineedmypills/zenith/desktop/visual/VisualScenarioResult {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;ZDIILjava/io/File;Ljava/io/File;Ljava/io/File;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ZDIILjava/io/File;Ljava/io/File;Ljava/io/File;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()D
+	public final fun component4 ()I
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/io/File;
+	public final fun component7 ()Ljava/io/File;
+	public final fun component8 ()Ljava/io/File;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ZDIILjava/io/File;Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lcom/ineedmypills/zenith/desktop/visual/VisualScenarioResult;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/desktop/visual/VisualScenarioResult;Ljava/lang/String;ZDIILjava/io/File;Ljava/io/File;Ljava/io/File;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/desktop/visual/VisualScenarioResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActualFile ()Ljava/io/File;
+	public final fun getDiffFile ()Ljava/io/File;
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getGoldenFile ()Ljava/io/File;
+	public final fun getMismatchRatio ()D
+	public final fun getMismatchedPixels ()I
+	public final fun getPassed ()Z
+	public final fun getScenarioName ()Ljava/lang/String;
+	public final fun getTotalPixels ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
