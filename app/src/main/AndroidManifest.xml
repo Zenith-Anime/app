@@ -128,7 +128,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="com.googleusercontent.apps.408828613694-qf285jt51ihdknhg845t1k5q22oin4lk"
+                    android:scheme="${googleOAuthRedirectScheme}"
                     android:path="/oauth2redirect" />
             </intent-filter>
         </activity>

@@ -37,6 +37,9 @@ import com.ineedmypills.zenith.provider.model.ProviderId
 import com.ineedmypills.zenith.ui.theme.zenithShapes
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.ImmutableSet
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.toImmutableSet
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import zenith.core.ui.generated.resources.Res
@@ -114,88 +117,71 @@ internal fun ProviderCatalogInstallSection(
         }
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-        val isTwoColumn = maxWidth >= 600.dp
-        if (isTwoColumn) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                entries.chunked(2).forEach { rowEntries ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        rowEntries.forEach { entry ->
-                            val isInstalled = installedProviders.any { it.manifest.id == entry.id }
-                            val isSelected = selectedIds.contains(entry.id)
-                            val isItemInstalling = installingIds.contains(entry.id)
-                            val artifact = entry.artifactFor(providerLoader.platform)
-                            val localIcon = installedProviders.firstOrNull { it.manifest.id == entry.id }?.manifest?.icon
-                            val successText = stringResource(Res.string.store_install_item_success, entry.name)
-                            val errorText = stringResource(Res.string.store_install_item_error, "")
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        ProviderSelectionBar(
+            visible = selectedIds.isNotEmpty(),
+            selectedCount = selectedIds.size,
+            isInstalling = selectedIds.any { installingIds.contains(it) },
+            sandboxAvailable = sandboxAvailable,
+            onInstallClick = {
+                val selectedEntries = entries.filter { selectedIds.contains(it.id) }
+                val unsupportedCount = selectedEntries.count {
+                    it.artifactFor(providerLoader.platform) == null
+                }
+                repeat(unsupportedCount) {
+                    onFeedbackMessage(unsupportedPlatformText)
+                }
+                val eligible = selectedEntries.filterNot { installingIds.contains(it.id) }
+                selectedIds = emptySet()
+                eligible.forEach { entry ->
+                    entry.artifactFor(providerLoader.platform)?.let { artifact ->
+                        logger.i { "Starting batch provider installation from ${artifact.url}" }
+                        providerLoader.launchInstall(
+                            downloadUrl = artifact.url,
+                            sha256 = artifact.sha256,
+                            providerId = entry.id,
+                        ) { result ->
+                            when (result) {
+                                is Either.Right -> logger.i {
+                                    "Successfully installed provider package ${result.value.manifest.name} (${result.value.manifest.id.value})"
+                                }
 
-                            StorePluginCard(
-                                entry = entry,
-                                isInstalled = isInstalled,
-                                isSelected = isSelected,
-                                isInstalling = isItemInstalling,
-                                isPlatformSupported = artifact != null,
-                                isSandboxAvailable = sandboxAvailable,
-                                sandboxUnavailableMessage = sandboxUnavailableText,
-                                repoName = entryRepoNames[entry.id],
-                                localIcon = localIcon,
-                                onClick = { detailEntry = entry },
-                                onToggleSelect = { checked ->
-                                    selectedIds = if (checked) selectedIds + entry.id else selectedIds - entry.id
+                                is Either.Left -> logger.e(result.value.cause) {
+                                    "Failed to install provider package from ${artifact.url}: ${result.value.message}"
+                                }
+                            }
+                            onFeedbackMessage(
+                                when (result) {
+                                    is Either.Right -> batchSuccessText
+                                    is Either.Left -> "$batchErrorText: ${result.value.message}"
                                 },
-                                onInstall = {
-                                    performInstall(entry, successText, errorText)
-                                },
-                                modifier = Modifier.weight(1f),
                             )
-                        }
-                        if (rowEntries.size == 1) {
-                            Spacer(modifier = Modifier.weight(1f))
                         }
                     }
                 }
-            }
-        } else {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                entries.forEach { entry ->
-                    val isInstalled = installedProviders.any { it.manifest.id == entry.id }
-                    val isSelected = selectedIds.contains(entry.id)
-                    val isItemInstalling = installingIds.contains(entry.id)
-                    val artifact = entry.artifactFor(providerLoader.platform)
-                    val localIcon = installedProviders.firstOrNull { it.manifest.id == entry.id }?.manifest?.icon
-                    val successText = stringResource(Res.string.store_install_item_success, entry.name)
-                    val errorText = stringResource(Res.string.store_install_item_error, "")
+            },
+        )
 
-                    StorePluginCard(
-                        entry = entry,
-                        isInstalled = isInstalled,
-                        isSelected = isSelected,
-                        isInstalling = isItemInstalling,
-                        isPlatformSupported = artifact != null,
-                        isSandboxAvailable = sandboxAvailable,
-                        sandboxUnavailableMessage = sandboxUnavailableText,
-                        repoName = entryRepoNames[entry.id],
-                        localIcon = localIcon,
-                        onClick = { detailEntry = entry },
-                        onToggleSelect = { checked ->
-                            selectedIds = if (checked) selectedIds + entry.id else selectedIds - entry.id
-                        },
-                        onInstall = {
-                            performInstall(entry, successText, errorText)
-                        },
-                    )
-                }
-            }
-        }
+        ProviderCatalogGrid(
+            entries = entries,
+            installedProviders = installedProviders,
+            installingIds = installingIds.toImmutableSet(),
+            selectedIds = selectedIds.toImmutableSet(),
+            entryRepoNames = entryRepoNames,
+            providerLoader = providerLoader,
+            sandboxAvailable = sandboxAvailable,
+            sandboxUnavailableText = sandboxUnavailableText,
+            onCardClick = { detailEntry = it },
+            onToggleSelect = { id, checked ->
+                selectedIds = if (checked) selectedIds + id else selectedIds - id
+            },
+            onInstall = { entry, successText, errorText ->
+                performInstall(entry, successText, errorText)
+            },
+        )
     }
 
     detailEntry?.let { selectedDetail ->
@@ -235,75 +221,158 @@ internal fun ProviderCatalogInstallSection(
             },
         )
     }
+}
 
-    AnimatedVisibility(visible = selectedIds.isNotEmpty()) {
+@Composable
+private fun ProviderCatalogGrid(
+    entries: ImmutableList<ProviderCatalogEntry>,
+    installedProviders: ImmutableList<ZenithProvider>,
+    installingIds: ImmutableSet<ProviderId>,
+    selectedIds: ImmutableSet<ProviderId>,
+    entryRepoNames: ImmutableMap<ProviderId, String>,
+    providerLoader: ProviderLoader,
+    sandboxAvailable: Boolean,
+    sandboxUnavailableText: String,
+    onCardClick: (ProviderCatalogEntry) -> Unit,
+    onToggleSelect: (ProviderId, Boolean) -> Unit,
+    onInstall: (ProviderCatalogEntry, String, String) -> Unit,
+) {
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val columns = if (maxWidth >= 600.dp) 2 else 1
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            entries.chunked(columns).forEach { rowEntries ->
+                ProviderCatalogRow(
+                    rowEntries = rowEntries.toImmutableList(),
+                    columns = columns,
+                    installedProviders = installedProviders,
+                    installingIds = installingIds,
+                    selectedIds = selectedIds,
+                    entryRepoNames = entryRepoNames,
+                    providerLoader = providerLoader,
+                    sandboxAvailable = sandboxAvailable,
+                    sandboxUnavailableText = sandboxUnavailableText,
+                    onCardClick = onCardClick,
+                    onToggleSelect = onToggleSelect,
+                    onInstall = onInstall,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProviderCatalogRow(
+    rowEntries: ImmutableList<ProviderCatalogEntry>,
+    columns: Int,
+    installedProviders: ImmutableList<ZenithProvider>,
+    installingIds: ImmutableSet<ProviderId>,
+    selectedIds: ImmutableSet<ProviderId>,
+    entryRepoNames: ImmutableMap<ProviderId, String>,
+    providerLoader: ProviderLoader,
+    sandboxAvailable: Boolean,
+    sandboxUnavailableText: String,
+    onCardClick: (ProviderCatalogEntry) -> Unit,
+    onToggleSelect: (ProviderId, Boolean) -> Unit,
+    onInstall: (ProviderCatalogEntry, String, String) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        rowEntries.forEach { entry ->
+            val isInstalled = installedProviders.any { it.manifest.id == entry.id }
+            val isSelected = selectedIds.contains(entry.id)
+            val isItemInstalling = installingIds.contains(entry.id)
+            val artifact = entry.artifactFor(providerLoader.platform)
+            val localIcon = installedProviders.firstOrNull { it.manifest.id == entry.id }?.manifest?.icon
+            val successText = stringResource(Res.string.store_install_item_success, entry.name)
+            val errorText = stringResource(Res.string.store_install_item_error, "")
+
+            StorePluginCard(
+                entry = entry,
+                isInstalled = isInstalled,
+                isSelected = isSelected,
+                isInstalling = isItemInstalling,
+                isPlatformSupported = artifact != null,
+                isSandboxAvailable = sandboxAvailable,
+                sandboxUnavailableMessage = sandboxUnavailableText,
+                repoName = entryRepoNames[entry.id],
+                localIcon = localIcon,
+                onClick = { onCardClick(entry) },
+                onToggleSelect = { checked -> onToggleSelect(entry.id, checked) },
+                onInstall = { onInstall(entry, successText, errorText) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (rowEntries.size < columns) {
+            Spacer(modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun ProviderSelectionBar(
+    visible: Boolean,
+    selectedCount: Int,
+    isInstalling: Boolean,
+    sandboxAvailable: Boolean,
+    onInstallClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+    ) {
         Surface(
             shape = MaterialTheme.zenithShapes.largeIncreased,
             color = MaterialTheme.colorScheme.primaryContainer,
-            modifier = modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(Res.string.store_selected_count, selectedIds.size),
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-                val isAnySelectedInstalling = selectedIds.any { installingIds.contains(it) }
-                Button(
-                    onClick = {
-                        val selectedEntries = entries.filter { selectedIds.contains(it.id) }
-                        val unsupportedCount = selectedEntries.count { it.artifactFor(providerLoader.platform) == null }
-                        repeat(unsupportedCount) {
-                            onFeedbackMessage(unsupportedPlatformText)
-                        }
-                        val eligible = selectedEntries.filterNot { installingIds.contains(it.id) }
-                        selectedIds = emptySet()
-                        eligible.forEach { entry ->
-                            entry.artifactFor(providerLoader.platform)?.let { artifact ->
-                                logger.i { "Starting batch provider installation from ${artifact.url}" }
-                                providerLoader.launchInstall(
-                                    downloadUrl = artifact.url,
-                                    sha256 = artifact.sha256,
-                                    providerId = entry.id,
-                                ) { result ->
-                                    when (result) {
-                                        is Either.Right -> logger.i {
-                                            "Successfully installed provider package ${result.value.manifest.name} (${result.value.manifest.id.value})"
-                                        }
+            ProviderSelectionBarContent(
+                selectedCount = selectedCount,
+                isInstalling = isInstalling,
+                sandboxAvailable = sandboxAvailable,
+                onInstallClick = onInstallClick,
+            )
+        }
+    }
+}
 
-                                        is Either.Left -> logger.e(result.value.cause) {
-                                            "Failed to install provider package from ${artifact.url}: ${result.value.message}"
-                                        }
-                                    }
-                                    onFeedbackMessage(
-                                        when (result) {
-                                            is Either.Right -> batchSuccessText
-                                            is Either.Left -> "$batchErrorText: ${result.value.message}"
-                                        },
-                                    )
-                                }
-                            }
-                        }
-                    },
-                    enabled = !isAnySelectedInstalling && sandboxAvailable,
-                ) {
-                    if (isAnySelectedInstalling) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    } else {
-                        Text(stringResource(Res.string.store_install_all))
-                    }
-                }
+@Composable
+private fun ProviderSelectionBarContent(
+    selectedCount: Int,
+    isInstalling: Boolean,
+    sandboxAvailable: Boolean,
+    onInstallClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(Res.string.store_selected_count, selectedCount),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
+        )
+        Button(
+            onClick = onInstallClick,
+            enabled = !isInstalling && sandboxAvailable,
+        ) {
+            if (isInstalling) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            } else {
+                Text(stringResource(Res.string.store_install_all))
             }
         }
     }

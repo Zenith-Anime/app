@@ -734,4 +734,39 @@ class QuickJsProviderClientTest {
                 broker.close()
             }
         }
+
+    @Test
+    fun testInvoke_encodesKindDiscriminatorForOperations() =
+        runTest {
+            val manifest = PluginManifest(
+                id = ProviderId("test-kind-discriminator"),
+                name = "Kind Discriminator Provider",
+                version = "1.0.0",
+            )
+            val jsCode =
+                """
+                globalThis.__zenith_dispatch = async function(raw) {
+                    const op = JSON.parse(raw);
+                    if (op.kind !== "ExecuteAction" || "type" in op) {
+                        return JSON.stringify({
+                            kind: "Failed",
+                            code: "PROVIDER_FAILURE",
+                            message: "Unexpected discriminator payload: " + raw
+                        });
+                    }
+                    return JSON.stringify({
+                        kind: "Success",
+                        value: { kind: "ActionResult", result: op.actionId }
+                    });
+                };
+                """.trimIndent()
+            val client = createClient(manifest, jsCode)
+            try {
+                val res =
+                    assertIs<ProviderWorkerResult.Success>(client.invoke(ProviderWorkerOperation.ExecuteAction("ping")))
+                assertEquals("ping", assertIs<ProviderWorkerValue.ActionResult>(res.value).result)
+            } finally {
+                client.dispose()
+            }
+        }
 }

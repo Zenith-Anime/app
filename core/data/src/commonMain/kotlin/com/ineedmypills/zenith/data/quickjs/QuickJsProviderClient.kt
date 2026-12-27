@@ -61,6 +61,7 @@ public class QuickJsProviderClient(
     private val polymorphicKindJson = Json {
         ignoreUnknownKeys = false
         isLenient = false
+        encodeDefaults = true
         classDiscriminator = "kind"
     }
 
@@ -95,7 +96,7 @@ public class QuickJsProviderClient(
 
     override suspend fun invoke(operation: ProviderWorkerOperation): ProviderWorkerResult =
         executeInRuntime { lease ->
-            dispatchRawOperation(lease, json.encodeToString(ProviderWorkerOperation.serializer(), operation))
+            dispatchRawOperation(lease, polymorphicKindJson.encodeToString(ProviderWorkerOperation.serializer(), operation))
         }
 
     override suspend fun importBackup(data: ByteArray): ProviderWorkerResult {
@@ -108,7 +109,7 @@ public class QuickJsProviderClient(
         val transferId = "import_${Clock.System.now().toEpochMilliseconds()}_${Random.nextInt(100000, 999999)}"
         val sha256 = data.toByteString().sha256().hex()
         val op = ProviderWorkerOperation.ImportBackup(ProviderWorkerBlob(transferId, data.size.toLong(), sha256))
-        val opJson = json.encodeToString(ProviderWorkerOperation.serializer(), op)
+        val opJson = polymorphicKindJson.encodeToString(ProviderWorkerOperation.serializer(), op)
         hostBindings.registerBlob(transferId, data)
         return try {
             executeInRuntime { lease -> dispatchRawOperation(lease, opJson) }

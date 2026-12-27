@@ -234,52 +234,24 @@ private fun AppIconCompactGrid(
         modifier = modifier.fillMaxWidth().selectableGroup(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            val (primaryVariant, primaryTitleRes) = icons[0]
-            val (primaryInvVariant, primaryInvTitleRes) = icons[1]
-
-            AppIconCard(
-                variant = primaryVariant,
-                title = stringResource(primaryTitleRes),
-                isSelected = currentAppIcon == primaryVariant.id,
-                onClick = { onSelectIcon(primaryVariant.id) },
-                modifier = Modifier.weight(1f),
-            )
-
-            AppIconCard(
-                variant = primaryInvVariant,
-                title = stringResource(primaryInvTitleRes),
-                isSelected = currentAppIcon == primaryInvVariant.id,
-                onClick = { onSelectIcon(primaryInvVariant.id) },
-                modifier = Modifier.weight(1f),
-            )
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            val (secondaryVariant, secondaryTitleRes) = icons[2]
-            val (secondaryInvVariant, secondaryInvTitleRes) = icons[3]
-
-            AppIconCard(
-                variant = secondaryVariant,
-                title = stringResource(secondaryTitleRes),
-                isSelected = currentAppIcon == secondaryVariant.id,
-                onClick = { onSelectIcon(secondaryVariant.id) },
-                modifier = Modifier.weight(1f),
-            )
-
-            AppIconCard(
-                variant = secondaryInvVariant,
-                title = stringResource(secondaryInvTitleRes),
-                isSelected = currentAppIcon == secondaryInvVariant.id,
-                onClick = { onSelectIcon(secondaryInvVariant.id) },
-                modifier = Modifier.weight(1f),
-            )
+        icons.chunked(2).forEach { rowIcons ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                rowIcons.forEach { (variant, titleRes) ->
+                    AppIconCard(
+                        variant = variant,
+                        title = stringResource(titleRes),
+                        isSelected = currentAppIcon == variant.id,
+                        onClick = { onSelectIcon(variant.id) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                if (rowIcons.size == 1) {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+            }
         }
     }
 }

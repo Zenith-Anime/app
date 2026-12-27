@@ -72,6 +72,7 @@ val generateSecrets =
         secrets.put("GOOGLE_DRIVE_DESKTOP_CLIENT_ID", resolveSecret("GOOGLE_DRIVE_DESKTOP_CLIENT_ID"))
         secrets.put("GOOGLE_DRIVE_WEB_CLIENT_ID", resolveSecret("GOOGLE_DRIVE_WEB_CLIENT_ID"))
         secrets.put("GOOGLE_DRIVE_ANDROID_CLIENT_ID", resolveSecret("GOOGLE_DRIVE_ANDROID_CLIENT_ID"))
+        secrets.put("GOOGLE_DRIVE_IOS_CLIENT_ID", resolveSecret("GOOGLE_DRIVE_IOS_CLIENT_ID"))
         secrets.put("GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET", resolveSecret("GOOGLE_DRIVE_DESKTOP_CLIENT_SECRET"))
     }
 

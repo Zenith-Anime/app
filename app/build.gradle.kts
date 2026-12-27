@@ -1,3 +1,5 @@
+import java.io.StringReader
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
@@ -27,8 +29,28 @@ android {
         applicationId = "com.ineedmypills.zenith"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
+
+        val localProps =
+            providers
+                .fileContents(rootProject.layout.projectDirectory.file("local.properties"))
+                .asText
+                .map { content -> Properties().apply { load(StringReader(content)) } }
+                .orElse(Properties())
+        val androidGoogleClientId =
+            providers
+                .environmentVariable("GOOGLE_DRIVE_ANDROID_CLIENT_ID")
+                .orElse(providers.gradleProperty("GOOGLE_DRIVE_ANDROID_CLIENT_ID"))
+                .orElse(localProps.map { it.getProperty("GOOGLE_DRIVE_ANDROID_CLIENT_ID") ?: "" })
+                .get()
+                .trim()
+        manifestPlaceholders["googleOAuthRedirectScheme"] =
+            if (androidGoogleClientId.isNotBlank()) {
+                androidGoogleClientId.split('.').reversed().joinToString(".")
+            } else {
+                "zenith.google.oauth.unconfigured"
+            }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testOptions {

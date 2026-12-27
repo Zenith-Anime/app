@@ -17,14 +17,17 @@ public class AndroidGoogleDriveAuthSession
         appDispatchers: AppDispatchers,
     ) : BaseGoogleDriveAuthSession(httpClient, authManager, appDispatchers) {
         private companion object {
-            private const val REDIRECT_URI =
-                "com.googleusercontent.apps.408828613694-qf285jt51ihdknhg845t1k5q22oin4lk:/oauth2redirect"
+            private const val REDIRECT_PATH = "/oauth2redirect"
             private const val SCOPES =
                 "https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile"
         }
 
         override val clientId: String get() = Secrets.GOOGLE_DRIVE_ANDROID_CLIENT_ID
-        override val redirectUri: String get() = REDIRECT_URI
+        override val redirectUri: String
+            get() {
+                val scheme = clientId.trim().split('.').reversed().joinToString(".")
+                return "$scheme:$REDIRECT_PATH"
+            }
 
         override fun getAuthorizationRequestUrl(): String? {
             val effectiveClientId = clientId.trim()
