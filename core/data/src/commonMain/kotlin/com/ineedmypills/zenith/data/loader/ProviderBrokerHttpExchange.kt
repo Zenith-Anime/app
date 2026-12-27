@@ -2,6 +2,7 @@ package com.ineedmypills.zenith.data.loader
 
 import co.touchlab.kermit.Logger
 import com.ineedmypills.zenith.data.network.HostAllowListMatcher
+import com.ineedmypills.zenith.data.network.redactUrlForLog
 import com.ineedmypills.zenith.domain.model.AntiBotClearance
 import com.ineedmypills.zenith.provider.ipc.PROVIDER_WORKER_MAX_HTTP_BODY_BYTES
 import com.ineedmypills.zenith.provider.ipc.ProviderBrokerOperation
@@ -46,13 +47,13 @@ internal class ProviderBrokerHttpExchange(
                 body = requestBody,
             )
         logger.d {
-            "[${manifest.id.value}] HTTP ${state.method.value} ${state.url} (bodyBytes=${state.body?.size ?: 0})"
+            "[${manifest.id.value}] HTTP ${state.method.value} ${redactUrlForLog(state.url)} (bodyBytes=${state.body?.size ?: 0})"
         }
         val timeoutMillis = operation.timeoutMillis?.coerceIn(MIN_REQUEST_TIMEOUT_MILLIS, MAX_REQUEST_TIMEOUT_MILLIS)
         if (!operation.followRedirects) {
             val response = executeSingleHttpRequest(state, timeoutMillis)
             logger.d {
-                "[${manifest.id.value}] HTTP response ${response.status.value} for ${state.url} (manual redirect)"
+                "[${manifest.id.value}] HTTP response ${response.status.value} for ${redactUrlForLog(state.url)} (manual redirect)"
             }
             return toBrokerResponse(response)
         }
@@ -60,10 +61,14 @@ internal class ProviderBrokerHttpExchange(
             val response = executeSingleHttpRequest(state, timeoutMillis)
             val location = response.headers[HttpHeaders.Location]
             if (response.status.value !in REDIRECT_STATUS_CODES || location == null) {
-                logger.d { "[${manifest.id.value}] HTTP response ${response.status.value} for ${state.url}" }
+                logger.d {
+                    "[${manifest.id.value}] HTTP response ${response.status.value} for ${redactUrlForLog(state.url)}"
+                }
                 return toBrokerResponse(response)
             }
-            logger.d { "[${manifest.id.value}] HTTP redirect (${response.status.value}) to $location" }
+            logger.d {
+                "[${manifest.id.value}] HTTP redirect (${response.status.value}) to ${redactUrlForLog(location)}"
+            }
             response.bodyAsChannel().cancel()
             state = buildRedirectState(state, response.status.value, location, redirectCount)
         }

@@ -2,11 +2,11 @@
 # Learn more at: https://github.com/evilmartians/lefthook
 
 pre-commit:
-  parallel: false
   commands:
-    detekt-format:
-      glob: "*.{kt,kts}"
-      run: ./gradlew detektFormat
-    detekt-verify:
-      glob: "*.{kt,kts}"
-      run: ./gradlew detektFull verifyNoNewSuppressions
+    verify-ci:
+      run: bash scripts/verify-ci.sh
+
+pre-push:
+  commands:
+    verify-ci:
+      run: bash scripts/verify-ci.sh

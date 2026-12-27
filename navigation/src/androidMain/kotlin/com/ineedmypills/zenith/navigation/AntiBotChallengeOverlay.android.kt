@@ -20,7 +20,16 @@ import com.ineedmypills.zenith.domain.model.AntiBotClearance
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
-private val CLEARANCE_COOKIE_MARKERS = listOf("cf_clearance=", "ddg2=", "__ddg1_=")
+private val CLEARANCE_COOKIE_MARKERS = listOf("cf_clearance=", "ddg2=", "__ddg1_=", "techaro.lol-anubis-auth-")
+
+private fun hasClearanceCookie(cookies: String): Boolean =
+    cookies.split(";").any { part ->
+        val trimmed = part.trim()
+        val eqIndex = trimmed.indexOf('=')
+        if (eqIndex <= 0) return@any false
+        val value = trimmed.substring(eqIndex + 1).trim()
+        value.isNotEmpty() && CLEARANCE_COOKIE_MARKERS.any { trimmed.startsWith(it, ignoreCase = true) }
+    }
 
 @Composable
 internal actual fun PlatformAntiBotChallengeBody(
@@ -37,7 +46,7 @@ internal actual fun PlatformAntiBotChallengeBody(
         while (true) {
             val currentUrl = view.url
             val cookies = currentUrl?.let { cookieManager.getCookie(it) }
-            if (!cookies.isNullOrBlank() && CLEARANCE_COOKIE_MARKERS.any { cookies.contains(it) }) {
+            if (!cookies.isNullOrBlank() && hasClearanceCookie(cookies)) {
                 cookieManager.flush()
                 currentOnVerify(
                     AntiBotClearance(

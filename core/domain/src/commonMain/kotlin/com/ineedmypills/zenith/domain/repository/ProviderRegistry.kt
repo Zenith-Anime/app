@@ -144,6 +144,20 @@ public interface ProviderRegistry {
         params: Map<String, String>,
     ): ProviderResult<String>? = null
 
+    public suspend fun getAccountProfile(
+        id: ProviderId,
+    ): ProviderResult<com.ineedmypills.zenith.provider.model.ProviderAccountProfile>? = null
+
+    public suspend fun authenticate(
+        id: ProviderId,
+        method: com.ineedmypills.zenith.provider.model.AuthMethod,
+        payload: com.ineedmypills.zenith.provider.model.ProviderAuthPayload,
+    ): ProviderResult<com.ineedmypills.zenith.provider.model.ProviderAccountProfile>? = null
+
+    public suspend fun logout(
+        id: ProviderId,
+    ): ProviderResult<Unit>? = null
+
     public suspend fun register(provider: ZenithProvider)
 
     public suspend fun registerAll(providers: Collection<ZenithProvider>) {

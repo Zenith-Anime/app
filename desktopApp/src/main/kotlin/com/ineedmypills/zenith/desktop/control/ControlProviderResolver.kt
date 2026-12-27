@@ -1,11 +1,13 @@
 package com.ineedmypills.zenith.desktop.control
 
 import com.ineedmypills.zenith.domain.repository.ProviderRegistry
+import com.ineedmypills.zenith.provider.BalancerProvider
 import com.ineedmypills.zenith.provider.CatalogProvider
 import com.ineedmypills.zenith.provider.ImportProvider
 import com.ineedmypills.zenith.provider.MediaSourceProvider
 import com.ineedmypills.zenith.provider.PosterSourceProvider
 import com.ineedmypills.zenith.provider.SkipTimingsProvider
+import com.ineedmypills.zenith.provider.StreamExtractorProvider
 import com.ineedmypills.zenith.provider.SubtitleSourceProvider
 import com.ineedmypills.zenith.provider.TorrentSourceProvider
 import com.ineedmypills.zenith.provider.ZenithProvider
@@ -153,6 +155,8 @@ internal class ControlProviderResolver(private val providerRegistry: ProviderReg
                 rawProvider is PosterSourceProvider || providerRegistry.getPosterProvider(id) != null
             },
             ProviderCapability.IMPORT.takeIf { rawProvider is ImportProvider },
+            ProviderCapability.BALANCER.takeIf { rawProvider is BalancerProvider },
+            ProviderCapability.STREAM_EXTRACTOR.takeIf { rawProvider is StreamExtractorProvider },
         )
     }
 
@@ -212,10 +216,18 @@ internal class ControlProviderResolver(private val providerRegistry: ProviderReg
                     }
                 }
 
+            ProviderCapability.BALANCER ->
+                (ctx.rawProvider as? BalancerProvider)?.let {
+                    ControlCapabilityResolvers.resolveBalancer(it, ctx.providerIdStr)
+                }
+
+            ProviderCapability.STREAM_EXTRACTOR ->
+                (ctx.rawProvider as? StreamExtractorProvider)?.let {
+                    ControlCapabilityResolvers.resolveStreamExtractor(it, ctx.providerIdStr)
+                }
+
             ProviderCapability.CATALOG_ENTITIES,
             ProviderCapability.TRACKER,
-            ProviderCapability.STREAM_EXTRACTOR,
-            ProviderCapability.BALANCER,
             ProviderCapability.UNKNOWN -> null
         }
 }

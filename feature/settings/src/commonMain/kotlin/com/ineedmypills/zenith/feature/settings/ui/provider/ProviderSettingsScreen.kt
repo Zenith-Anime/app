@@ -65,6 +65,16 @@ public fun ProviderSettingsScreen(
         ) {
             Spacer(modifier = Modifier.height(8.dp))
 
+            val authSpec = component.provider?.manifest?.auth
+            if (authSpec != null && authSpec.methods.isNotEmpty()) {
+                ProviderAccountCard(
+                    component = component,
+                    authSpec = authSpec,
+                    onNavigateToWebAuth = { url -> onNavigateToWebAuth(url, providerId) },
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
             val mirrors = component.getMirrors()
             val items = component.provider
                 ?.manifest

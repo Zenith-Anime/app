@@ -263,4 +263,48 @@ public class DefaultProviderRegistry(
             provider.onOAuthCallback(params, context)
         }
     }
+
+    override suspend fun getAccountProfile(
+        id: ProviderId,
+    ): ProviderResult<com.ineedmypills.zenith.provider.model.ProviderAccountProfile>? {
+        val provider = getProvider(id) ?: return null
+        val context = createContext(provider) ?: return ProviderResult.Failure("Provider context is unavailable")
+        return runProviderOperation(
+            timeoutMessage = "Account profile check timed out",
+            failureMessage = "Account profile check failed",
+            onFailure = { msg, cause -> ProviderResult.Failure(msg, cause) },
+        ) {
+            provider.getAccountProfile(context)
+        }
+    }
+
+    override suspend fun authenticate(
+        id: ProviderId,
+        method: com.ineedmypills.zenith.provider.model.AuthMethod,
+        payload: com.ineedmypills.zenith.provider.model.ProviderAuthPayload,
+    ): ProviderResult<com.ineedmypills.zenith.provider.model.ProviderAccountProfile>? {
+        val provider = getProvider(id) ?: return null
+        val context = createContext(provider) ?: return ProviderResult.Failure("Provider context is unavailable")
+        return runProviderOperation(
+            timeoutMessage = "Authentication timed out",
+            failureMessage = "Authentication failed",
+            onFailure = { msg, cause -> ProviderResult.Failure(msg, cause) },
+        ) {
+            provider.authenticate(method, payload, context)
+        }
+    }
+
+    override suspend fun logout(
+        id: ProviderId,
+    ): ProviderResult<Unit>? {
+        val provider = getProvider(id) ?: return null
+        val context = createContext(provider) ?: return ProviderResult.Failure("Provider context is unavailable")
+        return runProviderOperation(
+            timeoutMessage = "Logout timed out",
+            failureMessage = "Logout failed",
+            onFailure = { msg, cause -> ProviderResult.Failure(msg, cause) },
+        ) {
+            provider.logout(context)
+        }
+    }
 }

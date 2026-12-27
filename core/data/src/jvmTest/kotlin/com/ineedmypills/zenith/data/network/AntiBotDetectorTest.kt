@@ -46,6 +46,16 @@ class AntiBotDetectorTest {
     }
 
     @Test
+    fun testDetectAnubisChallengeBodyAndCookie() {
+        val cookieHeaders = headersOf(HttpHeaders.SetCookie, "techaro.lol-anubis-cookie-verification-abc=123; Path=/")
+        assertTrue(AntiBotDetector.isChallenge(HttpStatusCode.OK, cookieHeaders))
+
+        val body = """<html><link rel="stylesheet" href="/.within.website/x/xess/xess.min.css"></html>"""
+        assertTrue(AntiBotDetector.isChallenge(HttpStatusCode.OK, Headers.Empty, body))
+        assertTrue(AntiBotDetector.isChallenge(HttpStatusCode.OK, Headers.Empty, "<script id='anubis_challenge'>{}</script>"))
+    }
+
+    @Test
     fun testNormalResponseReturnsFalse() {
         val headers = headersOf(HttpHeaders.Server to listOf("nginx"))
         assertFalse(AntiBotDetector.isChallenge(HttpStatusCode.OK, headers))

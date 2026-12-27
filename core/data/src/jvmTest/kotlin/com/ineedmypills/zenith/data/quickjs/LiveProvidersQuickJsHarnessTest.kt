@@ -145,7 +145,8 @@ class LiveProvidersQuickJsHarnessTest {
                     connectTimeout(15, TimeUnit.SECONDS)
                     readTimeout(20, TimeUnit.SECONDS)
                     writeTimeout(15, TimeUnit.SECONDS)
-                    followRedirects(true)
+                    followRedirects(false)
+                    followSslRedirects(false)
                 }
             }
             val probeClient = HttpClient(engine) {

@@ -1,9 +1,11 @@
 package com.ineedmypills.zenith.desktop.control
 
+import com.ineedmypills.zenith.provider.BalancerProvider
 import com.ineedmypills.zenith.provider.CatalogProvider
 import com.ineedmypills.zenith.provider.MediaSourceProvider
 import com.ineedmypills.zenith.provider.PosterSourceProvider
 import com.ineedmypills.zenith.provider.SkipTimingsProvider
+import com.ineedmypills.zenith.provider.StreamExtractorProvider
 import com.ineedmypills.zenith.provider.SubtitleSourceProvider
 import com.ineedmypills.zenith.provider.TorrentSourceProvider
 import com.ineedmypills.zenith.provider.model.MediaRef
@@ -139,5 +141,38 @@ internal object ControlCapabilityResolvers {
                     put("error", JsonPrimitive(res.message))
                 }
             }
+        }
+
+    suspend fun resolveBalancer(
+        provider: BalancerProvider,
+        idStr: String,
+    ): JsonObject =
+        buildJsonObject {
+            val sample = listOf("AniLibria", "Studio Band", "SHIZA Project")
+            put("providerId", JsonPrimitive(idStr))
+            put("type", JsonPrimitive("BALANCER"))
+            when (val res = provider.resolveTranslations(sample)) {
+                is ProviderResult.Success -> {
+                    put("status", JsonPrimitive("success"))
+                    put("count", JsonPrimitive(res.data.size))
+                }
+
+                is ProviderResult.Failure -> {
+                    put("status", JsonPrimitive("failure"))
+                    put("error", JsonPrimitive(res.message))
+                }
+            }
+        }
+
+    fun resolveStreamExtractor(
+        provider: StreamExtractorProvider,
+        idStr: String,
+    ): JsonObject =
+        buildJsonObject {
+            val extractors = provider.streamExtractors()
+            put("providerId", JsonPrimitive(idStr))
+            put("type", JsonPrimitive("STREAM_EXTRACTOR"))
+            put("status", JsonPrimitive(if (extractors.isNotEmpty()) "success" else "failure"))
+            put("count", JsonPrimitive(extractors.size))
         }
 }

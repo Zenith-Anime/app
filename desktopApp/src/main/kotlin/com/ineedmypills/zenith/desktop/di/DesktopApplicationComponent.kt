@@ -59,7 +59,7 @@ import com.ineedmypills.zenith.ui.theme.DefaultCoverColorCalculator
 import com.ineedmypills.zenith.ui.updater.AppUpdater
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
-import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.okhttp.OkHttp
 import me.tatarka.inject.annotations.Component
 import me.tatarka.inject.annotations.Provides
 import okio.Path.Companion.toPath
@@ -77,7 +77,13 @@ public abstract class DesktopApplicationComponent :
 
     @Provides
     @AppScope
-    public fun provideHttpClientEngine(): HttpClientEngine = CIO.create()
+    public fun provideHttpClientEngine(): HttpClientEngine =
+        OkHttp.create {
+            config {
+                followRedirects(false)
+                followSslRedirects(false)
+            }
+        }
 
     @Provides
     @AppScope

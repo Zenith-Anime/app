@@ -13,11 +13,15 @@ public object AntiBotDetector {
             "cf-browser-verification",
             "ddos-guard",
             "checking your browser before accessing",
+            "anubis_challenge",
+            "anubis_base_prefix",
+            "techaro.lol-anubis",
+            "/.within.website/x/xess",
         )
 
     /**
      * Determines whether an HTTP response indicates an anti-bot challenge (such as Cloudflare Turnstile,
-     * Cloudflare Managed Challenge, DDoS-Guard verification, or captcha walls).
+     * Cloudflare Managed Challenge, DDoS-Guard verification, Anubis PoW, or captcha walls).
      */
     public fun isChallenge(
         statusCode: HttpStatusCode,
@@ -32,7 +36,8 @@ public object AntiBotDetector {
         headers["cf-mitigated"] != null ||
             headers["cf-chl-bypass"] != null ||
             headers["x-ddos-guard"] != null ||
-            headers["ddos-guard"] != null
+            headers["ddos-guard"] != null ||
+            headers.getAll(HttpHeaders.SetCookie)?.any { it.contains("techaro.lol-anubis", ignoreCase = true) } == true
 
     private fun isChallengeStatusResponse(
         statusCode: HttpStatusCode,

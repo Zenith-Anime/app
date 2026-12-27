@@ -26,9 +26,12 @@ import com.ineedmypills.zenith.provider.UserLibraryPage
 import com.ineedmypills.zenith.provider.UserMediaEntry
 import com.ineedmypills.zenith.provider.ZenithProvider
 import com.ineedmypills.zenith.provider.context.ProviderContext
+import com.ineedmypills.zenith.provider.model.AuthMethod
 import com.ineedmypills.zenith.provider.model.BalancedTranslation
 import com.ineedmypills.zenith.provider.model.MediaRef
 import com.ineedmypills.zenith.provider.model.PluginManifest
+import com.ineedmypills.zenith.provider.model.ProviderAccountProfile
+import com.ineedmypills.zenith.provider.model.ProviderAuthPayload
 import com.ineedmypills.zenith.provider.model.ProviderCapability
 import com.ineedmypills.zenith.provider.model.ProviderEpisode
 import com.ineedmypills.zenith.provider.model.ProviderMediaStream
@@ -111,6 +114,37 @@ public class ProviderWorkerAdapter(private val client: ProviderWorkerClient, ove
             capability = null,
             decode = {
                 (it as? ProviderWorkerValue.ActionResult)?.let { value -> ProviderResult.Success(value.result) }
+            },
+        )
+
+    override suspend fun getAccountProfile(context: ProviderContext): ProviderResult<ProviderAccountProfile> =
+        request(
+            operation = ProviderWorkerOperation.GetAccountProfile,
+            capability = null,
+            decode = {
+                (it as? ProviderWorkerValue.AccountProfileResult)?.let { value -> ProviderResult.Success(value.result) }
+            },
+        )
+
+    override suspend fun authenticate(
+        method: AuthMethod,
+        payload: ProviderAuthPayload,
+        context: ProviderContext,
+    ): ProviderResult<ProviderAccountProfile> =
+        request(
+            operation = ProviderWorkerOperation.Authenticate(method, payload),
+            capability = null,
+            decode = {
+                (it as? ProviderWorkerValue.AccountProfileResult)?.let { value -> ProviderResult.Success(value.result) }
+            },
+        )
+
+    override suspend fun logout(context: ProviderContext): ProviderResult<Unit> =
+        request(
+            operation = ProviderWorkerOperation.Logout,
+            capability = null,
+            decode = {
+                (it as? ProviderWorkerValue.UnitResult)?.let { ProviderResult.Success(Unit) }
             },
         )
 

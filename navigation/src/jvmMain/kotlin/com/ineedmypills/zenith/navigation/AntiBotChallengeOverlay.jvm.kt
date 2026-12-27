@@ -70,7 +70,7 @@ internal actual fun PlatformAntiBotChallengeBody(
             OutlinedTextField(
                 value = cookies,
                 onValueChange = { cookies = it },
-                label = { Text("Cookie (e.g. cf_clearance=...)") },
+                label = { Text("Cookie (cf_clearance, __ddg1_, Anubis или session)") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
             )
@@ -82,13 +82,13 @@ internal actual fun PlatformAntiBotChallengeBody(
                 singleLine = true,
             )
             AntiBotManualActionsRow(
-                canApply = cookies.isNotBlank(),
+                canApply = normalizeCookieInput(cookies).isNotEmpty(),
                 onCancel = onCancel,
                 onApply = {
                     onVerify(
                         AntiBotClearance(
                             host = request.host,
-                            cookies = cookies.trim(),
+                            cookies = normalizeCookieInput(cookies),
                             userAgent = userAgent.trim(),
                         ),
                     )
@@ -97,6 +97,16 @@ internal actual fun PlatformAntiBotChallengeBody(
         }
     }
 }
+
+private fun normalizeCookieInput(raw: String): String =
+    raw
+        .trim()
+        .replaceFirst(COOKIE_HEADER_PREFIX_REGEX, "")
+        .replace("\r", "")
+        .replace("\n", "")
+        .trim()
+
+private val COOKIE_HEADER_PREFIX_REGEX = Regex("""^cookie:\s*""", RegexOption.IGNORE_CASE)
 
 @Composable
 private fun AntiBotManualActionsRow(

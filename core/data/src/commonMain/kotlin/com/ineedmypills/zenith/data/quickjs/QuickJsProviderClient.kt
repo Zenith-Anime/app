@@ -553,8 +553,12 @@ private class QuickJsHostBindings(
             }
         val retryAfterSec =
             (lastError as? DomainError.ProviderRateLimited)?.retryAfterMs?.let { ((it + 999) / 1000).toString() }
-        val errorHeaders = if (retryAfterSec != null) mapOf("retry-after" to retryAfterSec) else emptyMap()
-        return jsonError(brokerResult.message, statusCode, errorHeaders)
+        val errorHeaders = buildMap {
+            put("x-zenith-broker-error", "true")
+            put("x-zenith-error-code", brokerResult.code.name)
+            if (retryAfterSec != null) put("retry-after", retryAfterSec)
+        }
+        return jsonError(brokerResult.message, statusCode, errorHeaders, brokerError = true)
     }
 
     private fun bindBrokerSettingsAndStreams(qjs: QuickJs) {
@@ -631,9 +635,11 @@ private class QuickJsHostBindings(
         msg: String,
         code: Int = 500,
         headers: Map<String, String> = emptyMap(),
+        brokerError: Boolean = false,
     ): String =
         buildJsonObject {
             put("statusCode", JsonPrimitive(code))
+            put("brokerError", JsonPrimitive(brokerError))
             put("headers", buildJsonObject { headers.forEach { (k, v) -> put(k, JsonPrimitive(v)) } })
             put("body", JsonPrimitive(msg))
         }.toString()

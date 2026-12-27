@@ -273,7 +273,7 @@ if (typeof globalThis !== "undefined") {
         }
         get href() {
           const sp = this.searchParams.toString();
-          const searchStr = sp ? `?${sp}` : this.search;
+          const searchStr = sp ? `?${sp}` : "";
           return `${this.origin}${this.pathname}${searchStr}${this.hash}`;
         }
         toString() {
@@ -863,11 +863,15 @@ if (typeof globalThis !== "undefined") {
         const body = parsed.body ?? "";
         const bodyBase64 = parsed.bodyBase64;
         const headers = new FetchHeaders(parsed.headers, parsed.setCookies);
+        const brokerError = Boolean(parsed.brokerError) || headers.get("x-zenith-broker-error") === "true" || status === 0;
         const decodeBytes = () => typeof bodyBase64 === "string" ? base64ToBytes(bodyBase64) : new TextEncoder().encode(body);
         return {
           status,
-          statusText: status >= 200 && status < 300 ? "OK" : `Error ${status}`,
-          ok: status >= 200 && status < 300,
+          statusText: brokerError ? body || `Broker Error ${status}` : status >= 200 && status < 300 ? "OK" : `Error ${status}`,
+          ok: !brokerError && status >= 200 && status < 300,
+          brokerError,
+          ...typeof parsed.url === "string" ? { url: parsed.url } : {},
+          ...typeof parsed.redirected === "boolean" ? { redirected: parsed.redirected } : {},
           headers,
           async text() {
             return body;
@@ -902,12 +906,16 @@ if (typeof globalThis !== "undefined") {
         res.headers.forEach((v, k) => {
           headersRecord[k] = v;
         });
-        const headers = new FetchHeaders(headersRecord);
+        const setCookies = typeof res.headers.getSetCookie === "function" ? res.headers.getSetCookie() : null;
+        const headers = new FetchHeaders(headersRecord, setCookies);
         const decodeBytes = () => bytes ?? new TextEncoder().encode(text3);
         return {
           status: res.status,
           statusText: res.statusText,
           ok: res.ok,
+          brokerError: false,
+          url: res.url || resolvedUrl,
+          redirected: res.redirected,
           headers,
           async text() {
             return text3;
@@ -1261,6 +1269,26 @@ if (typeof globalThis !== "undefined") {
           }
           const res = await provider.onOAuthCallback(op.params ?? {}, context);
           resultValue = wrapValue("ActionResult", { result: res });
+          break;
+        }
+        case "GetAccountProfile": {
+          const profile = provider?.getAccountProfile ? await provider.getAccountProfile(context) : { isAuthenticated: false };
+          resultValue = wrapValue("AccountProfileResult", { result: profile });
+          break;
+        }
+        case "Authenticate": {
+          if (!provider?.authenticate) {
+            throw new Error("authenticate() is not implemented by provider");
+          }
+          const profile = await provider.authenticate(op.method, op.payload ?? {}, context);
+          resultValue = wrapValue("AccountProfileResult", { result: profile });
+          break;
+        }
+        case "Logout": {
+          if (provider?.logout) {
+            await provider.logout(context);
+          }
+          resultValue = wrapValue("UnitResult");
           break;
         }
         case "ResolveTranslations": {

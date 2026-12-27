@@ -42,7 +42,7 @@ public val NetworkTrafficInspectorPlugin: ClientPlugin<NetworkTrafficInspectorCo
 
         on(Send) { request ->
             val method = request.method.value
-            val url = request.url.buildString()
+            val url = redactUrlForLog(request.url.buildString())
             val startMs = clock.now().toEpochMilliseconds()
             val curlSnippet = buildCurlSnippet(
                 method = method,
@@ -112,8 +112,11 @@ private fun logFailedHttpRequest(
     request: FailedHttpRequestLog,
 ) {
     val durationMs = clock.now().toEpochMilliseconds() - request.startMs
+    val errorLabel = request.error.message?.takeIf { it.isNotBlank() }
+        ?: request.error::class.simpleName
+        ?: "Network error"
     logger.w(request.error) {
-        "[HTTP] ${request.method} ${request.url} -> FAILED (${durationMs}ms): ${request.error.message.orEmpty()}\n${request.curlSnippet}"
+        "[HTTP] ${request.method} ${request.url} -> FAILED (${durationMs}ms): $errorLabel\n${request.curlSnippet}"
     }
     onTrafficLogged?.invoke(
         NetworkTrafficEntry(
@@ -123,10 +126,18 @@ private fun logFailedHttpRequest(
             statusCode = null,
             durationMs = durationMs,
             curlSnippet = request.curlSnippet,
-            errorMessage = request.error.message,
+            errorMessage = errorLabel,
         ),
     )
 }
+
+private val SENSITIVE_QUERY_PARAM_REGEX =
+    Regex("""([?&](?:token|api_key|apikey|key|secret|password|client_id))=[^&#]*""", RegexOption.IGNORE_CASE)
+
+internal fun redactUrlForLog(rawUrl: String): String =
+    SENSITIVE_QUERY_PARAM_REGEX.replace(rawUrl) { match ->
+        "${match.groupValues[1]}=[REDACTED]"
+    }
 
 public fun buildCurlSnippet(
     method: String,

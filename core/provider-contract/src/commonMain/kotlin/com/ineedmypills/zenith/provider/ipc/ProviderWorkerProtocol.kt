@@ -9,9 +9,12 @@ import com.ineedmypills.zenith.provider.ImportInstructionStep
 import com.ineedmypills.zenith.provider.ImportPreviewResult
 import com.ineedmypills.zenith.provider.UserLibraryPage
 import com.ineedmypills.zenith.provider.UserMediaEntry
+import com.ineedmypills.zenith.provider.model.AuthMethod
 import com.ineedmypills.zenith.provider.model.FilterGroup
 import com.ineedmypills.zenith.provider.model.MediaRef
 import com.ineedmypills.zenith.provider.model.PluginManifest
+import com.ineedmypills.zenith.provider.model.ProviderAccountProfile
+import com.ineedmypills.zenith.provider.model.ProviderAuthPayload
 import com.ineedmypills.zenith.provider.model.ProviderEpisode
 import com.ineedmypills.zenith.provider.model.ProviderMediaStream
 import com.ineedmypills.zenith.provider.model.ProviderStatusInfo
@@ -239,6 +242,10 @@ public sealed interface ProviderWorkerValue {
     public data class UserLibraryResult(val result: UserLibraryPage) : ProviderWorkerValue
 
     @Serializable
+    @SerialName("AccountProfileResult")
+    public data class AccountProfileResult(val result: ProviderAccountProfile) : ProviderWorkerValue
+
+    @Serializable
     @SerialName("UnitResult")
     public data object UnitResult : ProviderWorkerValue
 }
@@ -323,6 +330,19 @@ public sealed interface ProviderWorkerOperation {
     @Serializable
     @SerialName("OAuthCallback")
     public data class OAuthCallback(val params: Map<String, String> = emptyMap()) : ProviderWorkerOperation
+
+    @Serializable
+    @SerialName("GetAccountProfile")
+    public data object GetAccountProfile : ProviderWorkerOperation
+
+    @Serializable
+    @SerialName("Authenticate")
+    public data class Authenticate(val method: AuthMethod, val payload: ProviderAuthPayload = ProviderAuthPayload(),) :
+        ProviderWorkerOperation
+
+    @Serializable
+    @SerialName("Logout")
+    public data object Logout : ProviderWorkerOperation
 
     @Serializable
     @SerialName("EpisodeWatched")

@@ -181,9 +181,12 @@ public val ProviderResiliencePlugin: ClientPlugin<ProviderResilienceConfig> =
                             attempt++
                             val delayMs = decision.delay.inWholeMilliseconds
                             scheduleStep = decision.step
-                            onRetry?.invoke(attempt, delayMs, caughtException.message ?: "Network error")
+                            val errorLabel = caughtException.message?.takeIf { it.isNotBlank() }
+                                ?: caughtException::class.simpleName
+                                ?: "Network error"
+                            onRetry?.invoke(attempt, delayMs, errorLabel)
                             Logger.withTag("ProviderResilience").w {
-                                "Provider '${providerId.value}' network error at $host: ${caughtException.message.orEmpty()}. Retrying in ${delayMs}ms (attempt $attempt/$maxRetries)"
+                                "Provider '${providerId.value}' network error at $host: $errorLabel. Retrying in ${delayMs}ms (attempt $attempt/$maxRetries)"
                             }
                             delayFn(delayMs)
                         }

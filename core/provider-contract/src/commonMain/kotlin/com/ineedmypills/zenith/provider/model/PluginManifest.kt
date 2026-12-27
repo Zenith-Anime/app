@@ -40,6 +40,7 @@ public data class PluginManifest(
     val supportedModes: List<String> = emptyList(),
     val importExtensions: List<String> = emptyList(),
     val streamExtractors: List<String> = emptyList(),
+    val auth: ProviderAuthSpec? = null,
 )
 
 public fun PluginManifest.localizedName(locale: String? = null): String {

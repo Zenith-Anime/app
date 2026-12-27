@@ -6,6 +6,9 @@ import com.ineedmypills.zenith.domain.repository.MirrorRepository
 import com.ineedmypills.zenith.domain.repository.ProviderRegistry
 import com.ineedmypills.zenith.domain.repository.ProviderSettingsRepository
 import com.ineedmypills.zenith.provider.ZenithProvider
+import com.ineedmypills.zenith.provider.model.AuthMethod
+import com.ineedmypills.zenith.provider.model.ProviderAccountProfile
+import com.ineedmypills.zenith.provider.model.ProviderAuthPayload
 import com.ineedmypills.zenith.provider.model.ProviderId
 import com.ineedmypills.zenith.provider.model.ProviderMirrorSpec
 import com.ineedmypills.zenith.provider.model.ProviderResult
@@ -26,6 +29,15 @@ public interface ProviderSettingsComponent {
     public suspend fun executeAction(actionId: String): ProviderResult<String>?
 
     public suspend fun completeOAuthCallback(params: Map<String, String>): ProviderResult<String>? = null
+
+    public suspend fun getAccountProfile(): ProviderResult<ProviderAccountProfile>? = null
+
+    public suspend fun authenticate(
+        method: AuthMethod,
+        payload: ProviderAuthPayload,
+    ): ProviderResult<ProviderAccountProfile>? = null
+
+    public suspend fun logout(): ProviderResult<Unit>? = null
 
     public fun observeSetting(
         key: String,
@@ -73,6 +85,18 @@ public class DefaultProviderSettingsComponent
 
         override suspend fun completeOAuthCallback(params: Map<String, String>): ProviderResult<String>? =
             providerRegistry.handleOAuthCallback(ProviderId(providerId), params)
+
+        override suspend fun getAccountProfile(): ProviderResult<ProviderAccountProfile>? =
+            providerRegistry.getAccountProfile(ProviderId(providerId))
+
+        override suspend fun authenticate(
+            method: AuthMethod,
+            payload: ProviderAuthPayload,
+        ): ProviderResult<ProviderAccountProfile>? =
+            providerRegistry.authenticate(ProviderId(providerId), method, payload)
+
+        override suspend fun logout(): ProviderResult<Unit>? =
+            providerRegistry.logout(ProviderId(providerId))
 
         override fun observeSetting(
             key: String,
