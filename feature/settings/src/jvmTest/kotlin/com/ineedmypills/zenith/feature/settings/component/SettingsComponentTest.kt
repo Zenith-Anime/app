@@ -7,6 +7,7 @@ import com.arkivanov.essenty.lifecycle.LifecycleRegistry
 import com.arkivanov.essenty.lifecycle.destroy
 import com.arkivanov.essenty.lifecycle.resume
 import com.arkivanov.mvikotlin.main.store.DefaultStoreFactory
+import com.ineedmypills.zenith.domain.model.AppBuildInfo
 import com.ineedmypills.zenith.domain.repository.AppDispatchers
 import com.ineedmypills.zenith.domain.repository.DiagnosticSuiteRunner
 import com.ineedmypills.zenith.domain.repository.ReportExportRepository
@@ -292,7 +293,7 @@ class SettingsComponentTest {
 
             val report = component.buildSessionDiagnosticReport()
             kotlin.test.assertTrue(report.contains("# Zenith Diagnostic Report"))
-            kotlin.test.assertTrue(report.contains("0.1.0-alpha.1 (KMP)"))
+            kotlin.test.assertTrue(report.contains(AppBuildInfo.DISPLAY_VERSION))
 
             val exportedPath = component.exportSessionDiagnosticReport()
             kotlin.test.assertTrue(exportedPath != null && exportedPath.contains("zenith-session-report-"))

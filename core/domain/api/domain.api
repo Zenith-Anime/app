@@ -5515,11 +5515,13 @@ public final class com/ineedmypills/zenith/domain/repository/ProviderLoader$Defa
 }
 
 public abstract interface class com/ineedmypills/zenith/domain/repository/ProviderRegistry {
+	public fun authenticate-ogkM11w (Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun balancerProviders ()Ljava/util/List;
 	public fun catalogEntitiesProviders ()Ljava/util/List;
 	public fun catalogProviders ()Ljava/util/List;
 	public fun executeProviderAction-76cs_nY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun findImportProvider (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/ImportProvider;
+	public fun getAccountProfile-7DdRmUA (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getAvailability ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getBalancerProvider-MN6CSjI (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/BalancerProvider;
 	public fun getCatalogEntitiesProvider-MN6CSjI (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;
@@ -5538,6 +5540,7 @@ public abstract interface class com/ineedmypills/zenith/domain/repository/Provid
 	public fun hasSubtitleProvider ()Z
 	public fun hasVideoProvider ()Z
 	public fun importProviders ()Ljava/util/List;
+	public fun logout-7DdRmUA (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun mediaSourceProviders ()Ljava/util/List;
 	public fun posterProviders ()Ljava/util/List;
 	public abstract fun register (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -5553,11 +5556,13 @@ public abstract interface class com/ineedmypills/zenith/domain/repository/Provid
 }
 
 public final class com/ineedmypills/zenith/domain/repository/ProviderRegistry$DefaultImpls {
+	public static fun authenticate-ogkM11w (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun balancerProviders (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Ljava/util/List;
 	public static fun catalogEntitiesProviders (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Ljava/util/List;
 	public static fun catalogProviders (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Ljava/util/List;
 	public static fun executeProviderAction-76cs_nY (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun findImportProvider (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/ImportProvider;
+	public static fun getAccountProfile-7DdRmUA (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getBalancerProvider-MN6CSjI (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/BalancerProvider;
 	public static fun getCatalogEntitiesProvider-MN6CSjI (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;
 	public static fun getCatalogProvider-MN6CSjI (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/CatalogProvider;
@@ -5573,6 +5578,7 @@ public final class com/ineedmypills/zenith/domain/repository/ProviderRegistry$De
 	public static fun hasSubtitleProvider (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Z
 	public static fun hasVideoProvider (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Z
 	public static fun importProviders (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Ljava/util/List;
+	public static fun logout-7DdRmUA (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun mediaSourceProviders (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Ljava/util/List;
 	public static fun posterProviders (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;)Ljava/util/List;
 	public static fun registerAll (Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Ljava/util/Collection;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -6381,11 +6387,13 @@ public final class com/ineedmypills/zenith/domain/testing/FakeProviderRegistry :
 	public fun <init> ()V
 	public fun <init> (Ljava/util/List;)V
 	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun authenticate-ogkM11w (Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun balancerProviders ()Ljava/util/List;
 	public fun catalogEntitiesProviders ()Ljava/util/List;
 	public fun catalogProviders ()Ljava/util/List;
 	public fun executeProviderAction-76cs_nY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun findImportProvider (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/ImportProvider;
+	public fun getAccountProfile-7DdRmUA (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getAvailability ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getBalancerProvider-MN6CSjI (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/BalancerProvider;
 	public fun getCatalogEntitiesProvider-MN6CSjI (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;
@@ -6404,6 +6412,7 @@ public final class com/ineedmypills/zenith/domain/testing/FakeProviderRegistry :
 	public fun hasSubtitleProvider ()Z
 	public fun hasVideoProvider ()Z
 	public fun importProviders ()Ljava/util/List;
+	public fun logout-7DdRmUA (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun mediaSourceProviders ()Ljava/util/List;
 	public fun posterProviders ()Ljava/util/List;
 	public fun register (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

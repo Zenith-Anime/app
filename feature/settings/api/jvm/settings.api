@@ -44,8 +44,10 @@ public final class com/ineedmypills/zenith/feature/settings/component/DefaultMem
 public final class com/ineedmypills/zenith/feature/settings/component/DefaultProviderSettingsComponent : com/arkivanov/decompose/ComponentContext, com/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent {
 	public static final field $stable I
 	public fun <init> (Lcom/arkivanov/decompose/ComponentContext;Ljava/lang/String;Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;Lcom/ineedmypills/zenith/domain/repository/MirrorRepository;Lcom/ineedmypills/zenith/domain/repository/ProviderRegistry;Lcom/ineedmypills/zenith/ui/system/SystemStatusManager;)V
+	public fun authenticate (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun completeOAuthCallback (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun executeAction (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAccountProfile (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getBackHandler ()Lcom/arkivanov/essenty/backhandler/BackHandler;
 	public fun getComponentContextFactory ()Lcom/arkivanov/decompose/ComponentContextFactory;
 	public fun getInstanceKeeper ()Lcom/arkivanov/essenty/instancekeeper/InstanceKeeper;
@@ -57,6 +59,7 @@ public final class com/ineedmypills/zenith/feature/settings/component/DefaultPro
 	public fun getStateKeeper ()Lcom/arkivanov/essenty/statekeeper/StateKeeper;
 	public fun isAutoMirror ()Lkotlinx/coroutines/flow/Flow;
 	public fun isDebug ()Z
+	public fun logout (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun observeMirrorEvaluations ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun observeSetting (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public fun probeMirrors (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -121,14 +124,17 @@ public final class com/ineedmypills/zenith/feature/settings/component/MemoryMana
 }
 
 public abstract interface class com/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent {
+	public fun authenticate (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun completeOAuthCallback (Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun executeAction (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAccountProfile (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getManualMirror ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getMirrors ()Ljava/util/List;
 	public abstract fun getProvider ()Lcom/ineedmypills/zenith/provider/ZenithProvider;
 	public abstract fun getProviderId ()Ljava/lang/String;
 	public abstract fun isAutoMirror ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun isDebug ()Z
+	public fun logout (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun observeMirrorEvaluations ()Lkotlinx/coroutines/flow/StateFlow;
 	public abstract fun observeSetting (Ljava/lang/String;Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
 	public static synthetic fun observeSetting$default (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
@@ -140,7 +146,10 @@ public abstract interface class com/ineedmypills/zenith/feature/settings/compone
 }
 
 public final class com/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun completeOAuthCallback (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Ljava/util/Map;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun observeSetting$default (Lcom/ineedmypills/zenith/feature/settings/component/ProviderSettingsComponent;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
 }
 
@@ -1301,6 +1310,26 @@ public final class com/ineedmypills/zenith/feature/settings/ui/provider/Composab
 	public final fun getLambda$1974964914$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
 	public final fun getLambda$59397639$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
 	public final fun getLambda$625712230$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class com/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$ProviderAccountCardKt {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$ProviderAccountCardKt;
+	public fun <init> ()V
+	public final fun getLambda$-1253480542$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1572544919$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1606811012$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-1958350291$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-2043230002$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-383904790$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-546390859$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-869520757$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-891520399$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-987226609$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1097285821$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1297244851$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1495278992$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1675399572$Zenith_feature_settings ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$1815820961$Zenith_feature_settings ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/ineedmypills/zenith/feature/settings/ui/provider/ComposableSingletons$ProviderSettingsScreenKt {

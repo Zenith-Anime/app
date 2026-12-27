@@ -1,6 +1,7 @@
 package com.ineedmypills.zenith.domain.diagnostics
 
 import co.touchlab.kermit.Severity
+import com.ineedmypills.zenith.domain.model.AppBuildInfo
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -85,7 +86,7 @@ class SessionDiagnosticReporterTest {
             )
 
         assertTrue(report.contains("# Zenith Diagnostic Report"))
-        assertTrue(report.contains("0.1.0-alpha.1 (KMP)"))
+        assertTrue(report.contains(AppBuildInfo.DISPLAY_VERSION))
         assertTrue(report.contains("- Build type: release"))
         assertTrue(report.contains("provider_c, provider_a"))
         assertTrue(report.contains("[Warn] [Mpv] Cache underrun"))

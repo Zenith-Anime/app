@@ -124,6 +124,7 @@ public final class com/ineedmypills/zenith/data/Secrets {
 	public final fun getGOOGLE_DRIVE_CLIENT_ID ()Ljava/lang/String;
 	public final fun getGOOGLE_DRIVE_DESKTOP_CLIENT_ID ()Ljava/lang/String;
 	public final fun getGOOGLE_DRIVE_DESKTOP_CLIENT_SECRET ()Ljava/lang/String;
+	public final fun getGOOGLE_DRIVE_IOS_CLIENT_ID ()Ljava/lang/String;
 	public final fun getGOOGLE_DRIVE_WEB_CLIENT_ID ()Ljava/lang/String;
 }
 
@@ -2119,11 +2120,13 @@ public final class com/ineedmypills/zenith/data/repository/DefaultProviderRegist
 	public fun <init> ()V
 	public fun <init> (Ljava/util/List;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;)V
 	public synthetic fun <init> (Ljava/util/List;Lio/ktor/client/HttpClient;Lcom/ineedmypills/zenith/domain/repository/ProviderSettingsRepository;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun authenticate-ogkM11w (Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun balancerProviders ()Ljava/util/List;
 	public fun catalogEntitiesProviders ()Ljava/util/List;
 	public fun catalogProviders ()Ljava/util/List;
 	public fun executeProviderAction-76cs_nY (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun findImportProvider (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/ImportProvider;
+	public fun getAccountProfile-7DdRmUA (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getAvailability ()Lkotlinx/coroutines/flow/StateFlow;
 	public fun getBalancerProvider-MN6CSjI (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/BalancerProvider;
 	public fun getCatalogEntitiesProvider-MN6CSjI (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;
@@ -2142,6 +2145,7 @@ public final class com/ineedmypills/zenith/data/repository/DefaultProviderRegist
 	public fun hasSubtitleProvider ()Z
 	public fun hasVideoProvider ()Z
 	public fun importProviders ()Ljava/util/List;
+	public fun logout-7DdRmUA (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun mediaSourceProviders ()Ljava/util/List;
 	public fun posterProviders ()Ljava/util/List;
 	public fun register (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -2952,9 +2956,12 @@ public abstract interface class com/ineedmypills/zenith/data/torrent/TorrentTrac
 }
 
 public final class com/ineedmypills/zenith/data/torrent/TorrentTracker$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;)Ljava/lang/String;
 	public static fun initialize (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun search (Lcom/ineedmypills/zenith/data/torrent/TorrentTracker;Lcom/ineedmypills/zenith/provider/model/MediaRef;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

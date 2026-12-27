@@ -3,9 +3,12 @@ public abstract interface class com/ineedmypills/zenith/provider/BalancerProvide
 }
 
 public final class com/ineedmypills/zenith/provider/BalancerProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/BalancerProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/BalancerProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/BalancerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/BalancerProvider;)Ljava/lang/String;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/BalancerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/BalancerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/BalancerProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/BalancerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun test (Lcom/ineedmypills/zenith/provider/BalancerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -13,13 +16,16 @@ public final class com/ineedmypills/zenith/provider/BalancerProvider$DefaultImpl
 
 public abstract class com/ineedmypills/zenith/provider/BaseZenithProvider : com/ineedmypills/zenith/provider/ZenithProvider {
 	public fun <init> ()V
+	public fun authenticate (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun dispose (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	protected final fun effectiveMirror (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun executeAction (Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAccountProfile (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getIcon ()Ljava/lang/String;
 	protected final fun getProviderContext ()Lcom/ineedmypills/zenith/provider/context/ProviderContext;
 	protected final fun getSetting (Ljava/lang/String;)Ljava/lang/String;
 	public final fun initialize (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun logout (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	protected fun onDispose (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun onOAuthCallback (Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun probeStatus (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -148,12 +154,15 @@ public abstract interface class com/ineedmypills/zenith/provider/CatalogEntities
 }
 
 public final class com/ineedmypills/zenith/provider/CatalogEntitiesProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getCharacter (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;)Ljava/lang/String;
 	public static fun getManga (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getPerson (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun test (Lcom/ineedmypills/zenith/provider/CatalogEntitiesProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -463,12 +472,15 @@ public abstract interface class com/ineedmypills/zenith/provider/CatalogProvider
 }
 
 public final class com/ineedmypills/zenith/provider/CatalogProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/CatalogProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getContentPolicy (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getFilters (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/CatalogProvider;)Ljava/lang/String;
 	public static fun getRelated (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lcom/ineedmypills/zenith/provider/model/MediaRef;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/CatalogProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/CatalogProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun search$default (Lcom/ineedmypills/zenith/provider/CatalogProvider;Ljava/lang/String;IILjava/util/Map;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -653,10 +665,13 @@ public abstract interface class com/ineedmypills/zenith/provider/ImportProvider 
 }
 
 public final class com/ineedmypills/zenith/provider/ImportProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/ImportProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/ImportProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/ImportProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/ImportProvider;)Ljava/lang/String;
 	public static fun getInstructions (Lcom/ineedmypills/zenith/provider/ImportProvider;)Ljava/util/List;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/ImportProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/ImportProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/ImportProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/ImportProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun test (Lcom/ineedmypills/zenith/provider/ImportProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -668,9 +683,12 @@ public abstract interface class com/ineedmypills/zenith/provider/MediaSourceProv
 }
 
 public final class com/ineedmypills/zenith/provider/MediaSourceProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;)Ljava/lang/String;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun resolveStream (Lcom/ineedmypills/zenith/provider/MediaSourceProvider;Lcom/ineedmypills/zenith/provider/model/ProviderEpisode;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -682,9 +700,12 @@ public abstract interface class com/ineedmypills/zenith/provider/PosterSourcePro
 }
 
 public final class com/ineedmypills/zenith/provider/PosterSourceProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;)Ljava/lang/String;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun test (Lcom/ineedmypills/zenith/provider/PosterSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -736,10 +757,13 @@ public abstract interface class com/ineedmypills/zenith/provider/SkipTimingsProv
 }
 
 public final class com/ineedmypills/zenith/provider/SkipTimingsProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;)Ljava/lang/String;
 	public static synthetic fun getSkipTimes$default (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Lcom/ineedmypills/zenith/provider/model/MediaRef;ILjava/lang/Double;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun test (Lcom/ineedmypills/zenith/provider/SkipTimingsProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -783,9 +807,12 @@ public abstract interface class com/ineedmypills/zenith/provider/SubtitleSourceP
 }
 
 public final class com/ineedmypills/zenith/provider/SubtitleSourceProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;)Ljava/lang/String;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun searchSubtitles$default (Lcom/ineedmypills/zenith/provider/SubtitleSourceProvider;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -797,9 +824,12 @@ public abstract interface class com/ineedmypills/zenith/provider/TorrentSourcePr
 }
 
 public final class com/ineedmypills/zenith/provider/TorrentSourceProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;)Ljava/lang/String;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun test (Lcom/ineedmypills/zenith/provider/TorrentSourceProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -815,10 +845,13 @@ public abstract interface class com/ineedmypills/zenith/provider/TrackerProvider
 }
 
 public final class com/ineedmypills/zenith/provider/TrackerProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/TrackerProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/TrackerProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/TrackerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/TrackerProvider;)Ljava/lang/String;
 	public static fun getUserMediaStatus (Lcom/ineedmypills/zenith/provider/TrackerProvider;Lcom/ineedmypills/zenith/provider/model/MediaRef;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/TrackerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/TrackerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/TrackerProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/TrackerProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun pullUserLibrary (Lcom/ineedmypills/zenith/provider/TrackerProvider;Lcom/ineedmypills/zenith/provider/model/UserMediaStatus;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -929,20 +962,26 @@ public final class com/ineedmypills/zenith/provider/UserMediaEntry$Companion {
 }
 
 public abstract interface class com/ineedmypills/zenith/provider/ZenithProvider {
+	public fun authenticate (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun dispose (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun executeAction (Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAccountProfile (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getIcon ()Ljava/lang/String;
 	public abstract fun getManifest ()Lcom/ineedmypills/zenith/provider/model/PluginManifest;
 	public fun initialize (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun logout (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun onOAuthCallback (Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun probeStatus (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun test (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/ineedmypills/zenith/provider/ZenithProvider$DefaultImpls {
+	public static fun authenticate (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun executeAction (Lcom/ineedmypills/zenith/provider/ZenithProvider;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun getAccountProfile (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun getIcon (Lcom/ineedmypills/zenith/provider/ZenithProvider;)Ljava/lang/String;
 	public static fun initialize (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun logout (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun onOAuthCallback (Lcom/ineedmypills/zenith/provider/ZenithProvider;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun probeStatus (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static fun test (Lcom/ineedmypills/zenith/provider/ZenithProvider;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1269,8 +1308,10 @@ public final class com/ineedmypills/zenith/provider/ipc/ProviderBrokerResult$Uni
 
 public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerAdapter : com/ineedmypills/zenith/provider/BalancerProvider, com/ineedmypills/zenith/provider/CatalogEntitiesProvider, com/ineedmypills/zenith/provider/CatalogProvider, com/ineedmypills/zenith/provider/ImportProvider, com/ineedmypills/zenith/provider/MediaSourceProvider, com/ineedmypills/zenith/provider/PosterSourceProvider, com/ineedmypills/zenith/provider/SkipTimingsProvider, com/ineedmypills/zenith/provider/StreamExtractorProvider, com/ineedmypills/zenith/provider/SubtitleSourceProvider, com/ineedmypills/zenith/provider/TorrentSourceProvider, com/ineedmypills/zenith/provider/TrackerProvider, com/ineedmypills/zenith/provider/ZenithProvider {
 	public fun <init> (Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerClient;Lcom/ineedmypills/zenith/provider/model/PluginManifest;)V
+	public fun authenticate (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun dispose (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun executeAction (Ljava/lang/String;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAccountProfile (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getCharacter (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getContentPolicy (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getDetails (Lcom/ineedmypills/zenith/provider/model/MediaRef;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1289,6 +1330,7 @@ public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerAdapter : 
 	public fun getSupportedExtensions ()Ljava/util/List;
 	public fun getUserMediaStatus (Lcom/ineedmypills/zenith/provider/model/MediaRef;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun initialize (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun logout (Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun onEpisodeWatched (Lcom/ineedmypills/zenith/provider/model/MediaRef;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun onOAuthCallback (Ljava/util/Map;Lcom/ineedmypills/zenith/provider/context/ProviderContext;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun parseBackup ([BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1702,6 +1744,36 @@ public abstract interface class com/ineedmypills/zenith/provider/ipc/ProviderWor
 	public static final field Companion Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Companion;
 }
 
+public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate : com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation {
+	public static final field Companion Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate$Companion;
+	public fun <init> (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;)V
+	public synthetic fun <init> (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public final fun component2 ()Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;
+	public final fun copy (Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;)Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;ILjava/lang/Object;)Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMethod ()Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public final fun getPayload ()Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Authenticate$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$CatalogCharacter : com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation {
 	public static final field Companion Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$CatalogCharacter$Companion;
 	public fun <init> (Ljava/lang/String;)V
@@ -1955,6 +2027,14 @@ public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$GetAccountProfile : com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$GetAccountProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$GetUserMediaStatus : com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation {
 	public static final field Companion Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$GetUserMediaStatus$Companion;
 	public fun <init> (Lcom/ineedmypills/zenith/provider/model/MediaRef;)V
@@ -2036,6 +2116,14 @@ public final synthetic class com/ineedmypills/zenith/provider/ipc/ProviderWorker
 
 public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$ImportPreview$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Logout : com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$Logout;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation$MediaSources : com/ineedmypills/zenith/provider/ipc/ProviderWorkerOperation {
@@ -2563,6 +2651,33 @@ public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerResult$Suc
 
 public abstract interface class com/ineedmypills/zenith/provider/ipc/ProviderWorkerValue {
 	public static final field Companion Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$Companion;
+}
+
+public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult : com/ineedmypills/zenith/provider/ipc/ProviderWorkerValue {
+	public static final field Companion Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult$Companion;
+	public fun <init> (Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;)V
+	public final fun component1 ()Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;
+	public final fun copy (Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;)Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult;Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;ILjava/lang/Object;)Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getResult ()Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$AccountProfileResult$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
 public final class com/ineedmypills/zenith/provider/ipc/ProviderWorkerValue$ActionResult : com/ineedmypills/zenith/provider/ipc/ProviderWorkerValue {
@@ -3359,6 +3474,22 @@ public final class com/ineedmypills/zenith/provider/matcher/TorrentTitleParser$T
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class com/ineedmypills/zenith/provider/model/AuthMethod : java/lang/Enum {
+	public static final field API_TOKEN Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public static final field COOKIES Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public static final field Companion Lcom/ineedmypills/zenith/provider/model/AuthMethod$Companion;
+	public static final field LOGIN_PASSWORD Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public static final field WEBVIEW_COOKIES Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public static final field WEB_OAUTH Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public static fun values ()[Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+}
+
+public final class com/ineedmypills/zenith/provider/model/AuthMethod$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class com/ineedmypills/zenith/provider/model/AuthType : java/lang/Enum {
 	public static final field API_TOKEN Lcom/ineedmypills/zenith/provider/model/AuthType;
 	public static final field Companion Lcom/ineedmypills/zenith/provider/model/AuthType$Companion;
@@ -3869,8 +4000,8 @@ public final class com/ineedmypills/zenith/provider/model/PluginArtifactEntry$Co
 
 public final class com/ineedmypills/zenith/provider/model/PluginManifest {
 	public static final field Companion Lcom/ineedmypills/zenith/provider/model/PluginManifest$Companion;
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1-NZ-uJ_k ()Ljava/lang/String;
 	public final fun component10 ()Ljava/lang/String;
 	public final fun component11 ()Ljava/lang/String;
@@ -3895,15 +4026,17 @@ public final class com/ineedmypills/zenith/provider/model/PluginManifest {
 	public final fun component29 ()Ljava/util/List;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component30 ()Ljava/util/List;
+	public final fun component31 ()Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;
 	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()Ljava/lang/String;
 	public final fun component9 ()Ljava/lang/String;
-	public final fun copy-7A6dJvY (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lcom/ineedmypills/zenith/provider/model/PluginManifest;
-	public static synthetic fun copy-7A6dJvY$default (Lcom/ineedmypills/zenith/provider/model/PluginManifest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/ineedmypills/zenith/provider/model/PluginManifest;
+	public final fun copy-j44b60E (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;)Lcom/ineedmypills/zenith/provider/model/PluginManifest;
+	public static synthetic fun copy-j44b60E$default (Lcom/ineedmypills/zenith/provider/model/PluginManifest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/PluginArtifactEntry;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZLjava/util/Map;Ljava/util/Map;Lcom/ineedmypills/zenith/provider/model/ProviderRateLimitSpec;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;ILjava/lang/Object;)Lcom/ineedmypills/zenith/provider/model/PluginManifest;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuth ()Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;
 	public final fun getAuthor ()Ljava/lang/String;
 	public final fun getBadges ()Ljava/util/Set;
 	public final fun getCapabilities ()Ljava/util/Set;
@@ -3969,6 +4102,125 @@ public final class com/ineedmypills/zenith/provider/model/PluginManifestKt {
 	public static final fun localizedString (Lcom/ineedmypills/zenith/provider/model/PluginManifest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 	public static synthetic fun localizedString$default (Lcom/ineedmypills/zenith/provider/model/PluginManifest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
 	public static final fun toSettingItems (Lcom/ineedmypills/zenith/provider/model/PluginManifest;)Ljava/util/List;
+}
+
+public final class com/ineedmypills/zenith/provider/model/ProviderAccountProfile {
+	public static final field Companion Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile$Companion;
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Ljava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Ljava/lang/String;)Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/ineedmypills/zenith/provider/model/AuthMethod;Ljava/lang/String;ILjava/lang/Object;)Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvatarUrl ()Ljava/lang/String;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getMethod ()Lcom/ineedmypills/zenith/provider/model/AuthMethod;
+	public final fun getProfileUrl ()Ljava/lang/String;
+	public final fun getStatusText ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isAuthenticated ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/provider/model/ProviderAccountProfile$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/provider/model/ProviderAccountProfile;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/model/ProviderAccountProfile$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/model/ProviderAuthPayload {
+	public static final field Companion Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getCookies ()Ljava/lang/String;
+	public final fun getLogin ()Ljava/lang/String;
+	public final fun getParams ()Ljava/util/Map;
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/provider/model/ProviderAuthPayload$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/provider/model/ProviderAuthPayload;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/model/ProviderAuthPayload$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/model/ProviderAuthSpec {
+	public static final field Companion Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Z
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;
+	public static synthetic fun copy$default (Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCookieHint ()Ljava/lang/String;
+	public final fun getMethods ()Ljava/util/List;
+	public final fun getOauthUrl ()Ljava/lang/String;
+	public final fun getRequiredForSearch ()Z
+	public final fun getTokenUrl ()Ljava/lang/String;
+	public final fun getWebViewUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/ineedmypills/zenith/provider/model/ProviderAuthSpec$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/ineedmypills/zenith/provider/model/ProviderAuthSpec;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/ineedmypills/zenith/provider/model/ProviderAuthSpec$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
 public final class com/ineedmypills/zenith/provider/model/ProviderBadge : java/lang/Enum {
