@@ -35,8 +35,6 @@ internal class MpvAmbientSampler(
         samplingJob?.cancel()
         samplingJob =
             scope.launch(ioDispatcher) {
-                var lastMode: AmbientLightMode? = null
-                var wasActive = false
                 while (isActive && !callbacks.isReleased()) {
                     val isAmbientOn = playerSettings?.ambientModeEnabled?.value ?: true
                     val mode = AmbientLightMode.fromRawId(playerSettings?.ambientModeType?.value)
@@ -44,8 +42,6 @@ internal class MpvAmbientSampler(
                     if (isActiveNow) {
                         sampleOnce(mode)
                     }
-                    lastMode = mode
-                    wasActive = isActiveNow
                     awaitNextTick(mode, isActiveNow)
                 }
             }
@@ -96,11 +92,7 @@ internal class MpvAmbientSampler(
         try {
             val frame = callbacks.captureFrame(targetDim) ?: return
             try {
-                if (frame.width > 0 && frame.height > 0) {
-                    val colors = extractEdgeColors(frame)
-                    if (colors.isNotEmpty()) callbacks.onColors(colors)
-                    frame.toImageBitmap()?.let(callbacks.onImage)
-                }
+                emitFrame(frame)
             } finally {
                 frame.release()
             }
@@ -111,6 +103,17 @@ internal class MpvAmbientSampler(
         }
     }
 
+    private fun emitFrame(frame: AmbientFrame) {
+        if (frame.width <= 0 || frame.height <= 0) return
+        val bitmap = frame.toImageBitmap()
+        if (bitmap != null) {
+            callbacks.onImage(bitmap)
+            return
+        }
+        val colors = extractEdgeColors(frame)
+        if (colors.isNotEmpty()) callbacks.onColors(colors)
+    }
+
     companion object {
         private const val SEEK_REFRESH_DEBOUNCE_MS = 120L
         private const val MODE_POLL_SLICE_MS = 100L
@@ -119,14 +122,14 @@ internal class MpvAmbientSampler(
             when (mode) {
                 AmbientLightMode.YOUTUBE -> 16
                 AmbientLightMode.STANDARD -> 96
-                AmbientLightMode.BOUNDLESS -> 320
+                AmbientLightMode.BOUNDLESS -> 480
             }
 
         internal fun intervalMsFor(mode: AmbientLightMode): Long =
             when (mode) {
                 AmbientLightMode.YOUTUBE -> 2500L
-                AmbientLightMode.STANDARD -> 90L
-                AmbientLightMode.BOUNDLESS -> 33L
+                AmbientLightMode.STANDARD -> 16L
+                AmbientLightMode.BOUNDLESS -> 16L
             }
 
         fun extractEdgeColors(frame: AmbientFrame): List<Color> {

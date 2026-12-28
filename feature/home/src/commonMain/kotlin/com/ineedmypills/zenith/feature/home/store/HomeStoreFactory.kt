@@ -66,6 +66,8 @@ public class HomeStoreFactory
 
             data object ClearResolvedPosters : Message()
 
+            data object ResetForProviderChange : Message()
+
             data class UpdateResolvedPosters(val posters: Map<Int, String>,) : Message()
         }
 
@@ -76,6 +78,22 @@ public class HomeStoreFactory
             private var prefetchJob: Job? = null
             private var loadHomeJob: Job? = null
             private var heroDetailsJob: Job? = null
+            private var heroColorJob: Job? = null
+            private var loadMoreJob: Job? = null
+            private var requestGeneration: Long = 0L
+
+            private fun cancelAllInFlightJobs() {
+                loadHomeJob?.cancel()
+                loadHomeJob = null
+                prefetchJob?.cancel()
+                prefetchJob = null
+                heroDetailsJob?.cancel()
+                heroDetailsJob = null
+                heroColorJob?.cancel()
+                heroColorJob = null
+                loadMoreJob?.cancel()
+                loadMoreJob = null
+            }
 
             override fun executeAction(action: Unit) {
                 observeProviders()
@@ -122,7 +140,9 @@ public class HomeStoreFactory
                     playerSettingsManager.metadataProvider
                         .drop(1)
                         .collect {
-                            dispatch(Message.ClearResolvedPosters)
+                            requestGeneration++
+                            cancelAllInFlightJobs()
+                            dispatch(Message.ResetForProviderChange)
                             loadInitialHomeData(forceRefresh = true)
                         }
                 }
@@ -143,11 +163,12 @@ public class HomeStoreFactory
                     ) { active, fallback -> active to fallback }
                         .drop(1)
                         .collect {
+                            val generation = requestGeneration
                             val state = state()
                             val animes = state.trendingAnime + state.seasonalAnime
                             dispatch(Message.ClearResolvedPosters)
-                            state.heroAnime?.let { hero -> extractHeroColor(hero) }
-                            prefetchPosters(animes, force = true)
+                            state.heroAnime?.let { hero -> extractHeroColor(hero, generation) }
+                            prefetchPosters(animes, force = true, generation = generation)
                         }
                 }
             }
@@ -160,28 +181,43 @@ public class HomeStoreFactory
                     dispatch(Message.SetLoading(false))
                     return
                 }
-                loadHomeJob?.cancel()
                 if (forceRefresh) {
-                    prefetchJob?.cancel()
+                    requestGeneration++
+                    cancelAllInFlightJobs()
+                } else {
+                    loadHomeJob?.cancel()
                 }
+                val generation = requestGeneration
                 dispatch(Message.SetLoading(true))
                 loadHomeJob =
                     scope.launch {
                         try {
-                            fetchAndDispatchInitialHomeData(forceRefresh)
+                            fetchAndDispatchInitialHomeData(forceRefresh, generation)
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: IOException) {
-                            dispatch(Message.SetError(e.localizedMessage))
+                            dispatchErrorIfCurrent(generation, e.localizedMessage)
                         } catch (e: IllegalStateException) {
-                            dispatch(Message.SetError(e.localizedMessage))
+                            dispatchErrorIfCurrent(generation, e.localizedMessage)
                         } catch (e: IllegalArgumentException) {
-                            dispatch(Message.SetError(e.localizedMessage))
+                            dispatchErrorIfCurrent(generation, e.localizedMessage)
                         }
                     }
             }
 
-            private suspend fun fetchAndDispatchInitialHomeData(forceRefresh: Boolean) {
+            private fun dispatchErrorIfCurrent(
+                generation: Long,
+                message: String?,
+            ) {
+                if (generation == requestGeneration) {
+                    dispatch(Message.SetError(message))
+                }
+            }
+
+            private suspend fun fetchAndDispatchInitialHomeData(
+                forceRefresh: Boolean,
+                generation: Long,
+            ) {
                 val result =
                     withContext(appDispatchers.io) {
                         repository.getHomeData(
@@ -190,6 +226,7 @@ public class HomeStoreFactory
                             forceRefresh = forceRefresh,
                         )
                     }
+                if (generation != requestGeneration) return
                 dispatch(
                     Message.SetInitialData(
                         trending = result.trending,
@@ -198,13 +235,16 @@ public class HomeStoreFactory
                     ),
                 )
                 result.trending.firstOrNull()?.let { hero ->
-                    extractHeroColor(hero)
-                    enrichHeroDetails(hero)
+                    extractHeroColor(hero, generation)
+                    enrichHeroDetails(hero, generation)
                 }
-                prefetchPosters(result.trending + result.seasonal, force = forceRefresh)
+                prefetchPosters(result.trending + result.seasonal, force = forceRefresh, generation = generation)
             }
 
-            private fun enrichHeroDetails(hero: Anime) {
+            private fun enrichHeroDetails(
+                hero: Anime,
+                generation: Long,
+            ) {
                 if (!hero.description.isNullOrBlank() && !hero.genres.isNullOrEmpty()) return
                 heroDetailsJob?.cancel()
                 heroDetailsJob =
@@ -219,24 +259,29 @@ public class HomeStoreFactory
                             } catch (_: Exception) {
                                 return@launch
                             }
-                        val merged =
-                            hero.copy(
-                                name = detailed.name.ifBlank { hero.name },
-                                russian = detailed.russian ?: hero.russian,
-                                kind = detailed.kind ?: hero.kind,
-                                status = detailed.status ?: hero.status,
-                                score = detailed.score ?: hero.score,
-                                episodes = if (detailed.episodes > 0) detailed.episodes else hero.episodes,
-                                episodesAired = detailed.episodesAired ?: hero.episodesAired,
-                                description = detailed.description ?: hero.description,
-                                genres = detailed.genres?.takeIf { it.isNotEmpty() } ?: hero.genres,
-                                studios = detailed.studios?.takeIf { it.isNotEmpty() } ?: hero.studios,
-                            )
+                        if (generation != requestGeneration) return@launch
                         if (state().heroAnime?.id == hero.id) {
-                            dispatch(Message.SetHeroDetails(merged))
+                            dispatch(Message.SetHeroDetails(mergeHeroDetails(hero, detailed)))
                         }
                     }
             }
+
+            private fun mergeHeroDetails(
+                hero: Anime,
+                detailed: Anime,
+            ): Anime =
+                hero.copy(
+                    name = detailed.name.ifBlank { hero.name },
+                    russian = detailed.russian ?: hero.russian,
+                    kind = detailed.kind ?: hero.kind,
+                    status = detailed.status ?: hero.status,
+                    score = detailed.score ?: hero.score,
+                    episodes = if (detailed.episodes > 0) detailed.episodes else hero.episodes,
+                    episodesAired = detailed.episodesAired ?: hero.episodesAired,
+                    description = detailed.description ?: hero.description,
+                    genres = detailed.genres?.takeIf { it.isNotEmpty() } ?: hero.genres,
+                    studios = detailed.studios?.takeIf { it.isNotEmpty() } ?: hero.studios,
+                )
 
             private fun getActivePosterChain(): List<String> {
                 val activePosters = playerSettingsManager.activePosters.value
@@ -245,32 +290,36 @@ public class HomeStoreFactory
                     activePosters.filter { !fallbackOrder.contains(it) }
             }
 
-            private fun extractHeroColor(anime: Anime) {
+            private fun extractHeroColor(
+                anime: Anime,
+                generation: Long,
+            ) {
                 val activeChain = getActivePosterChain()
+                heroColorJob?.cancel()
+                heroColorJob =
+                    scope.launch {
+                        val resolved =
+                            withContext(appDispatchers.io) {
+                                repository.resolvePosterWithProvider(anime, activeChain)
+                            }
+                        if (generation != requestGeneration || resolved == null) return@launch
 
-                scope.launch {
-                    val resolved =
-                        withContext(appDispatchers.io) {
-                            repository.resolvePosterWithProvider(anime, activeChain)
-                        }
-
-                    if (resolved != null) {
                         val cached = paletteCache.getColorArgb(resolved.provider, resolved.url)
                         if (cached != null) {
                             dispatch(Message.SetHeroColor(cached))
                         } else {
                             val calculated = paletteCache.getOrCalculateColorArgb(resolved.provider, resolved.url)
-                            if (calculated != null) {
+                            if (generation == requestGeneration && calculated != null) {
                                 dispatch(Message.SetHeroColor(calculated))
                             }
                         }
                     }
-                }
             }
 
             private fun prefetchPosters(
                 animes: List<Anime>,
                 force: Boolean = false,
+                generation: Long = requestGeneration,
             ) {
                 if (animes.isEmpty()) return
                 val activeChain = getActivePosterChain()
@@ -279,7 +328,15 @@ public class HomeStoreFactory
                 if (toResolve.isEmpty()) return
 
                 if (activeChain.isEmpty()) {
-                    dispatch(Message.UpdateResolvedPosters(toResolve.associate { it.id to it.displayPoster.orEmpty() }))
+                    if (generation == requestGeneration) {
+                        dispatch(
+                            Message.UpdateResolvedPosters(
+                                toResolve.associate {
+                            it.id to it.displayPoster.orEmpty()
+                        }
+                            )
+                        )
+                    }
                     return
                 }
 
@@ -288,7 +345,7 @@ public class HomeStoreFactory
                     scope.launch {
                         val semaphore = Semaphore(3)
                         toResolve.forEach { anime ->
-                            launch { resolveAndCachePoster(anime, activeChain, semaphore) }
+                            launch { resolveAndCachePoster(anime, activeChain, semaphore, generation) }
                         }
                     }
             }
@@ -297,6 +354,7 @@ public class HomeStoreFactory
                 anime: Anime,
                 activeChain: List<String>,
                 semaphore: Semaphore,
+                generation: Long,
             ) {
                 val resolved =
                     withContext(appDispatchers.io) {
@@ -312,6 +370,7 @@ public class HomeStoreFactory
                             }
                         }
                     }
+                if (generation != requestGeneration) return
                 val posterUrl = (resolved?.url ?: anime.displayPoster).orEmpty()
                 dispatch(Message.UpdateResolvedPosters(mapOf(anime.id to posterUrl)))
                 resolved?.let { paletteCache.precalculate(it.provider, it.url, scope) }
@@ -321,27 +380,36 @@ public class HomeStoreFactory
                 val currentState = state()
                 if ((!reset && !currentState.canLoadMore) || currentState.isLoadingMore) return
 
-                scope.launch {
-                    dispatch(if (reset) Message.SetLoading(true) else Message.SetLoadingMore(true))
-                    runPopularAnimeLoad(if (reset) 1 else currentState.currentPage + 1)
-                }
+                val generation = requestGeneration
+                loadMoreJob?.cancel()
+                loadMoreJob =
+                    scope.launch {
+                        dispatch(if (reset) Message.SetLoading(true) else Message.SetLoadingMore(true))
+                        runPopularAnimeLoad(if (reset) 1 else currentState.currentPage + 1, generation)
+                    }
             }
 
-            private suspend fun runPopularAnimeLoad(page: Int) {
+            private suspend fun runPopularAnimeLoad(
+                page: Int,
+                generation: Long,
+            ) {
                 try {
-                    fetchAndDispatchPopular(page)
+                    fetchAndDispatchPopular(page, generation)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: IOException) {
-                    dispatch(Message.SetError(e.localizedMessage))
+                    if (generation == requestGeneration) dispatch(Message.SetError(e.localizedMessage))
                 } catch (e: IllegalStateException) {
-                    dispatch(Message.SetError(e.localizedMessage))
+                    if (generation == requestGeneration) dispatch(Message.SetError(e.localizedMessage))
                 } catch (e: IllegalArgumentException) {
-                    dispatch(Message.SetError(e.localizedMessage))
+                    if (generation == requestGeneration) dispatch(Message.SetError(e.localizedMessage))
                 }
             }
 
-            private suspend fun fetchAndDispatchPopular(page: Int) {
+            private suspend fun fetchAndDispatchPopular(
+                page: Int,
+                generation: Long,
+            ) {
                 val results =
                     withContext(appDispatchers.io) {
                         repository.getPopularAnime(
@@ -351,6 +419,7 @@ public class HomeStoreFactory
                             showHentai = playerSettingsManager.showHentai.value,
                         )
                     }
+                if (generation != requestGeneration) return
                 dispatch(
                     Message.SetPopularData(
                         popular = results,
@@ -358,7 +427,7 @@ public class HomeStoreFactory
                         canLoadMore = results.size >= 20,
                     ),
                 )
-                prefetchPosters(results)
+                prefetchPosters(results, generation = generation)
             }
         }
 
@@ -376,10 +445,26 @@ public class HomeStoreFactory
                             trendingAnime = msg.trending.toImmutableList(),
                             seasonalAnime = msg.seasonal.toImmutableList(),
                             heroAnime = msg.hero,
+                            resolvedPosters = persistentMapOf(),
                             isLoading = false,
+                            isLoadingMore = false,
                             currentPage = 1,
                             canLoadMore = true,
-                            heroColor = null, // Reset hero color for new initial data
+                            heroColor = null,
+                        )
+
+                    is Message.ResetForProviderChange ->
+                        copy(
+                            trendingAnime = kotlinx.collections.immutable.persistentListOf(),
+                            seasonalAnime = kotlinx.collections.immutable.persistentListOf(),
+                            heroAnime = null,
+                            resolvedPosters = persistentMapOf(),
+                            heroColor = null,
+                            isLoading = true,
+                            isLoadingMore = false,
+                            error = null,
+                            currentPage = 1,
+                            canLoadMore = false,
                         )
 
                     is Message.SetPopularData ->

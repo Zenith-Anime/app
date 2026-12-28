@@ -26,6 +26,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import me.tatarka.inject.annotations.Assisted
@@ -108,7 +109,7 @@ public class DefaultPlayerComponent
                 }
             }
 
-            scope.launch { playerSettingsManager.decoderType.collect { player.updateDecoder(it) } }
+            scope.launch { playerSettingsManager.decoderType.drop(1).collect { player.updateDecoder(it) } }
             scope.launch {
                 combine(
                     playerSettingsManager.useGpuNext,

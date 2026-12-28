@@ -253,7 +253,7 @@ private fun AboutAppHeroCard(modifier: Modifier = Modifier) {
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             ) {
                 Text(
-                    text = stringResource(Res.string.version_label, AppBuildInfo.DISPLAY_VERSION),
+                    text = stringResource(Res.string.version_label, AppBuildInfo.VERSION_NAME),
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                 )

@@ -3,6 +3,7 @@ package com.ineedmypills.zenith.feature.player.ui
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -21,12 +22,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
@@ -34,12 +34,15 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.ineedmypills.zenith.domain.model.AmbientLightMode
+import com.ineedmypills.zenith.domain.model.AppPlatform
 import com.ineedmypills.zenith.domain.model.BoundlessAmbientConfig
 import com.ineedmypills.zenith.feature.player.model.AspectRatioMode
 import com.ineedmypills.zenith.feature.player.player.PlaybackState
+import com.ineedmypills.zenith.ui.LocalPlatformInfoProvider
 import com.ineedmypills.zenith.ui.theme.LocalIsLowPerf
 import com.ineedmypills.zenith.ui.theme.zenithMotion
 import kotlinx.collections.immutable.ImmutableList
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 private const val STANDARD_XFADE_MS = 65
@@ -84,6 +87,7 @@ internal fun AmbientLightLayer(
 
     val motion = MaterialTheme.zenithMotion
     val reduceMotion = LocalIsLowPerf.current || motion.isReducedMotion
+    val isMobile = LocalPlatformInfoProvider.current.platform != AppPlatform.Desktop
     val alphaSpec = if (reduceMotion) snap() else motion.slowEffects<Float>()
     val currentAlpha by animateFloatAsState(
         targetValue = targetAlpha,
@@ -91,13 +95,6 @@ internal fun AmbientLightLayer(
         label = "ambientAlpha",
     )
     if (currentAlpha <= 0.001f) return
-
-    val fallbackColor = ambientColors.firstOrNull() ?: MaterialTheme.colorScheme.scrim
-    val colorSpec = if (reduceMotion) snap() else motion.slowEffects<Color>()
-    val animatedTop by animateColorAsState(ambientColors.getOrNull(0) ?: fallbackColor, colorSpec, label = "ambientTop")
-    val animatedRight by animateColorAsState(ambientColors.getOrNull(1) ?: fallbackColor, colorSpec, label = "ambientRight")
-    val animatedBottom by animateColorAsState(ambientColors.getOrNull(2) ?: fallbackColor, colorSpec, label = "ambientBottom")
-    val animatedLeft by animateColorAsState(ambientColors.getOrNull(3) ?: fallbackColor, colorSpec, label = "ambientLeft")
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val fittedRect = computeFittedVideoIntRect(
@@ -112,33 +109,46 @@ internal fun AmbientLightLayer(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer {
-                        alpha = currentAlpha
-                        compositingStrategy = CompositingStrategy.Offscreen
-                    }.drawWithContent {
-                        drawContent()
-                        if (mode == AmbientLightMode.BOUNDLESS) {
-                            drawBoundlessVignette(fittedRect, boundlessConfig.vignetteStrength)
-                        }
-                    },
+                    .graphicsLayer { alpha = currentAlpha },
             ) {
                 when (mode) {
                     AmbientLightMode.STANDARD -> {
-                        StandardBlurAmbient(
+                        val blurRadius =
+                            when {
+                                reduceMotion -> 0.dp
+                                isMobile -> 14.dp
+                                else -> 28.dp
+                            }
+                        val standardMod =
+                            if (blurRadius >= 0.5.dp) {
+                                Modifier.fillMaxSize().blur(
+                                    radius = blurRadius,
+                                    edgeTreatment = BlurredEdgeTreatment.Rectangle,
+                                )
+                            } else {
+                                Modifier.fillMaxSize()
+                            }
+                        CrossfadeAmbientImage(
                             ambientImage = ambientImage,
+                            fittedRect = fittedRect,
+                            durationMs = STANDARD_XFADE_MS,
+                            easing = LinearEasing,
                             reduceMotion = reduceMotion,
-                            modifier = Modifier.fillMaxSize().blur(
-                                radius = 48.dp,
-                                edgeTreatment = BlurredEdgeTreatment.Rectangle,
-                            ),
+                            resetKey = 0L,
+                            filterQuality = FilterQuality.High,
+                            modifier = standardMod,
                         )
                     }
 
                     AmbientLightMode.YOUTUBE -> {
-                        YoutubeAmbient(
+                        CrossfadeAmbientImage(
                             ambientImage = ambientImage,
+                            fittedRect = fittedRect,
+                            durationMs = YOUTUBE_XFADE_MS,
+                            easing = YoutubeSmoothEasing,
                             reduceMotion = reduceMotion,
-                            ambientResetGeneration = ambientResetGeneration,
+                            resetKey = ambientResetGeneration,
+                            filterQuality = FilterQuality.High,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
@@ -151,12 +161,20 @@ internal fun AmbientLightLayer(
                             isPlaying = isPlaying,
                             playbackState = playbackState,
                             ambientResetGeneration = ambientResetGeneration,
+                            isMobile = isMobile,
+                            reduceMotion = reduceMotion,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }
                 }
             }
         } else {
+            val fallbackColor = ambientColors.firstOrNull() ?: MaterialTheme.colorScheme.scrim
+            val colorSpec = if (reduceMotion) snap() else motion.slowEffects<Color>()
+            val animatedTop by animateColorAsState(ambientColors.getOrNull(0) ?: fallbackColor, colorSpec, label = "ambientTop")
+            val animatedRight by animateColorAsState(ambientColors.getOrNull(1) ?: fallbackColor, colorSpec, label = "ambientRight")
+            val animatedBottom by animateColorAsState(ambientColors.getOrNull(2) ?: fallbackColor, colorSpec, label = "ambientBottom")
+            val animatedLeft by animateColorAsState(ambientColors.getOrNull(3) ?: fallbackColor, colorSpec, label = "ambientLeft")
             AmbientFallbackGradientCanvas(
                 fittedRect = fittedRect,
                 currentAlpha = currentAlpha,
@@ -171,107 +189,150 @@ internal fun AmbientLightLayer(
 }
 
 @Composable
-private fun StandardBlurAmbient(
+private fun CrossfadeAmbientImage(
     ambientImage: ImageBitmap,
+    fittedRect: FittedVideoIntRect,
+    durationMs: Int,
+    easing: Easing,
     reduceMotion: Boolean,
+    resetKey: Long,
+    filterQuality: FilterQuality,
     modifier: Modifier = Modifier,
 ) {
     var previousFrame by remember { mutableStateOf<ImageBitmap?>(null) }
     var activeFrame by remember { mutableStateOf(ambientImage) }
-    val fade = remember { Animatable(1f) }
+    val crossfade = remember { Animatable(1f) }
 
-    LaunchedEffect(ambientImage) {
+    LaunchedEffect(ambientImage, resetKey) {
         if (ambientImage !== activeFrame) {
             previousFrame = activeFrame
             activeFrame = ambientImage
-            fade.snapTo(0f)
+            crossfade.snapTo(0f)
             if (reduceMotion) {
-                fade.snapTo(1f)
+                crossfade.snapTo(1f)
             } else {
-                fade.animateTo(1f, animationSpec = tween(STANDARD_XFADE_MS, easing = LinearEasing))
+                crossfade.animateTo(1f, animationSpec = tween(durationMs, easing = easing))
             }
         }
     }
 
     Canvas(modifier = modifier) {
-        val prev = previousFrame
-        val progress = fade.value
-        if (prev != null && progress < 1f) {
-            drawStandardAlignedFrame(prev, alpha = 1f)
-        }
-        drawStandardAlignedFrame(activeFrame, alpha = progress)
-    }
-}
-
-@Composable
-private fun YoutubeAmbient(
-    ambientImage: ImageBitmap,
-    reduceMotion: Boolean,
-    ambientResetGeneration: Long,
-    modifier: Modifier = Modifier,
-) {
-    var backFrame by remember { mutableStateOf<ImageBitmap?>(null) }
-    var frontFrame by remember { mutableStateOf(ambientImage) }
-    val crossfade = remember { Animatable(1f) }
-
-    LaunchedEffect(ambientImage, ambientResetGeneration) {
-        if (ambientImage !== frontFrame) {
-            backFrame = frontFrame
-            frontFrame = ambientImage
-            crossfade.snapTo(0f)
-            if (reduceMotion) {
-                crossfade.snapTo(1f)
-            } else {
-                crossfade.animateTo(1f, animationSpec = tween(YOUTUBE_XFADE_MS, easing = YoutubeSmoothEasing))
-            }
-        }
-    }
-
-    Canvas(
-        modifier = modifier.blur(
-            radius = 100.dp,
-            edgeTreatment = BlurredEdgeTreatment.Rectangle,
-        ),
-    ) {
         val progress = crossfade.value
-        val prev = backFrame
+        val prev = previousFrame
         if (prev != null && progress < 1f) {
-            drawStandardAlignedFrame(prev, alpha = 1f)
+            drawBarRegionImage(prev, fittedRect, alpha = 1f, filterQuality = filterQuality)
         }
-        drawStandardAlignedFrame(frontFrame, alpha = progress)
+        drawBarRegionImage(activeFrame, fittedRect, alpha = progress, filterQuality = filterQuality)
     }
 }
 
-private fun DrawScope.drawStandardAlignedFrame(
-    image: ImageBitmap,
-    alpha: Float,
-) {
-    val w = size.width.roundToInt().coerceAtLeast(1)
-    val h = size.height.roundToInt().coerceAtLeast(1)
-    drawInsetImage(image, IntOffset.Zero, IntSize(w, h), alpha)
-}
+private data class AmbientDrawParams(
+    val image: ImageBitmap,
+    val fittedRect: FittedVideoIntRect,
+    val insetX: Int,
+    val insetY: Int,
+    val srcW: Int,
+    val srcH: Int,
+    val containerW: Int,
+    val containerH: Int,
+    val alpha: Float,
+    val filterQuality: FilterQuality,
+)
 
-private fun DrawScope.drawInsetImage(
+private fun DrawScope.drawBarRegionImage(
     image: ImageBitmap,
-    dstOffset: IntOffset,
-    dstSize: IntSize,
+    fittedRect: FittedVideoIntRect,
     alpha: Float,
+    filterQuality: FilterQuality,
 ) {
     val imgW = image.width
     val imgH = image.height
     if (imgW <= 0 || imgH <= 0) return
+
     val insetX = (imgW * SOURCE_EDGE_INSET_FRACTION).roundToInt().coerceIn(0, (imgW - 1) / 4)
     val insetY = (imgH * SOURCE_EDGE_INSET_FRACTION).roundToInt().coerceIn(0, (imgH - 1) / 4)
-    val srcW = (imgW - insetX * 2).coerceAtLeast(1)
-    val srcH = (imgH - insetY * 2).coerceAtLeast(1)
-    drawImage(
-        image = image,
-        srcOffset = IntOffset(insetX, insetY),
-        srcSize = IntSize(srcW, srcH),
-        dstOffset = dstOffset,
-        dstSize = dstSize,
-        alpha = alpha,
-    )
+    val params =
+        AmbientDrawParams(
+            image = image,
+            fittedRect = fittedRect,
+            insetX = insetX,
+            insetY = insetY,
+            srcW = (imgW - insetX * 2).coerceAtLeast(1),
+            srcH = (imgH - insetY * 2).coerceAtLeast(1),
+            containerW = size.width.roundToInt().coerceAtLeast(1),
+            containerH = size.height.roundToInt().coerceAtLeast(1),
+            alpha = alpha,
+            filterQuality = filterQuality,
+        )
+    if (fittedRect.hasPillarboxBars) {
+        drawPillarboxBarImages(params)
+    } else if (fittedRect.hasLetterboxBars) {
+        drawLetterboxBarImages(params)
+    }
+}
+
+private fun DrawScope.drawPillarboxBarImages(params: AmbientDrawParams) {
+    val bleedPx = ceil(24.dp.toPx()).toInt().coerceAtMost(params.fittedRect.width / 2)
+    val leftW = (params.fittedRect.x + bleedPx).coerceIn(0, params.containerW)
+    if (leftW > 0) {
+        val leftSrcW = (params.srcW * (leftW.toFloat() / params.containerW)).roundToInt().coerceIn(1, params.srcW)
+        drawImage(
+            image = params.image,
+            srcOffset = IntOffset(params.insetX, params.insetY),
+            srcSize = IntSize(leftSrcW, params.srcH),
+            dstOffset = IntOffset.Zero,
+            dstSize = IntSize(leftW, params.containerH),
+            alpha = params.alpha,
+            filterQuality = params.filterQuality,
+        )
+    }
+    val rightX = (params.fittedRect.right - bleedPx).coerceIn(0, params.containerW)
+    val rightW = (params.containerW - rightX).coerceAtLeast(0)
+    if (rightW > 0) {
+        val rightSrcW = (params.srcW * (rightW.toFloat() / params.containerW)).roundToInt().coerceIn(1, params.srcW)
+        val rightSrcX = (params.insetX + params.srcW - rightSrcW).coerceIn(params.insetX, params.image.width - 1)
+        drawImage(
+            image = params.image,
+            srcOffset = IntOffset(rightSrcX, params.insetY),
+            srcSize = IntSize(rightSrcW, params.srcH),
+            dstOffset = IntOffset(rightX, 0),
+            dstSize = IntSize(rightW, params.containerH),
+            alpha = params.alpha,
+            filterQuality = params.filterQuality,
+        )
+    }
+}
+
+private fun DrawScope.drawLetterboxBarImages(params: AmbientDrawParams) {
+    val bleedPx = ceil(24.dp.toPx()).toInt().coerceAtMost(params.fittedRect.height / 2)
+    val topH = (params.fittedRect.y + bleedPx).coerceIn(0, params.containerH)
+    if (topH > 0) {
+        val topSrcH = (params.srcH * (topH.toFloat() / params.containerH)).roundToInt().coerceIn(1, params.srcH)
+        drawImage(
+            image = params.image,
+            srcOffset = IntOffset(params.insetX, params.insetY),
+            srcSize = IntSize(params.srcW, topSrcH),
+            dstOffset = IntOffset.Zero,
+            dstSize = IntSize(params.containerW, topH),
+            alpha = params.alpha,
+            filterQuality = params.filterQuality,
+        )
+    }
+    val bottomY = (params.fittedRect.bottom - bleedPx).coerceIn(0, params.containerH)
+    val bottomH = (params.containerH - bottomY).coerceAtLeast(0)
+    if (bottomH > 0) {
+        val bottomSrcH = (params.srcH * (bottomH.toFloat() / params.containerH)).roundToInt().coerceIn(1, params.srcH)
+        val bottomSrcY = (params.insetY + params.srcH - bottomSrcH).coerceIn(params.insetY, params.image.height - 1)
+        drawImage(
+            image = params.image,
+            srcOffset = IntOffset(params.insetX, bottomSrcY),
+            srcSize = IntSize(params.srcW, bottomSrcH),
+            dstOffset = IntOffset(0, bottomY),
+            dstSize = IntSize(params.containerW, bottomH),
+            alpha = params.alpha,
+            filterQuality = params.filterQuality,
+        )
+    }
 }
 
 @Composable

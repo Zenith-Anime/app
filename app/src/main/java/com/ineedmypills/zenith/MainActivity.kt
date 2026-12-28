@@ -170,6 +170,7 @@ public class MainActivity : ComponentActivity() {
         )
 
         androidx.compose.runtime.CompositionLocalProvider(
+            com.ineedmypills.zenith.ui.LocalPlatformInfoProvider provides appComponent.platformInfoProvider,
             com.ineedmypills.zenith.ui.haptic.LocalHapticManager provides appComponent.hapticFeedbackManager,
             com.ineedmypills.zenith.ui.permission.LocalNotificationPermissionManager provides
                 appComponent.notificationPermissionManager,

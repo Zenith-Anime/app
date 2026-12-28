@@ -86,7 +86,7 @@ class SessionDiagnosticReporterTest {
             )
 
         assertTrue(report.contains("# Zenith Diagnostic Report"))
-        assertTrue(report.contains(AppBuildInfo.DISPLAY_VERSION))
+        assertTrue(report.contains(AppBuildInfo.VERSION_NAME))
         assertTrue(report.contains("- Build type: release"))
         assertTrue(report.contains("provider_c, provider_a"))
         assertTrue(report.contains("[Warn] [Mpv] Cache underrun"))

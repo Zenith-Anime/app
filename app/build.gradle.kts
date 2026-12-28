@@ -29,8 +29,8 @@ android {
         applicationId = "com.ineedmypills.zenith"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = providers.gradleProperty("app.versionCode").get().toInt()
+        versionName = providers.gradleProperty("app.versionName").get()
 
         val localProps =
             providers

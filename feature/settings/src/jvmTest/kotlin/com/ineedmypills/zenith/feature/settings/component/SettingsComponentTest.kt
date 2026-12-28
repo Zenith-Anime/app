@@ -293,7 +293,7 @@ class SettingsComponentTest {
 
             val report = component.buildSessionDiagnosticReport()
             kotlin.test.assertTrue(report.contains("# Zenith Diagnostic Report"))
-            kotlin.test.assertTrue(report.contains(AppBuildInfo.DISPLAY_VERSION))
+            kotlin.test.assertTrue(report.contains(AppBuildInfo.VERSION_NAME))
 
             val exportedPath = component.exportSessionDiagnosticReport()
             kotlin.test.assertTrue(exportedPath != null && exportedPath.contains("zenith-session-report-"))

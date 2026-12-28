@@ -479,7 +479,6 @@ public final class com/ineedmypills/zenith/domain/model/AntiBotClearance$Compani
 }
 
 public final class com/ineedmypills/zenith/domain/model/AppBuildInfo {
-	public static final field DISPLAY_VERSION Ljava/lang/String;
 	public static final field GITHUB_ISSUES_URL Ljava/lang/String;
 	public static final field INSTANCE Lcom/ineedmypills/zenith/domain/model/AppBuildInfo;
 	public static final field VERSION_NAME Ljava/lang/String;

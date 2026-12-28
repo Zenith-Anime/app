@@ -160,8 +160,7 @@ public actual fun VideoPlayerHost(
             // Milestone 21 Phase 1 Tiered Rendering: Pure Composable without heavyweight window embedding
             BoxWithConstraints(
                 modifier = Modifier
-                    .fittedVideoBounds(videoSize = videoSize, aspectRatioMode = aspectRatioMode)
-                    .background(ZenithPlayerScrim),
+                    .fittedVideoBounds(videoSize = videoSize, aspectRatioMode = aspectRatioMode),
                 contentAlignment = Alignment.Center,
             ) {
                 val widthPx = constraints.maxWidth.coerceAtLeast(32)

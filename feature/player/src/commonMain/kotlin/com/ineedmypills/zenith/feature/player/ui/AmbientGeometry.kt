@@ -225,7 +225,7 @@ private data class BoundlessStripParams(
     val k: Float,
 )
 
-private fun computeBoundlessPerspectiveK(
+internal fun computeBoundlessPerspectiveK(
     mode: BoundlessProjectionMode,
     dstMainSpan: Int,
     videoMainSpan: Int,

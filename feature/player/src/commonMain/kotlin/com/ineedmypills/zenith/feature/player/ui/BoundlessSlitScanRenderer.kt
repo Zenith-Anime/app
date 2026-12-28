@@ -35,55 +35,74 @@ private const val LETTERBOX_EDGE_RES = 480
 private const val FRAME_MS_60FPS = 16.667f
 private const val MAX_STEP_PX = 32
 
-private data class WingBlitSpec(
+private data class WingStripCache(val firstStrips: List<BoundlessStrip>, val secondStrips: List<BoundlessStrip>,)
+
+private data class RingBlitSpec(
     val source: ImageBitmap,
     val srcOffset: IntOffset,
     val srcSize: IntSize,
-    val dstOffset: IntOffset,
-    val dstSize: IntSize,
+    val dstStart: Int,
+    val step: Int,
 )
 
+/**
+ * Double-wing ring buffer storing slit-scan edge history without full-buffer copies.
+ *
+ * [firstWing] keeps logical index `0` as oldest (outer bezel) and `span - 1` as newest (inner seam),
+ * while [secondWing] keeps logical index `0` as newest (inner seam) and `span - 1` as oldest (outer bezel).
+ */
 internal class BoundlessSlitScanBuffers {
-    private val shiftPaint = Paint().apply {
-        filterQuality = FilterQuality.None
-        isAntiAlias = false
-    }
-    private val samplePaint = Paint().apply {
-        filterQuality = FilterQuality.Low
-        isAntiAlias = false
-    }
-    private val clearPaint = Paint().apply {
-        blendMode = BlendMode.Clear
-    }
+    private val samplePaint =
+        Paint().apply {
+            filterQuality = FilterQuality.Medium
+            blendMode = BlendMode.Src
+            isAntiAlias = false
+        }
+    private val clearPaint =
+        Paint().apply {
+            blendMode = BlendMode.Clear
+        }
 
     private var isPillarbox: Boolean? = null
-    private var primaryA: ImageBitmap? = null
-    private var primaryB: ImageBitmap? = null
-    private var secondaryA: ImageBitmap? = null
-    private var secondaryB: ImageBitmap? = null
+    private var primary: ImageBitmap? = null
+    private var secondary: ImageBitmap? = null
+    private var primaryCanvas: Canvas? = null
+    private var secondaryCanvas: Canvas? = null
 
-    val firstWing: ImageBitmap? get() = primaryA
-    val secondWing: ImageBitmap? get() = secondaryA
+    var firstHeadOffset: Int = 0
+        private set
+    var secondHeadOffset: Int = 0
+        private set
+
+    val firstWing: ImageBitmap? get() = primary
+    val secondWing: ImageBitmap? get() = secondary
 
     fun ensureFor(fittedRect: FittedVideoIntRect): Boolean {
         val wantPillarbox = fittedRect.hasPillarboxBars
-        if (isPillarbox == wantPillarbox && primaryA != null && secondaryA != null) return false
+        if (isPillarbox == wantPillarbox && primary != null && secondary != null) return false
         isPillarbox = wantPillarbox
         val w = if (wantPillarbox) CONVEYOR_SPAN_PX else LETTERBOX_EDGE_RES
         val h = if (wantPillarbox) PILLARBOX_EDGE_RES else CONVEYOR_SPAN_PX
-        primaryA = ImageBitmap(w, h)
-        primaryB = ImageBitmap(w, h)
-        secondaryA = ImageBitmap(w, h)
-        secondaryB = ImageBitmap(w, h)
+        val newPrimary = ImageBitmap(w, h)
+        val newSecondary = ImageBitmap(w, h)
+        primary = newPrimary
+        secondary = newSecondary
+        primaryCanvas = Canvas(newPrimary)
+        secondaryCanvas = Canvas(newSecondary)
         clear()
         return true
     }
 
     fun clear() {
-        listOf(primaryA, primaryB, secondaryA, secondaryB).forEach { bmp ->
-            if (bmp != null) {
-                Canvas(bmp).drawRect(0f, 0f, bmp.width.toFloat(), bmp.height.toFloat(), clearPaint)
-            }
+        firstHeadOffset = 0
+        secondHeadOffset = 0
+        val p = primary
+        val s = secondary
+        if (p != null) {
+            primaryCanvas?.drawRect(0f, 0f, p.width.toFloat(), p.height.toFloat(), clearPaint)
+        }
+        if (s != null) {
+            secondaryCanvas?.drawRect(0f, 0f, s.width.toFloat(), s.height.toFloat(), clearPaint)
         }
     }
 
@@ -92,11 +111,12 @@ internal class BoundlessSlitScanBuffers {
         edgeOffsetFraction: Float,
     ) {
         val pillar = isPillarbox ?: return
-        val span = CONVEYOR_SPAN_PX
+        firstHeadOffset = 0
+        secondHeadOffset = 0
         if (pillar) {
-            advancePillarbox(frame, edgeOffsetFraction, span)
+            advancePillarbox(frame, edgeOffsetFraction, CONVEYOR_SPAN_PX)
         } else {
-            advanceLetterbox(frame, edgeOffsetFraction, span)
+            advanceLetterbox(frame, edgeOffsetFraction, CONVEYOR_SPAN_PX)
         }
     }
 
@@ -118,10 +138,10 @@ internal class BoundlessSlitScanBuffers {
         edgeOffsetFraction: Float,
         step: Int,
     ) {
-        val lSrc = primaryA ?: return
-        val lDst = primaryB ?: return
-        val rSrc = secondaryA ?: return
-        val rDst = secondaryB ?: return
+        val leftBmp = primary ?: return
+        val rightBmp = secondary ?: return
+        val leftCanvas = primaryCanvas ?: return
+        val rightCanvas = secondaryCanvas ?: return
         val imgW = frame.width
         val imgH = frame.height
         if (imgW <= 2 || imgH <= 2) return
@@ -130,20 +150,25 @@ internal class BoundlessSlitScanBuffers {
         val offY = computeEdgeInset(imgH, edgeOffsetFraction)
         val sliver = if (imgW >= 200) 2 else 1
         val srcH = (imgH - offY * 2).coerceAtLeast(1)
-        val shiftW = (lSrc.width - step).coerceAtLeast(0)
         val rightX = (imgW - offX - sliver).coerceIn(0, imgW - 1)
+        val span = leftBmp.width
 
-        shiftAndSampleWing(
-            dst = lDst,
-            shift = WingBlitSpec(lSrc, IntOffset(step, 0), IntSize(shiftW, lSrc.height), IntOffset.Zero, IntSize(shiftW, lSrc.height)),
-            sample = WingBlitSpec(frame, IntOffset(offX, offY), IntSize(sliver, srcH), IntOffset(shiftW, 0), IntSize(step, lSrc.height)),
+        writeWrappedColumns(
+            canvas = leftCanvas,
+            span = span,
+            height = leftBmp.height,
+            blit = RingBlitSpec(frame, IntOffset(offX, offY), IntSize(sliver, srcH), firstHeadOffset, step),
         )
-        shiftAndSampleWing(
-            dst = rDst,
-            shift = WingBlitSpec(rSrc, IntOffset.Zero, IntSize(shiftW, rSrc.height), IntOffset(step, 0), IntSize(shiftW, rSrc.height)),
-            sample = WingBlitSpec(frame, IntOffset(rightX, offY), IntSize(sliver, srcH), IntOffset.Zero, IntSize(step, rSrc.height)),
+        firstHeadOffset = (firstHeadOffset + step) % span
+
+        val nextRightHead = (secondHeadOffset - step + span) % span
+        writeWrappedColumns(
+            canvas = rightCanvas,
+            span = span,
+            height = rightBmp.height,
+            blit = RingBlitSpec(frame, IntOffset(rightX, offY), IntSize(sliver, srcH), nextRightHead, step),
         )
-        swapBuffers(lDst, lSrc, rDst, rSrc)
+        secondHeadOffset = nextRightHead
     }
 
     private fun advanceLetterbox(
@@ -151,10 +176,10 @@ internal class BoundlessSlitScanBuffers {
         edgeOffsetFraction: Float,
         step: Int,
     ) {
-        val tSrc = primaryA ?: return
-        val tDst = primaryB ?: return
-        val bSrc = secondaryA ?: return
-        val bDst = secondaryB ?: return
+        val topBmp = primary ?: return
+        val botBmp = secondary ?: return
+        val topCanvas = primaryCanvas ?: return
+        val botCanvas = secondaryCanvas ?: return
         val imgW = frame.width
         val imgH = frame.height
         if (imgW <= 2 || imgH <= 2) return
@@ -163,20 +188,85 @@ internal class BoundlessSlitScanBuffers {
         val offY = computeEdgeInset(imgH, edgeOffsetFraction)
         val sliver = if (imgH >= 200) 2 else 1
         val srcW = (imgW - offX * 2).coerceAtLeast(1)
-        val shiftH = (tSrc.height - step).coerceAtLeast(0)
         val botY = (imgH - offY - sliver).coerceIn(0, imgH - 1)
+        val span = topBmp.height
 
-        shiftAndSampleWing(
-            dst = tDst,
-            shift = WingBlitSpec(tSrc, IntOffset(0, step), IntSize(tSrc.width, shiftH), IntOffset.Zero, IntSize(tSrc.width, shiftH)),
-            sample = WingBlitSpec(frame, IntOffset(offX, offY), IntSize(srcW, sliver), IntOffset(0, shiftH), IntSize(tSrc.width, step)),
+        writeWrappedRows(
+            canvas = topCanvas,
+            width = topBmp.width,
+            span = span,
+            blit = RingBlitSpec(frame, IntOffset(offX, offY), IntSize(srcW, sliver), firstHeadOffset, step),
         )
-        shiftAndSampleWing(
-            dst = bDst,
-            shift = WingBlitSpec(bSrc, IntOffset.Zero, IntSize(bSrc.width, shiftH), IntOffset(0, step), IntSize(bSrc.width, shiftH)),
-            sample = WingBlitSpec(frame, IntOffset(offX, botY), IntSize(srcW, sliver), IntOffset.Zero, IntSize(bSrc.width, step)),
+        firstHeadOffset = (firstHeadOffset + step) % span
+
+        val nextBotHead = (secondHeadOffset - step + span) % span
+        writeWrappedRows(
+            canvas = botCanvas,
+            width = botBmp.width,
+            span = span,
+            blit = RingBlitSpec(frame, IntOffset(offX, botY), IntSize(srcW, sliver), nextBotHead, step),
         )
-        swapBuffers(tDst, tSrc, bDst, bSrc)
+        secondHeadOffset = nextBotHead
+    }
+
+    private fun writeWrappedColumns(
+        canvas: Canvas,
+        span: Int,
+        height: Int,
+        blit: RingBlitSpec,
+    ) {
+        val firstPart = minOf(blit.step, span - blit.dstStart)
+        if (firstPart > 0) {
+            canvas.drawImageRect(
+                image = blit.source,
+                srcOffset = blit.srcOffset,
+                srcSize = blit.srcSize,
+                dstOffset = IntOffset(blit.dstStart, 0),
+                dstSize = IntSize(firstPart, height),
+                paint = samplePaint,
+            )
+        }
+        val remainder = blit.step - firstPart
+        if (remainder > 0) {
+            canvas.drawImageRect(
+                image = blit.source,
+                srcOffset = blit.srcOffset,
+                srcSize = blit.srcSize,
+                dstOffset = IntOffset.Zero,
+                dstSize = IntSize(remainder, height),
+                paint = samplePaint,
+            )
+        }
+    }
+
+    private fun writeWrappedRows(
+        canvas: Canvas,
+        width: Int,
+        span: Int,
+        blit: RingBlitSpec,
+    ) {
+        val firstPart = minOf(blit.step, span - blit.dstStart)
+        if (firstPart > 0) {
+            canvas.drawImageRect(
+                image = blit.source,
+                srcOffset = blit.srcOffset,
+                srcSize = blit.srcSize,
+                dstOffset = IntOffset(0, blit.dstStart),
+                dstSize = IntSize(width, firstPart),
+                paint = samplePaint,
+            )
+        }
+        val remainder = blit.step - firstPart
+        if (remainder > 0) {
+            canvas.drawImageRect(
+                image = blit.source,
+                srcOffset = blit.srcOffset,
+                srcSize = blit.srcSize,
+                dstOffset = IntOffset.Zero,
+                dstSize = IntSize(width, remainder),
+                paint = samplePaint,
+            )
+        }
     }
 
     private fun computeEdgeInset(
@@ -185,45 +275,6 @@ internal class BoundlessSlitScanBuffers {
     ): Int {
         val minInset = if (span >= 120) 2 else 1
         return (span * edgeOffsetFraction).roundToInt().coerceIn(minInset, span / 4)
-    }
-
-    private fun shiftAndSampleWing(
-        dst: ImageBitmap,
-        shift: WingBlitSpec,
-        sample: WingBlitSpec,
-    ) {
-        val canvas = Canvas(dst)
-        canvas.drawRect(0f, 0f, dst.width.toFloat(), dst.height.toFloat(), clearPaint)
-        if (shift.srcSize.width > 0 && shift.srcSize.height > 0) {
-            canvas.drawImageRect(
-                image = shift.source,
-                srcOffset = shift.srcOffset,
-                srcSize = shift.srcSize,
-                dstOffset = shift.dstOffset,
-                dstSize = shift.dstSize,
-                paint = shiftPaint,
-            )
-        }
-        canvas.drawImageRect(
-            image = sample.source,
-            srcOffset = sample.srcOffset,
-            srcSize = sample.srcSize,
-            dstOffset = sample.dstOffset,
-            dstSize = sample.dstSize,
-            paint = samplePaint,
-        )
-    }
-
-    private fun swapBuffers(
-        newPrimaryA: ImageBitmap,
-        newPrimaryB: ImageBitmap,
-        newSecondaryA: ImageBitmap,
-        newSecondaryB: ImageBitmap,
-    ) {
-        primaryA = newPrimaryA
-        primaryB = newPrimaryB
-        secondaryA = newSecondaryA
-        secondaryB = newSecondaryB
     }
 }
 
@@ -236,11 +287,24 @@ internal fun BoundlessSlitScanCanvas(
     playbackState: PlaybackState,
     ambientResetGeneration: Long,
     modifier: Modifier = Modifier,
+    isMobile: Boolean = false,
+    reduceMotion: Boolean = false,
 ) {
     val buffers = remember { BoundlessSlitScanBuffers() }
     var frameTick by remember { mutableIntStateOf(0) }
     val latestImage by rememberUpdatedState(ambientImage)
     val latestConfig by rememberUpdatedState(config)
+    val minIntervalMs =
+        when {
+            reduceMotion -> 64f
+            isMobile -> 32f
+            else -> 0f
+        }
+    val stripCount = if (isMobile || reduceMotion) DEFAULT_BOUNDLESS_STRIPS / 2 else DEFAULT_BOUNDLESS_STRIPS
+    val stripCache =
+        remember(fittedRect, config.projectionMode, stripCount) {
+            buildStripCache(fittedRect, config, stripCount)
+        }
 
     LaunchedEffect(fittedRect.hasPillarboxBars, ambientResetGeneration) {
         buffers.ensureFor(fittedRect)
@@ -259,19 +323,15 @@ internal fun BoundlessSlitScanCanvas(
         }
     }
 
-    LaunchedEffect(isPlaying, playbackState, fittedRect.hasPillarboxBars) {
+    LaunchedEffect(isPlaying, playbackState, fittedRect.hasPillarboxBars, minIntervalMs) {
         if (!isPlaying || playbackState != PlaybackState.READY) return@LaunchedEffect
         buffers.ensureFor(fittedRect)
         var lastNanos = 0L
         while (true) {
             withFrameNanos { nowNanos ->
-                val dtMs = if (lastNanos ==
-                    0L
-                ) {
-                        FRAME_MS_60FPS
-                    } else {
-                        ((nowNanos - lastNanos) / 1_000_000f).coerceIn(1f, 64f)
-                    }
+                val rawDtMs = if (lastNanos == 0L) FRAME_MS_60FPS else (nowNanos - lastNanos) / 1_000_000f
+                if (minIntervalMs > 0f && rawDtMs < minIntervalMs) return@withFrameNanos
+                val dtMs = rawDtMs.coerceIn(1f, 64f)
                 lastNanos = nowNanos
                 val frame = latestImage
                 if (frame != null) {
@@ -284,115 +344,449 @@ internal fun BoundlessSlitScanCanvas(
         }
     }
 
-    val blurModifier = if (config.blurDp >= 0.5f) modifier.blur(radius = config.blurDp.dp) else modifier
+    val shaderController = rememberBoundlessShaderController()
+    val useShader = shaderController.isSupported
+    val effectiveBlurDp =
+        when {
+            reduceMotion -> 0f
+            isMobile -> minOf(config.blurDp, 16f)
+            else -> config.blurDp
+        }
+    val blurModifier =
+        if (!useShader && effectiveBlurDp >= 0.5f) {
+            modifier.blur(radius = effectiveBlurDp.dp)
+        } else {
+            modifier
+        }
     Canvas(modifier = blurModifier) {
         // Read frameTick so Compose redraws only when a conveyor step or reset completed.
         if (frameTick < 0) return@Canvas
-        val first = buffers.firstWing ?: return@Canvas
-        val second = buffers.secondWing ?: return@Canvas
-        drawBoundlessWings(first, second, fittedRect, config)
+        val renderedWithShader =
+            useShader &&
+                drawBoundlessWithShader(
+                    controller = shaderController,
+                    buffers = buffers,
+                    fittedRect = fittedRect,
+                    config = config,
+                    blurTexels = effectiveBlurDp,
+                )
+        if (!renderedWithShader) {
+            drawBoundlessWings(
+                buffers = buffers,
+                fittedRect = fittedRect,
+                config = config,
+                stripCache = stripCache,
+            )
+            drawBoundlessVignette(fittedRect, config.vignetteStrength)
+        }
     }
 }
 
-private fun DrawScope.drawBoundlessWings(
-    firstWing: ImageBitmap,
-    secondWing: ImageBitmap,
+private data class ShaderDrawContext(
+    val controller: BoundlessShaderController,
+    val firstWing: ImageBitmap,
+    val secondWing: ImageBitmap,
+    val buffers: BoundlessSlitScanBuffers,
+    val fittedRect: FittedVideoIntRect,
+    val config: BoundlessAmbientConfig,
+    val vignetteAlpha: Float,
+    val blurTexels: Float,
+)
+
+private fun DrawScope.drawBoundlessWithShader(
+    controller: BoundlessShaderController,
+    buffers: BoundlessSlitScanBuffers,
     fittedRect: FittedVideoIntRect,
     config: BoundlessAmbientConfig,
+    blurTexels: Float,
+): Boolean {
+    if (size.width <= 0f || size.height <= 0f || !fittedRect.hasBars) return false
+    val firstWing = buffers.firstWing ?: return false
+    val secondWing = buffers.secondWing ?: return false
+    val ctx =
+        ShaderDrawContext(
+            controller = controller,
+            firstWing = firstWing,
+            secondWing = secondWing,
+            buffers = buffers,
+            fittedRect = fittedRect,
+            config = config,
+            vignetteAlpha = config.vignetteStrength.coerceIn(0f, 1f) * 0.75f,
+            blurTexels = if (blurTexels >= 0.5f) (blurTexels * 2.0f).coerceIn(1.5f, 8f) else 0f,
+        )
+    return if (fittedRect.hasPillarboxBars) {
+        drawShaderPillarboxWings(ctx)
+    } else {
+        drawShaderLetterboxWings(ctx)
+    }
+}
+
+private fun DrawScope.drawShaderPillarboxWings(ctx: ShaderDrawContext): Boolean {
+    val containerW = size.width
+    val containerH = size.height
+    val fittedRect = ctx.fittedRect
+    val videoW = fittedRect.width.coerceAtLeast(1)
+    val leftW = fittedRect.x.toFloat()
+    val rightW = fittedRect.rightBarWidth.toFloat()
+    val mainSpan = maxOf(fittedRect.x, fittedRect.rightBarWidth)
+    val perspectiveK = computeBoundlessPerspectiveK(ctx.config.projectionMode, mainSpan, videoW)
+    val bleedPx = ceil(16.dp.toPx()).coerceAtMost(videoW * 0.25f)
+
+    if (leftW > 0f) {
+        val leftBrush =
+            ctx.controller.createBrush(
+                ctx.firstWing,
+                BoundlessShaderParams(
+                    barX = 0f,
+                    barY = 0f,
+                    barWidth = leftW,
+                    barHeight = containerH,
+                    containerWidth = containerW,
+                    containerHeight = containerH,
+                    headOffset = ctx.buffers.firstHeadOffset.toFloat(),
+                    perspectiveK = perspectiveK,
+                    vignetteAlpha = ctx.vignetteAlpha,
+                    blurTexels = ctx.blurTexels,
+                    wingMode = WING_MODE_LEFT,
+                ),
+            ) ?: return false
+        drawRect(brush = leftBrush, topLeft = Offset.Zero, size = Size(leftW + bleedPx, containerH))
+    }
+
+    if (rightW > 0f) {
+        val rightX = fittedRect.right.toFloat()
+        val rightBrush =
+            ctx.controller.createBrush(
+                ctx.secondWing,
+                BoundlessShaderParams(
+                    barX = rightX,
+                    barY = 0f,
+                    barWidth = rightW,
+                    barHeight = containerH,
+                    containerWidth = containerW,
+                    containerHeight = containerH,
+                    headOffset = ctx.buffers.secondHeadOffset.toFloat(),
+                    perspectiveK = perspectiveK,
+                    vignetteAlpha = ctx.vignetteAlpha,
+                    blurTexels = ctx.blurTexels,
+                    wingMode = WING_MODE_RIGHT,
+                ),
+            ) ?: return false
+        drawRect(brush = rightBrush, topLeft = Offset(rightX - bleedPx, 0f), size = Size(rightW + bleedPx, containerH))
+    }
+    return true
+}
+
+private fun DrawScope.drawShaderLetterboxWings(ctx: ShaderDrawContext): Boolean {
+    val containerW = size.width
+    val containerH = size.height
+    val fittedRect = ctx.fittedRect
+    val videoH = fittedRect.height.coerceAtLeast(1)
+    val topH = fittedRect.y.toFloat()
+    val botH = fittedRect.bottomBarHeight.toFloat()
+    val mainSpan = maxOf(fittedRect.y, fittedRect.bottomBarHeight)
+    val perspectiveK = computeBoundlessPerspectiveK(ctx.config.projectionMode, mainSpan, videoH)
+    val bleedPx = ceil(16.dp.toPx()).coerceAtMost(videoH * 0.25f)
+
+    if (topH > 0f) {
+        val topBrush =
+            ctx.controller.createBrush(
+                ctx.firstWing,
+                BoundlessShaderParams(
+                    barX = 0f,
+                    barY = 0f,
+                    barWidth = containerW,
+                    barHeight = topH,
+                    containerWidth = containerW,
+                    containerHeight = containerH,
+                    headOffset = ctx.buffers.firstHeadOffset.toFloat(),
+                    perspectiveK = perspectiveK,
+                    vignetteAlpha = ctx.vignetteAlpha,
+                    blurTexels = ctx.blurTexels,
+                    wingMode = WING_MODE_TOP,
+                ),
+            ) ?: return false
+        drawRect(brush = topBrush, topLeft = Offset.Zero, size = Size(containerW, topH + bleedPx))
+    }
+
+    if (botH > 0f) {
+        val botY = fittedRect.bottom.toFloat()
+        val botBrush =
+            ctx.controller.createBrush(
+                ctx.secondWing,
+                BoundlessShaderParams(
+                    barX = 0f,
+                    barY = botY,
+                    barWidth = containerW,
+                    barHeight = botH,
+                    containerWidth = containerW,
+                    containerHeight = containerH,
+                    headOffset = ctx.buffers.secondHeadOffset.toFloat(),
+                    perspectiveK = perspectiveK,
+                    vignetteAlpha = ctx.vignetteAlpha,
+                    blurTexels = ctx.blurTexels,
+                    wingMode = WING_MODE_BOTTOM,
+                ),
+            ) ?: return false
+        drawRect(brush = botBrush, topLeft = Offset(0f, botY - bleedPx), size = Size(containerW, botH + bleedPx))
+    }
+    return true
+}
+
+private fun buildStripCache(
+    fittedRect: FittedVideoIntRect,
+    config: BoundlessAmbientConfig,
+    stripCount: Int,
+): WingStripCache =
+    when {
+        !fittedRect.hasBars -> WingStripCache(emptyList(), emptyList())
+        fittedRect.hasPillarboxBars -> buildPillarboxStripCache(fittedRect, config, stripCount)
+        else -> buildLetterboxStripCache(fittedRect, config, stripCount)
+    }
+
+private fun buildPillarboxStripCache(
+    fittedRect: FittedVideoIntRect,
+    config: BoundlessAmbientConfig,
+    stripCount: Int,
+): WingStripCache {
+    val fullH = fittedRect.containerHeight.coerceAtLeast(1)
+    val videoW = fittedRect.width.coerceAtLeast(1)
+    val left =
+        if (fittedRect.x > 0) {
+            computeBoundlessProjectionStrips(
+                bufSpan = CONVEYOR_SPAN_PX,
+                dstMainOrigin = 0,
+                dstMainSpan = fittedRect.x,
+                perpSpan = fullH,
+                outerToInner = true,
+                mode = config.projectionMode,
+                stripCount = stripCount,
+                videoMainSpan = videoW,
+            )
+        } else {
+            emptyList()
+        }
+    val right =
+        if (fittedRect.rightBarWidth > 0) {
+            computeBoundlessProjectionStrips(
+                bufSpan = CONVEYOR_SPAN_PX,
+                dstMainOrigin = fittedRect.right,
+                dstMainSpan = fittedRect.rightBarWidth,
+                perpSpan = fullH,
+                outerToInner = false,
+                mode = config.projectionMode,
+                stripCount = stripCount,
+                videoMainSpan = videoW,
+            )
+        } else {
+            emptyList()
+        }
+    return WingStripCache(left, right)
+}
+
+private fun buildLetterboxStripCache(
+    fittedRect: FittedVideoIntRect,
+    config: BoundlessAmbientConfig,
+    stripCount: Int,
+): WingStripCache {
+    val fullW = fittedRect.containerWidth.coerceAtLeast(1)
+    val videoH = fittedRect.height.coerceAtLeast(1)
+    val top =
+        if (fittedRect.y > 0) {
+            computeBoundlessProjectionStrips(
+                bufSpan = CONVEYOR_SPAN_PX,
+                dstMainOrigin = 0,
+                dstMainSpan = fittedRect.y,
+                perpSpan = fullW,
+                outerToInner = true,
+                mode = config.projectionMode,
+                stripCount = stripCount,
+                videoMainSpan = videoH,
+            )
+        } else {
+            emptyList()
+        }
+    val bottom =
+        if (fittedRect.bottomBarHeight > 0) {
+            computeBoundlessProjectionStrips(
+                bufSpan = CONVEYOR_SPAN_PX,
+                dstMainOrigin = fittedRect.bottom,
+                dstMainSpan = fittedRect.bottomBarHeight,
+                perpSpan = fullW,
+                outerToInner = false,
+                mode = config.projectionMode,
+                stripCount = stripCount,
+                videoMainSpan = videoH,
+            )
+        } else {
+            emptyList()
+        }
+    return WingStripCache(top, bottom)
+}
+
+private fun DrawScope.drawBoundlessWings(
+    buffers: BoundlessSlitScanBuffers,
+    fittedRect: FittedVideoIntRect,
+    config: BoundlessAmbientConfig,
+    stripCache: WingStripCache,
 ) {
     if (size.width <= 0f || size.height <= 0f || !fittedRect.hasBars) return
+    val firstWing = buffers.firstWing ?: return
+    val secondWing = buffers.secondWing ?: return
     if (fittedRect.hasPillarboxBars) {
-        drawPillarboxBoundlessWings(firstWing, secondWing, fittedRect, config)
+        drawPillarboxBoundlessWings(firstWing, secondWing, buffers, fittedRect, config, stripCache)
     } else {
-        drawLetterboxBoundlessWings(firstWing, secondWing, fittedRect, config)
+        drawLetterboxBoundlessWings(firstWing, secondWing, buffers, fittedRect, config, stripCache)
     }
 }
 
 private fun DrawScope.drawPillarboxBoundlessWings(
     firstWing: ImageBitmap,
     secondWing: ImageBitmap,
+    buffers: BoundlessSlitScanBuffers,
     fittedRect: FittedVideoIntRect,
     config: BoundlessAmbientConfig,
+    stripCache: WingStripCache,
 ) {
-    val fullH = fittedRect.containerHeight.coerceAtLeast(1)
     val videoW = fittedRect.width.coerceAtLeast(1)
     val minBleed = ceil(8.dp.toPx()).toInt()
     val bleedPx =
         ceil((config.blurDp * 3f + 8f).dp.toPx()).toInt().coerceIn(minBleed, (videoW / 2).coerceAtLeast(minBleed))
 
-    if (fittedRect.x > 0) {
-        val leftStrips = computeBoundlessProjectionStrips(
-            firstWing.width, 0, fittedRect.x, fullH, outerToInner = true, config.projectionMode, videoMainSpan = videoW,
-        )
-        for (strip in leftStrips) {
-            drawImage(firstWing, IntOffset(strip.srcStart, 0), IntSize(strip.srcSize, firstWing.height), IntOffset(strip.dstMainStart, strip.dstPerpStart), IntSize(strip.dstMainSize, strip.dstPerpSize), filterQuality = FilterQuality.Low)
-        }
-        leftStrips.lastOrNull()?.let { inner ->
-            drawImage(firstWing, IntOffset(inner.srcStart, 0), IntSize(inner.srcSize, firstWing.height), IntOffset(fittedRect.x, inner.dstPerpStart), IntSize(bleedPx, inner.dstPerpSize), filterQuality = FilterQuality.Low)
-        }
+    for (strip in stripCache.firstStrips) {
+        drawRingStripHorizontal(firstWing, buffers.firstHeadOffset, strip)
+    }
+    stripCache.firstStrips.lastOrNull()?.let { inner ->
+        drawRingStripHorizontal(firstWing, buffers.firstHeadOffset, inner.copy(dstMainStart = fittedRect.x, dstMainSize = bleedPx))
     }
 
-    if (fittedRect.rightBarWidth > 0) {
-        val rightStrips = computeBoundlessProjectionStrips(
-            secondWing.width, fittedRect.right, fittedRect.rightBarWidth, fullH, outerToInner = false, config.projectionMode, videoMainSpan = videoW,
+    for (strip in stripCache.secondStrips) {
+        drawRingStripHorizontal(secondWing, buffers.secondHeadOffset, strip)
+    }
+    stripCache.secondStrips.firstOrNull()?.let { inner ->
+        drawRingStripHorizontal(
+            secondWing,
+            buffers.secondHeadOffset,
+            inner.copy(dstMainStart = fittedRect.right - bleedPx, dstMainSize = bleedPx),
         )
-        for (strip in rightStrips) {
-            drawImage(secondWing, IntOffset(strip.srcStart, 0), IntSize(strip.srcSize, secondWing.height), IntOffset(strip.dstMainStart, strip.dstPerpStart), IntSize(strip.dstMainSize, strip.dstPerpSize), filterQuality = FilterQuality.Low)
-        }
-        rightStrips.firstOrNull()?.let { inner ->
-            drawImage(
-                image = secondWing,
-                srcOffset = IntOffset(inner.srcStart, 0),
-                srcSize = IntSize(inner.srcSize, secondWing.height),
-                dstOffset = IntOffset(fittedRect.right - bleedPx, inner.dstPerpStart),
-                dstSize = IntSize(bleedPx, inner.dstPerpSize),
-                filterQuality = FilterQuality.Low,
-            )
-        }
     }
 }
 
 private fun DrawScope.drawLetterboxBoundlessWings(
     firstWing: ImageBitmap,
     secondWing: ImageBitmap,
+    buffers: BoundlessSlitScanBuffers,
     fittedRect: FittedVideoIntRect,
     config: BoundlessAmbientConfig,
+    stripCache: WingStripCache,
 ) {
-    val fullW = fittedRect.containerWidth.coerceAtLeast(1)
     val videoH = fittedRect.height.coerceAtLeast(1)
     val minBleed = ceil(8.dp.toPx()).toInt()
     val bleedPx =
         ceil((config.blurDp * 3f + 8f).dp.toPx()).toInt().coerceIn(minBleed, (videoH / 2).coerceAtLeast(minBleed))
 
-    if (fittedRect.y > 0) {
-        val topStrips = computeBoundlessProjectionStrips(
-            firstWing.height, 0, fittedRect.y, fullW, outerToInner = true, config.projectionMode, videoMainSpan = videoH,
-        )
-        for (strip in topStrips) {
-            drawImage(firstWing, IntOffset(0, strip.srcStart), IntSize(firstWing.width, strip.srcSize), IntOffset(strip.dstPerpStart, strip.dstMainStart), IntSize(strip.dstPerpSize, strip.dstMainSize), filterQuality = FilterQuality.Low)
-        }
-        topStrips.lastOrNull()?.let { inner ->
-            drawImage(firstWing, IntOffset(0, inner.srcStart), IntSize(firstWing.width, inner.srcSize), IntOffset(inner.dstPerpStart, fittedRect.y), IntSize(inner.dstPerpSize, bleedPx), filterQuality = FilterQuality.Low)
-        }
+    for (strip in stripCache.firstStrips) {
+        drawRingStripVertical(firstWing, buffers.firstHeadOffset, strip)
+    }
+    stripCache.firstStrips.lastOrNull()?.let { inner ->
+        drawRingStripVertical(firstWing, buffers.firstHeadOffset, inner.copy(dstMainStart = fittedRect.y, dstMainSize = bleedPx))
     }
 
-    if (fittedRect.bottomBarHeight > 0) {
-        val botStrips = computeBoundlessProjectionStrips(
-            secondWing.height, fittedRect.bottom, fittedRect.bottomBarHeight, fullW, outerToInner = false, config.projectionMode, videoMainSpan = videoH,
+    for (strip in stripCache.secondStrips) {
+        drawRingStripVertical(secondWing, buffers.secondHeadOffset, strip)
+    }
+    stripCache.secondStrips.firstOrNull()?.let { inner ->
+        drawRingStripVertical(
+            secondWing,
+            buffers.secondHeadOffset,
+            inner.copy(dstMainStart = fittedRect.bottom - bleedPx, dstMainSize = bleedPx),
         )
-        for (strip in botStrips) {
-            drawImage(secondWing, IntOffset(0, strip.srcStart), IntSize(secondWing.width, strip.srcSize), IntOffset(strip.dstPerpStart, strip.dstMainStart), IntSize(strip.dstPerpSize, strip.dstMainSize), filterQuality = FilterQuality.Low)
-        }
-        botStrips.firstOrNull()?.let { inner ->
-            drawImage(
-                secondWing, IntOffset(0, inner.srcStart), IntSize(secondWing.width, inner.srcSize),
-                IntOffset(
-                    inner.dstPerpStart,
-                fittedRect.bottom - bleedPx
-                ),
-                    IntSize(inner.dstPerpSize, bleedPx), filterQuality = FilterQuality.Low
-            )
-        }
+    }
+}
+
+private fun DrawScope.drawRingStripHorizontal(
+    ring: ImageBitmap,
+    headOffset: Int,
+    strip: BoundlessStrip,
+) {
+    val span = ring.width
+    val physStart = (headOffset + strip.srcStart) % span
+    if (physStart + strip.srcSize <= span) {
+        drawImage(
+            image = ring,
+            srcOffset = IntOffset(physStart, 0),
+            srcSize = IntSize(strip.srcSize, ring.height),
+            dstOffset = IntOffset(strip.dstMainStart, strip.dstPerpStart),
+            dstSize = IntSize(strip.dstMainSize, strip.dstPerpSize),
+            filterQuality = FilterQuality.Low,
+        )
+        return
+    }
+    val firstSrcW = span - physStart
+    val firstDstW =
+        (strip.dstMainSize * (firstSrcW.toFloat() / strip.srcSize)).roundToInt().coerceIn(1, strip.dstMainSize)
+    drawImage(
+        image = ring,
+        srcOffset = IntOffset(physStart, 0),
+        srcSize = IntSize(firstSrcW, ring.height),
+        dstOffset = IntOffset(strip.dstMainStart, strip.dstPerpStart),
+        dstSize = IntSize(firstDstW, strip.dstPerpSize),
+        filterQuality = FilterQuality.Low,
+    )
+    val secondSrcW = strip.srcSize - firstSrcW
+    val secondDstW = strip.dstMainSize - firstDstW
+    if (secondSrcW > 0 && secondDstW > 0) {
+        drawImage(
+            image = ring,
+            srcOffset = IntOffset.Zero,
+            srcSize = IntSize(secondSrcW, ring.height),
+            dstOffset = IntOffset(strip.dstMainStart + firstDstW, strip.dstPerpStart),
+            dstSize = IntSize(secondDstW, strip.dstPerpSize),
+            filterQuality = FilterQuality.Low,
+        )
+    }
+}
+
+private fun DrawScope.drawRingStripVertical(
+    ring: ImageBitmap,
+    headOffset: Int,
+    strip: BoundlessStrip,
+) {
+    val span = ring.height
+    val physStart = (headOffset + strip.srcStart) % span
+    if (physStart + strip.srcSize <= span) {
+        drawImage(
+            image = ring,
+            srcOffset = IntOffset(0, physStart),
+            srcSize = IntSize(ring.width, strip.srcSize),
+            dstOffset = IntOffset(strip.dstPerpStart, strip.dstMainStart),
+            dstSize = IntSize(strip.dstPerpSize, strip.dstMainSize),
+            filterQuality = FilterQuality.Low,
+        )
+        return
+    }
+    val firstSrcH = span - physStart
+    val firstDstH =
+        (strip.dstMainSize * (firstSrcH.toFloat() / strip.srcSize)).roundToInt().coerceIn(1, strip.dstMainSize)
+    drawImage(
+        image = ring,
+        srcOffset = IntOffset(0, physStart),
+        srcSize = IntSize(ring.width, firstSrcH),
+        dstOffset = IntOffset(strip.dstPerpStart, strip.dstMainStart),
+        dstSize = IntSize(strip.dstPerpSize, firstDstH),
+        filterQuality = FilterQuality.Low,
+    )
+    val secondSrcH = strip.srcSize - firstSrcH
+    val secondDstH = strip.dstMainSize - firstDstH
+    if (secondSrcH > 0 && secondDstH > 0) {
+        drawImage(
+            image = ring,
+            srcOffset = IntOffset.Zero,
+            srcSize = IntSize(ring.width, secondSrcH),
+            dstOffset = IntOffset(strip.dstPerpStart, strip.dstMainStart + firstDstH),
+            dstSize = IntSize(strip.dstPerpSize, secondDstH),
+            filterQuality = FilterQuality.Low,
+        )
     }
 }
 

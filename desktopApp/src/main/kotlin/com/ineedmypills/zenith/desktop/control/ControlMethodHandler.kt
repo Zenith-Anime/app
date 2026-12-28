@@ -2,6 +2,7 @@ package com.ineedmypills.zenith.desktop.control
 
 import androidx.compose.ui.awt.ComposeWindow
 import com.ineedmypills.zenith.desktop.di.DesktopApplicationComponent
+import com.ineedmypills.zenith.domain.model.AppBuildInfo
 import com.ineedmypills.zenith.domain.repository.AppDispatchers
 import com.ineedmypills.zenith.domain.repository.ProviderRegistry
 import com.ineedmypills.zenith.navigation.RootComponent
@@ -94,7 +95,7 @@ public class ControlMethodHandler internal constructor(
         val screenState = resolveActiveScreenState(getRootComponent())
         val window = getWindow()
         return buildJsonObject {
-            put("version", JsonPrimitive("0.1.0"))
+            put("version", JsonPrimitive(AppBuildInfo.VERSION_NAME))
             put("platform", JsonPrimitive("JVM Desktop"))
             put("activeScreen", JsonPrimitive(screenState.screenName))
             screenState.activeTab?.let { put("activeTab", JsonPrimitive(it)) }

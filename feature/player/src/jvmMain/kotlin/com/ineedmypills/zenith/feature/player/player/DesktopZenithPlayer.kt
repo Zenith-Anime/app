@@ -1,7 +1,12 @@
 package com.ineedmypills.zenith.feature.player.player
 
-import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.toComposeImageBitmap
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import com.ineedmypills.zenith.domain.repository.AppDispatchers
 import com.ineedmypills.zenith.domain.repository.PlayerSettingsRepository
 import com.ineedmypills.zenith.feature.player.player.mpv.DesktopMpvPlatform
@@ -18,6 +23,7 @@ import okio.Path.Companion.toPath
 import java.awt.Canvas
 import java.io.File
 import javax.imageio.ImageIO
+import androidx.compose.ui.graphics.Canvas as ComposeCanvas
 
 public class DesktopZenithPlayer private constructor(
     private val appDispatchers: AppDispatchers,
@@ -190,6 +196,19 @@ public class DesktopZenithPlayer private constructor(
         setMpvProperty("mute", if (nextMuted) "yes" else "no")
     }
 
+    private val ambientScalePaint by lazy {
+        Paint().apply {
+            filterQuality = FilterQuality.Low
+            blendMode = BlendMode.Src
+            isAntiAlias = false
+        }
+    }
+    private var ambientThumbA: ImageBitmap? = null
+    private var ambientThumbB: ImageBitmap? = null
+    private var ambientCanvasA: ComposeCanvas? = null
+    private var ambientCanvasB: ComposeCanvas? = null
+    private var useAmbientThumbA = true
+
     override suspend fun captureAmbientFrame(targetDimension: Int): AmbientFrame? {
         val inMemoryFrame = mpvRenderer.renderedFrame.value
         if (inMemoryFrame != null && inMemoryFrame.width > 0 && inMemoryFrame.height > 0) {
@@ -199,17 +218,14 @@ public class DesktopZenithPlayer private constructor(
     }
 
     private fun captureFromRenderedFrame(
-        inMemoryFrame: androidx.compose.ui.graphics.ImageBitmap,
+        inMemoryFrame: ImageBitmap,
         targetDimension: Int,
     ): AmbientFrame {
-        val srcAwt = inMemoryFrame.toAwtImage()
-        val subRect = computeActiveVideoSubRect(srcAwt.width, srcAwt.height, videoSize.value)
-        val trimX = if (subRect.width > 64) (subRect.width * 0.015f).toInt() else 0
-        val trimY = if (subRect.height > 64) (subRect.height * 0.015f).toInt() else 0
-        val cropLeft = subRect.left + trimX
-        val cropTop = subRect.top + trimY
-        val cropRight = (subRect.right - trimX).coerceAtLeast(cropLeft + 1)
-        val cropBottom = (subRect.bottom - trimY).coerceAtLeast(cropTop + 1)
+        val subRect = computeActiveVideoSubRect(inMemoryFrame.width, inMemoryFrame.height, videoSize.value)
+        val cropLeft = subRect.left
+        val cropTop = subRect.top
+        val cropRight = subRect.right.coerceAtLeast(cropLeft + 1)
+        val cropBottom = subRect.bottom.coerceAtLeast(cropTop + 1)
         val cropW = (cropRight - cropLeft).coerceAtLeast(1)
         val cropH = (cropBottom - cropTop).coerceAtLeast(1)
         val thumbW = targetDimension.coerceIn(16, 320)
@@ -217,19 +233,66 @@ public class DesktopZenithPlayer private constructor(
             .round(thumbW.toFloat() * cropH / cropW)
             .toInt()
             .coerceAtLeast(16)
-        val thumb = java.awt.image.BufferedImage(thumbW, thumbH, java.awt.image.BufferedImage.TYPE_INT_RGB)
-        val g2d = thumb.createGraphics()
-        try {
-            g2d.setRenderingHint(
-                java.awt.RenderingHints.KEY_INTERPOLATION,
-                java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR,
-            )
-            g2d.drawImage(srcAwt, 0, 0, thumbW, thumbH, cropLeft, cropTop, cropRight, cropBottom, null)
-        } finally {
-            g2d.dispose()
-        }
-        return wrapBufferedImage(thumb)
+
+        val (targetBitmap, targetCanvas) = acquireAmbientThumb(thumbW, thumbH)
+        targetCanvas.drawImageRect(
+            image = inMemoryFrame,
+            srcOffset = IntOffset(cropLeft, cropTop),
+            srcSize = IntSize(cropW, cropH),
+            dstOffset = IntOffset.Zero,
+            dstSize = IntSize(thumbW, thumbH),
+            paint = ambientScalePaint,
+        )
+        return wrapImageBitmap(targetBitmap)
     }
+
+    private fun acquireAmbientThumb(
+        width: Int,
+        height: Int,
+    ): Pair<ImageBitmap, ComposeCanvas> {
+        val curA = ambientThumbA
+        val curB = ambientThumbB
+        if (curA == null || curB == null || curA.width != width || curA.height != height) {
+            val newA = ImageBitmap(width, height)
+            val newB = ImageBitmap(width, height)
+            val canvasA = ComposeCanvas(newA)
+            val canvasB = ComposeCanvas(newB)
+            ambientThumbA = newA
+            ambientThumbB = newB
+            ambientCanvasA = canvasA
+            ambientCanvasB = canvasB
+            useAmbientThumbA = false
+            return newA to canvasA
+        }
+        val pickA = useAmbientThumbA
+        useAmbientThumbA = !pickA
+        return if (pickA) {
+            curA to (ambientCanvasA ?: ComposeCanvas(curA).also { ambientCanvasA = it })
+        } else {
+            curB to (ambientCanvasB ?: ComposeCanvas(curB).also { ambientCanvasB = it })
+        }
+    }
+
+    private fun wrapImageBitmap(imageBitmap: ImageBitmap): AmbientFrame =
+        object : AmbientFrame {
+            private val pixelBuf = IntArray(1)
+
+            override val width: Int get() = imageBitmap.width
+            override val height: Int get() = imageBitmap.height
+
+            override fun getRgb(
+                x: Int,
+                y: Int,
+            ): Int {
+                if (x !in 0 until width || y !in 0 until height) return 0
+                imageBitmap.readPixels(pixelBuf, startX = x, startY = y, width = 1, height = 1)
+                return pixelBuf[0]
+            }
+
+            override fun toImageBitmap(): ImageBitmap = imageBitmap
+
+            override fun release() {}
+        }
 
     private fun captureFromScreenshot(): AmbientFrame? {
         val path = tempAmbientFile.absolutePath

@@ -1,6 +1,7 @@
 package com.ineedmypills.zenith.feature.player.player
 
 import android.content.Context
+import android.os.SystemClock
 import android.view.Surface
 import androidx.compose.ui.graphics.asImageBitmap
 import com.ineedmypills.zenith.domain.repository.AppDispatchers
@@ -57,10 +58,18 @@ public open class AndroidZenithPlayer internal constructor(
     private var currentSurface: Surface? = null
     private var currentSurfaceWidth: Int = 0
     private var currentSurfaceHeight: Int = 0
+    private var lastThermalCheckMs: Long = 0L
+    private var lastAmbientCaptureMs: Long = 0L
 
     init {
         MpvNativeLoader.loadLibraries()
         initAndroidEngine()
+    }
+
+    private fun ensureAndroidEngine() {
+        if (!isReleased && androidEngine == null) {
+            initAndroidEngine()
+        }
     }
 
     private fun initAndroidEngine() {
@@ -91,6 +100,7 @@ public open class AndroidZenithPlayer internal constructor(
     public fun attachSurface(surface: Surface) {
         currentSurface = surface
         if (!isReleased) {
+            ensureAndroidEngine()
             androidEngine?.attachSurface(surface)
         }
     }
@@ -114,10 +124,37 @@ public open class AndroidZenithPlayer internal constructor(
         }
     }
 
+    override fun setMediaUrl(
+        url: String,
+        headers: Map<String, String>,
+        startPositionMs: Long,
+    ) {
+        if (!isReleased) {
+            ensureAndroidEngine()
+        }
+        super.setMediaUrl(url, headers, startPositionMs)
+    }
+
+    override fun stop() {
+        super.stop()
+        ambientSampler.stop()
+        detachEngine()
+        androidEngine = null
+    }
+
     override suspend fun captureAmbientFrame(targetDimension: Int): AmbientFrame? {
-        setThermalThrottled(ThermalMonitor.shouldThrottleAnime4K(ThermalMonitor.getHeadroom(context)))
-        val safeDim = targetDimension.coerceIn(16, 320)
-        val bitmap = androidEngine?.mpv?.grabThumbnail(safeDim) ?: return null
+        if (isReleased) return null
+        val engine = androidEngine ?: return null
+        val nowMs = SystemClock.elapsedRealtime()
+        if (nowMs - lastThermalCheckMs >= THERMAL_CHECK_INTERVAL_MS) {
+            lastThermalCheckMs = nowMs
+            setThermalThrottled(ThermalMonitor.shouldThrottleAnime4K(ThermalMonitor.getHeadroom(context)))
+        }
+        if (nowMs - lastAmbientCaptureMs < MIN_AMBIENT_CAPTURE_INTERVAL_MS) return null
+        lastAmbientCaptureMs = nowMs
+
+        val safeDim = targetDimension.coerceIn(16, MAX_MOBILE_AMBIENT_DIM)
+        val bitmap = engine.mpv.grabThumbnail(safeDim) ?: return null
         if (bitmap.width <= 0 || bitmap.height <= 0) {
             return null
         }
@@ -141,5 +178,11 @@ public open class AndroidZenithPlayer internal constructor(
     override fun release() {
         super.release()
         androidEngine = null
+    }
+
+    private companion object {
+        const val THERMAL_CHECK_INTERVAL_MS = 5_000L
+        const val MIN_AMBIENT_CAPTURE_INTERVAL_MS = 120L
+        const val MAX_MOBILE_AMBIENT_DIM = 96
     }
 }

@@ -142,7 +142,7 @@ public object SessionDiagnosticReportFormatter {
             appendLine("# Zenith Diagnostic Report")
             appendLine()
             appendLine("## Build & Runtime")
-            appendLine("- Version: ${AppBuildInfo.DISPLAY_VERSION}")
+            appendLine("- Version: ${AppBuildInfo.VERSION_NAME}")
             appendLine("- Build type: ${if (snapshot.isDebug) "debug" else "release"}")
             appendLine("- Platform: ${DiagnosticLogSanitizer.sanitize(snapshot.platformName)}")
             appendLine()

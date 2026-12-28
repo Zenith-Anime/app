@@ -695,12 +695,12 @@ class PlayerAmbientAndSeekTest {
                 .intervalMsFor(com.ineedmypills.zenith.domain.model.AmbientLightMode.YOUTUBE),
         )
         assertEquals(
-            90L,
+            16L,
             com.ineedmypills.zenith.feature.player.player.MpvAmbientSampler
                 .intervalMsFor(com.ineedmypills.zenith.domain.model.AmbientLightMode.STANDARD),
         )
         assertEquals(
-            33L,
+            16L,
             com.ineedmypills.zenith.feature.player.player.MpvAmbientSampler
                 .intervalMsFor(com.ineedmypills.zenith.domain.model.AmbientLightMode.BOUNDLESS),
         )
